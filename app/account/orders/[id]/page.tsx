@@ -1,0 +1,103 @@
+"use client";
+
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import OrderView from "@/components/store/OrderView";
+import { selectIsCustomerAuthenticated } from "@/slice/AuthSlice";
+import {
+  cancelOrder,
+  fetchOrderById,
+  requestReturn,
+  selectCurrentOrder,
+  selectOrderError,
+  selectOrderIsUpdating,
+  selectOrderUpdateError,
+} from "@/slice/OrderSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import StoreBreadcrumbs from "@/components/store/StoreBreadcrumbs";
+import { EmptyState, PageLoader, sf } from "@/components/store/ui";
+
+export default function MyOrderPage() {
+  const { id } = useParams<{ id: string }>();
+  const dispatch = useAppDispatch();
+  const signedIn = useAppSelector(selectIsCustomerAuthenticated);
+  const order = useAppSelector(selectCurrentOrder);
+  const error = useAppSelector(selectOrderError);
+  const updateError = useAppSelector(selectOrderUpdateError);
+  const isUpdating = useAppSelector(selectOrderIsUpdating);
+  const [confirming, setConfirming] = useState<"cancel" | "return" | null>(null);
+
+  useEffect(() => {
+    if (signedIn) void dispatch(fetchOrderById(id));
+  }, [dispatch, id, signedIn]);
+
+  if (!signedIn) {
+    return (
+      <main className={`${sf.container} max-w-2xl py-10`}>
+        <div className="sf-glass rounded-[28px]">
+          <EmptyState
+            title="Sign in to view this order"
+            action={
+              <Link href={`/account/login?next=/account/orders/${id}`} className={sf.btnPrimary}>
+                Sign in
+              </Link>
+            }
+          />
+        </div>
+      </main>
+    );
+  }
+  if (error && !order) {
+    return (
+      <main className={`${sf.container} max-w-2xl py-10`}>
+        <div className="sf-glass rounded-[28px]">
+          <EmptyState title="We couldn’t open this order" body={error} action={<Link href="/account" className={sf.btnSecondary}>Back to my account</Link>} />
+        </div>
+      </main>
+    );
+  }
+  if (!order || order.id !== id) return <PageLoader label="Loading your order" />;
+
+  const action = order.can_cancel ? "cancel" : order.can_return ? "return" : null;
+  const run = () => {
+    if (action === "cancel") void dispatch(cancelOrder({ id }));
+    if (action === "return") void dispatch(requestReturn({ id }));
+    setConfirming(null);
+  };
+
+  return (
+    <>
+      <StoreBreadcrumbs items={[{ label: "My account", href: "/account" }, { label: `Order ${order.order_number}` }]} contained />
+      <main className={`${sf.container} max-w-[1160px] pb-14 pt-6`}>
+        <div>
+          <OrderView
+            order={order}
+            actions={
+              action ? (
+                <div className="text-right">
+                  {confirming ? (
+                    <div className="flex flex-wrap items-center justify-end gap-2">
+                      <span className="text-[13px] text-[#5E5A52]">{action === "cancel" ? "Cancel this order?" : "Request a return?"}</span>
+                      <button type="button" onClick={run} disabled={isUpdating} className="sf-btn sf-btn-dark min-h-11 px-5">
+                        Yes
+                      </button>
+                      <button type="button" onClick={() => setConfirming(null)} className="sf-btn sf-btn-secondary min-h-11 px-5">
+                        No
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" onClick={() => setConfirming(action)} className="sf-btn sf-btn-secondary min-h-11 px-5">
+                      {action === "cancel" ? "Cancel order" : "Request return"}
+                    </button>
+                  )}
+                  {updateError ? <p className="mt-2 text-[12px] text-[#A3271B]">{updateError}</p> : null}
+                </div>
+              ) : null
+            }
+          />
+        </div>
+      </main>
+    </>
+  );
+}

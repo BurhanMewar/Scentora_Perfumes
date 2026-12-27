@@ -1,57 +1,37 @@
 "use client";
 
-import { useUser } from "@clerk/nextjs";
 import type { ReactNode } from "react";
-import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import CartDrawer from "@/components/cart/CartDrawer";
-import Footer from "@/components/common/Footer";
-import Navbar from "@/components/common/Navbar";
-import PromoBar from "@/components/common/PromoBar";
-import { mergeGuestCartIntoAccount } from "@/lib/guest-cart";
+import CartDrawer from "@/components/store/CartDrawer";
+import Footer from "@/components/store/Footer";
+import Header from "@/components/store/Header";
+import MobileTabBar from "@/components/store/MobileTabBar";
+import { StoreBackdrop } from "@/components/store/ui";
 
-type SiteSettings = {
-  promoBannerText: string;
-  facebookUrl: string;
-  xUrl: string;
-  youtubeUrl: string;
-  instagramUrl: string;
-  contactPhone: string;
-  contactEmail: string;
-};
-
-export default function SiteShellClient({
-  children,
-  settings,
-}: {
-  children: ReactNode;
-  settings: SiteSettings;
-}) {
+/**
+ * Storefront frame: warm champagne canvas with fixed glows, floating glass header, bag drawer, footer and
+ * (mobile) the bottom tab bar, whose height is reserved at the bottom so it never covers content.
+ * The CMS under /admin has its own frame.
+ */
+export default function SiteShellClient({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isAdminRoute = pathname?.startsWith("/admin");
-  const { isSignedIn, user } = useUser();
-  const mergedUserIds = useRef(new Set<string>());
-
-  useEffect(() => {
-    if (!isSignedIn || !user?.id || mergedUserIds.current.has(user.id)) {
-      return;
-    }
-
-    mergedUserIds.current.add(user.id);
-    void mergeGuestCartIntoAccount();
-  }, [isSignedIn, user?.id]);
-
-  if (isAdminRoute) {
-    return <>{children}</>;
-  }
+  if (pathname?.startsWith("/admin")) return <>{children}</>;
 
   return (
-    <>
-      <PromoBar text={settings.promoBannerText} />
-      <Navbar />
-      <CartDrawer />
-      {children}
-      <Footer settings={settings} />
-    </>
+    <div className="sf-root relative isolate flex min-h-screen flex-col overflow-x-clip pb-[var(--sf-tabbar-h)]">
+      <StoreBackdrop />
+      <div className="relative z-[1] flex min-h-screen flex-col">
+        <a href="#sf-main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:text-[13px]">
+          Skip to content
+        </a>
+        <Header />
+        <CartDrawer />
+        <div id="sf-main" className="flex-1">
+          {children}
+        </div>
+        <Footer />
+        <MobileTabBar />
+      </div>
+    </div>
   );
 }

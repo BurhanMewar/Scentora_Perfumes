@@ -540,7 +540,7 @@ export default function AdminDashboard({ admin }: { admin: AdminUser }) {
   const selectedNavItem = navItems.find((item) => item.id === activeView) ?? navItems[0];
 
   const handleUnauthorized = useCallback(() => {
-    router.replace("/admin/login");
+    router.replace("/admin/legacy/login");
     router.refresh();
   }, [router]);
 
@@ -1063,7 +1063,7 @@ export default function AdminDashboard({ admin }: { admin: AdminUser }) {
 
   async function onLogout() {
     await fetch("/api/admin/auth/logout", { method: "POST" });
-    router.replace("/admin/login");
+    router.replace("/admin/legacy/login");
     router.refresh();
   }
 

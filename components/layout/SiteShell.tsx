@@ -1,9 +1,7 @@
 import type { ReactNode } from "react";
-import { getSiteSettings } from "@/lib/site-settings";
 import SiteShellClient from "@/components/layout/SiteShellClient";
 
-export default async function SiteShell({ children }: { children: ReactNode }) {
-  const settings = await getSiteSettings();
-
-  return <SiteShellClient settings={settings}>{children}</SiteShellClient>;
+/** Site settings (promo text, contact details) now come from the API through the content slice. */
+export default function SiteShell({ children }: { children: ReactNode }) {
+  return <SiteShellClient>{children}</SiteShellClient>;
 }

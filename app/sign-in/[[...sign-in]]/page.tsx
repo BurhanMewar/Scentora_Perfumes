@@ -1,37 +1,8 @@
-import { SignIn } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 
-type SearchParams = {
-  redirect_url?: string | string[];
-};
-
-function getRedirectUrl(searchParams: SearchParams, fallback: string) {
-  const value = Array.isArray(searchParams.redirect_url)
-    ? searchParams.redirect_url[0]
-    : searchParams.redirect_url;
-
-  if (!value || value.startsWith("//")) {
-    return fallback;
-  }
-
-  return value.startsWith("/") ? value : fallback;
-}
-
-export default function Page({
-  searchParams,
-}: {
-  searchParams?: SearchParams;
-}) {
-  const redirectUrl = getRedirectUrl(searchParams ?? {}, "/account");
-
-  return (
-    <main className="mx-auto flex min-h-[70vh] max-w-[1100px] items-center justify-center px-4 py-10">
-      <SignIn
-        routing="path"
-        path="/sign-in"
-        signUpUrl={`/sign-up?redirect_url=${encodeURIComponent(redirectUrl)}`}
-        forceRedirectUrl={redirectUrl}
-        fallbackRedirectUrl={redirectUrl}
-      />
-    </main>
-  );
+/** Legacy Clerk route: customers now sign in with the Scentora account at /account/login. */
+export default async function Page({ searchParams }: { searchParams: Promise<{ redirect_url?: string | string[] }> }) {
+  const raw = (await searchParams).redirect_url;
+  const next = Array.isArray(raw) ? raw[0] : raw;
+  redirect(next && next.startsWith("/") && !next.startsWith("//") ? `/account/login?next=${encodeURIComponent(next)}` : "/account/login");
 }

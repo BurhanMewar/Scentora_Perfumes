@@ -75,7 +75,7 @@ export default function AdminSignupForm() {
         throw new Error("error" in body ? body.error : "Unable to create account");
       }
 
-      router.replace("/admin");
+      router.replace("/admin/legacy");
       router.refresh();
     } catch (signupError) {
       setError(
@@ -235,7 +235,7 @@ export default function AdminSignupForm() {
               <p className="text-center text-sm text-slate-600">
                 Already have an account?{" "}
                 <Link
-                  href="/admin/login"
+                  href="/admin/legacy/login"
                   className="font-medium text-slate-950 transition hover:text-slate-700"
                 >
                   Sign in

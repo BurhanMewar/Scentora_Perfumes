@@ -1,0 +1,54 @@
+"use client";
+
+import { useState } from "react";
+import ConfirmButton from "@/components/admin/ConfirmButton";
+import ListPage from "@/components/admin/ListPage";
+import Toggle from "@/components/admin/Toggle";
+import { useCan } from "@/components/admin/useCan";
+import { useListPage } from "@/components/admin/useListPage";
+import { Badge, formatDate, type Column } from "@/components/admin/ui";
+import { deleteCmsReview, fetchCmsReviews, fetchMoreCmsReviews, moderateReview, selectCmsReviewError, selectCmsReviewMeta, selectCmsReviews, selectCmsReviewsIsLoading } from "@/slice/CmsReviewSlice";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import type { CmsReview, CmsReviewQuery } from "@/types/models";
+
+export default function ReviewsPage() {
+  const dispatch = useAppDispatch();
+  const rows = useAppSelector(selectCmsReviews);
+  const meta = useAppSelector(selectCmsReviewMeta);
+  const isLoading = useAppSelector(selectCmsReviewsIsLoading);
+  const error = useAppSelector(selectCmsReviewError);
+  const can = useCan("REVIEWS");
+  const [hiddenOnly, setHiddenOnly] = useState(false);
+  const { scroll } = useListPage<CmsReviewQuery>((q) => fetchCmsReviews(q), { filters: hiddenOnly ? { is_approved: false } : {}, searchKey: null, more: fetchMoreCmsReviews, meta });
+
+  const columns: Column<CmsReview>[] = [
+    { key: "p", header: "Product", render: (r) => <span className="font-medium">{r.product?.name}</span> },
+    { key: "r", header: "Rating", render: (r) => <span className="text-[#B08D57]">{"★".repeat(r.rating)}<span className="text-[#ECE4D4]">{"★".repeat(5 - r.rating)}</span></span> },
+    { key: "c", header: "Review", className: "max-w-md", render: (r) => <div>{r.title ? <p className="font-medium">{r.title}</p> : null}<p className="line-clamp-2 text-[#4A443B]">{r.comment}</p></div> },
+    { key: "a", header: "Author", render: (r) => <div><p>{r.author?.name ?? r.author?.email}</p>{r.verified_purchase ? <Badge tone="green">Verified</Badge> : null}</div> },
+    { key: "d", header: "Date", render: (r) => formatDate(r.created_at) },
+    { key: "s", header: "Shown", render: (r) => <Toggle label={`Show review ${r.id}`} checked={r.is_approved} disabled={!can.update} onChange={(v) => dispatch(moderateReview({ id: r.id, isApproved: v }))} /> },
+    { key: "x", header: "", className: "text-right", render: (r) => (can.delete ? <ConfirmButton onConfirm={() => dispatch(deleteCmsReview(r.id))} /> : null) },
+  ];
+
+  return (
+    <ListPage
+      eyebrow="Sales"
+      title="Reviews"
+      description="Turn a review off to hide it from the storefront."
+      rows={rows}
+      columns={columns}
+      meta={meta}
+      isLoading={isLoading}
+      error={error}
+      scroll={scroll}
+      empty="No reviews yet"
+      toolbar={
+        <label className="flex items-center gap-2 text-sm text-[#4A443B]">
+          <input type="checkbox" checked={hiddenOnly} onChange={(e) => setHiddenOnly(e.target.checked)} className="accent-[#0B0B0B]" />
+          Hidden only
+        </label>
+      }
+    />
+  );
+}

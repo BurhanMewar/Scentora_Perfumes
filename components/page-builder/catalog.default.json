@@ -1,0 +1,2876 @@
+{
+ "field_kinds": [
+  "text",
+  "textarea",
+  "richtext",
+  "image",
+  "url",
+  "link",
+  "link_list",
+  "select",
+  "number",
+  "boolean",
+  "product_source",
+  "color",
+  "list"
+ ],
+ "product_sources": [
+  {
+   "value": "best_sellers",
+   "needs_slug": false,
+   "pages": null
+  },
+  {
+   "value": "featured",
+   "needs_slug": false,
+   "pages": null
+  },
+  {
+   "value": "newest",
+   "needs_slug": false,
+   "pages": null
+  },
+  {
+   "value": "category",
+   "needs_slug": true,
+   "pages": null
+  },
+  {
+   "value": "brand",
+   "needs_slug": true,
+   "pages": null
+  },
+  {
+   "value": "collection",
+   "needs_slug": true,
+   "pages": null
+  },
+  {
+   "value": "related",
+   "needs_slug": false,
+   "pages": [
+    "product"
+   ]
+  }
+ ],
+ "limits": {
+  "MAX_SECTIONS_PER_PAGE": 30,
+  "STRING_MAX_LENGTH": {
+   "text": 200,
+   "textarea": 1000,
+   "richtext": 20000,
+   "image": 500,
+   "url": 500,
+   "color": 7
+  },
+  "LINK_LABEL_MAX_LENGTH": 60,
+  "LINK_LIST_MAX_ITEMS": 12,
+  "LIST_MAX_ITEMS": 12,
+  "TEXT_VALUE_MAX_LENGTH": 500,
+  "PRODUCT_LIMIT_MIN": 1,
+  "PRODUCT_LIMIT_MAX": 24,
+  "MAX_KEYS_PER_REQUEST": 10,
+  "VERSION_NOTE_MAX_LENGTH": 500
+ },
+ "sections": [
+  {
+   "type": "announcement_bar",
+   "label": "Announcement bar",
+   "description": "Thin promo strip above the header.",
+   "fields": [
+    {
+     "key": "text",
+     "label": "Message",
+     "kind": "text",
+     "required": true,
+     "max_length": 160
+    },
+    {
+     "key": "href",
+     "label": "Link (optional)",
+     "kind": "url",
+     "help": "Makes the whole bar clickable"
+    }
+   ],
+   "defaults": {
+    "text": "Complimentary delivery · Cash on delivery · 15-day returns",
+    "href": null
+   }
+  },
+  {
+   "type": "header",
+   "label": "Header",
+   "description": "Logo, tagline and the main navigation.",
+   "fields": [
+    {
+     "key": "brand_name",
+     "label": "Brand name",
+     "kind": "text",
+     "required": true,
+     "max_length": 40
+    },
+    {
+     "key": "tagline",
+     "label": "Tagline",
+     "kind": "text",
+     "max_length": 40,
+     "help": "Shown under the brand name"
+    },
+    {
+     "key": "nav",
+     "label": "Navigation links",
+     "kind": "link_list",
+     "max_items": 8
+    }
+   ],
+   "defaults": {
+    "brand_name": "SCENTORA",
+    "tagline": "Parfums",
+    "nav": [
+     {
+      "label": "Shop",
+      "href": "/shop"
+     },
+     {
+      "label": "Brands",
+      "href": "/brands"
+     },
+     {
+      "label": "Collections",
+      "href": "/collections"
+     },
+     {
+      "label": "Best Sellers",
+      "href": "/best-sellers"
+     }
+    ]
+   }
+  },
+  {
+   "type": "footer",
+   "label": "Footer",
+   "description": "About text, newsletter sign-up, link columns, social links and copyright.",
+   "fields": [
+    {
+     "key": "brand_name",
+     "label": "Brand name",
+     "kind": "text",
+     "max_length": 40
+    },
+    {
+     "key": "about",
+     "label": "About text",
+     "kind": "textarea",
+     "max_length": 400
+    },
+    {
+     "key": "newsletter_label",
+     "label": "Newsletter label",
+     "kind": "text",
+     "max_length": 60,
+     "help": "Leave empty to hide the sign-up form"
+    },
+    {
+     "key": "columns",
+     "label": "Link columns",
+     "kind": "list",
+     "max_items": 4,
+     "item_fields": [
+      {
+       "key": "title",
+       "label": "Column title",
+       "kind": "text",
+       "required": true,
+       "max_length": 40
+      },
+      {
+       "key": "links",
+       "label": "Links",
+       "kind": "link_list",
+       "max_items": 8
+      }
+     ]
+    },
+    {
+     "key": "social",
+     "label": "Social links",
+     "kind": "link_list",
+     "max_items": 6,
+     "help": "Label is the network name, e.g. Instagram"
+    },
+    {
+     "key": "copyright",
+     "label": "Copyright",
+     "kind": "text",
+     "max_length": 120,
+     "help": "{year} is replaced with the current year"
+    }
+   ],
+   "defaults": {
+    "brand_name": "SCENTORA",
+    "about": "Timeless scents, lasting impressions. Composed in small batches, delivered across Kuwait.",
+    "newsletter_label": "The Scentora letter",
+    "columns": [
+     {
+      "title": "Shop",
+      "links": [
+       {
+        "label": "All fragrances",
+        "href": "/shop"
+       },
+       {
+        "label": "Brands",
+        "href": "/brands"
+       },
+       {
+        "label": "Collections",
+        "href": "/collections"
+       },
+       {
+        "label": "Best sellers",
+        "href": "/best-sellers"
+       }
+      ]
+     },
+     {
+      "title": "Help",
+      "links": [
+       {
+        "label": "Track your order",
+        "href": "/track-order"
+       },
+       {
+        "label": "Shipping & returns",
+        "href": "/shipping-returns"
+       },
+       {
+        "label": "FAQs",
+        "href": "/faqs"
+       },
+       {
+        "label": "Contact us",
+        "href": "/contact"
+       }
+      ]
+     },
+     {
+      "title": "House",
+      "links": [
+       {
+        "label": "Our story",
+        "href": "/about"
+       },
+       {
+        "label": "Fragrance guide",
+        "href": "/guide"
+       },
+       {
+        "label": "Privacy",
+        "href": "/privacy"
+       },
+       {
+        "label": "Terms",
+        "href": "/terms"
+       }
+      ]
+     }
+    ],
+    "social": [],
+    "copyright": "© {year} Scentora Parfums"
+   }
+  },
+  {
+   "type": "hero",
+   "label": "Hero",
+   "description": "Full-width image with a headline and up to two buttons.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 80
+    },
+    {
+     "key": "title_emphasis",
+     "label": "Emphasised word(s)",
+     "kind": "text",
+     "max_length": 40,
+     "help": "Shown in italic gold after the title"
+    },
+    {
+     "key": "subtitle",
+     "label": "Subtitle",
+     "kind": "textarea",
+     "max_length": 300
+    },
+    {
+     "key": "image",
+     "label": "Background image",
+     "kind": "image",
+     "required": true
+    },
+    {
+     "key": "image_alt",
+     "label": "Image description",
+     "kind": "text",
+     "max_length": 160
+    },
+    {
+     "key": "primary_link",
+     "label": "Primary button",
+     "kind": "link"
+    },
+    {
+     "key": "secondary_link",
+     "label": "Secondary button",
+     "kind": "link"
+    },
+    {
+     "key": "overlay",
+     "label": "Overlay strength",
+     "kind": "select",
+     "options": [
+      {
+       "value": "none",
+       "label": "None"
+      },
+      {
+       "value": "light",
+       "label": "Light"
+      },
+      {
+       "value": "medium",
+       "label": "Medium"
+      },
+      {
+       "value": "strong",
+       "label": "Strong"
+      }
+     ]
+    },
+    {
+     "key": "use_cms_banners",
+     "label": "Use CMS banners",
+     "kind": "boolean",
+     "help": "Show active banners from Content › Banners as slides; this hero is the fallback"
+    }
+   ],
+   "defaults": {
+    "eyebrow": "The Luxury Collection",
+    "title": "The Art of",
+    "title_emphasis": "Gold",
+    "subtitle": "Rare oud, saffron and amber, sealed in hand-finished bottles. Composed for those who leave an impression.",
+    "image": "/images/Perfume/30.webp",
+    "image_alt": "Engraved gold perfume bottle on a gold pedestal",
+    "primary_link": {
+     "label": "Discover",
+     "href": "/collections/luxury"
+    },
+    "secondary_link": {
+     "label": "Best sellers",
+     "href": "/best-sellers"
+    },
+    "overlay": "medium",
+    "use_cms_banners": false
+   }
+  },
+  {
+   "type": "promise_strip",
+   "label": "Promise strip",
+   "description": "A row of short service promises.",
+   "fields": [
+    {
+     "key": "items",
+     "label": "Promises",
+     "kind": "list",
+     "max_items": 6,
+     "item_fields": [
+      {
+       "key": "text",
+       "label": "Text",
+       "kind": "text",
+       "required": true,
+       "max_length": 60
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "items": [
+     {
+      "text": "Complimentary delivery"
+     },
+     {
+      "text": "Cash on delivery"
+     },
+     {
+      "text": "15-day returns"
+     },
+     {
+      "text": "Authentic & sealed"
+     }
+    ]
+   }
+  },
+  {
+   "type": "category_grid",
+   "label": "Category grid",
+   "description": "Top-level categories with their images and product counts.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "link",
+     "label": "Link",
+     "kind": "link"
+    }
+   ],
+   "defaults": {
+    "eyebrow": "Shop by category",
+    "title": "For her, for him, for all",
+    "link": {
+     "label": "Shop all",
+     "href": "/shop"
+    }
+   }
+  },
+  {
+   "type": "product_carousel",
+   "label": "Product carousel",
+   "description": "Products from a source (best sellers, a category, a brand…).",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "products",
+     "label": "Products",
+     "kind": "product_source",
+     "required": true
+    },
+    {
+     "key": "link",
+     "label": "View-all link",
+     "kind": "link"
+    },
+    {
+     "key": "layout",
+     "label": "Layout",
+     "kind": "select",
+     "options": [
+      {
+       "value": "grid",
+       "label": "Grid"
+      },
+      {
+       "value": "scroll",
+       "label": "Horizontal scroll"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "eyebrow": "Best sellers",
+    "title": "The signatures",
+    "products": {
+     "source": "best_sellers",
+     "slug": null,
+     "limit": 4
+    },
+    "link": {
+     "label": "View all",
+     "href": "/best-sellers"
+    },
+    "layout": "grid"
+   }
+  },
+  {
+   "type": "brand_grid",
+   "label": "Brand grid",
+   "description": "The perfume houses, with product counts.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "link",
+     "label": "Link",
+     "kind": "link"
+    },
+    {
+     "key": "limit",
+     "label": "How many to show",
+     "kind": "number",
+     "min": 1,
+     "max": 24
+    }
+   ],
+   "defaults": {
+    "eyebrow": "Our houses",
+    "title": "Shop by brand",
+    "link": {
+     "label": "All brands",
+     "href": "/brands"
+    },
+    "limit": 12
+   }
+  },
+  {
+   "type": "collection_grid",
+   "label": "Collection grid",
+   "description": "Large tiles for featured collections.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "link",
+     "label": "Link",
+     "kind": "link"
+    },
+    {
+     "key": "limit",
+     "label": "How many to show",
+     "kind": "number",
+     "min": 1,
+     "max": 6
+    }
+   ],
+   "defaults": {
+    "eyebrow": "Collections",
+    "title": "Curated worlds",
+    "link": {
+     "label": "All collections",
+     "href": "/collections"
+    },
+    "limit": 2
+   }
+  },
+  {
+   "type": "spotlight",
+   "label": "Product spotlight",
+   "description": "One product presented large, with its notes.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "product",
+     "label": "Product",
+     "kind": "text",
+     "required": true,
+     "max_length": 180,
+     "help": "Product slug, or \"featured\" for the first featured product"
+    },
+    {
+     "key": "title",
+     "label": "Title override",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Leave empty to use the product name"
+    },
+    {
+     "key": "title_emphasis",
+     "label": "Emphasised word(s)",
+     "kind": "text",
+     "max_length": 40
+    },
+    {
+     "key": "body",
+     "label": "Description",
+     "kind": "textarea",
+     "max_length": 600,
+     "help": "Leave empty to use the product description"
+    },
+    {
+     "key": "image",
+     "label": "Image override",
+     "kind": "image"
+    },
+    {
+     "key": "image_alt",
+     "label": "Image description",
+     "kind": "text",
+     "max_length": 160
+    },
+    {
+     "key": "link",
+     "label": "Button",
+     "kind": "link"
+    }
+   ],
+   "defaults": {
+    "eyebrow": "The signature",
+    "product": "nicolai-leather",
+    "title": "Nicolai",
+    "title_emphasis": "Leather",
+    "body": "Apricot-soft osmanthus over supple leather and dry woods. Our most precious composition, presented in cut crystal.",
+    "image": "/images/Perfume/36.webp",
+    "image_alt": "Black crystal-cut perfume decanter against warm golden light",
+    "link": {
+     "label": "Discover",
+     "href": "/products/nicolai-leather"
+    }
+   }
+  },
+  {
+   "type": "image_with_text",
+   "label": "Image with text",
+   "description": "An image beside a block of text and a button.",
+   "fields": [
+    {
+     "key": "image",
+     "label": "Image",
+     "kind": "image",
+     "required": true
+    },
+    {
+     "key": "image_alt",
+     "label": "Image description",
+     "kind": "text",
+     "max_length": 160
+    },
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "body",
+     "label": "Text",
+     "kind": "textarea",
+     "max_length": 1500
+    },
+    {
+     "key": "link",
+     "label": "Button",
+     "kind": "link"
+    },
+    {
+     "key": "image_side",
+     "label": "Image side",
+     "kind": "select",
+     "options": [
+      {
+       "value": "left",
+       "label": "Image on the left"
+      },
+      {
+       "value": "right",
+       "label": "Image on the right"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "image": "/images/Perfume/12.webp",
+    "image_alt": "",
+    "eyebrow": "The house",
+    "title": "Composed in small batches",
+    "body": "Every Scentora fragrance is blended, aged and bottled in limited runs, so each bottle reaches you as the perfumer intended.",
+    "link": {
+     "label": "Our story",
+     "href": "/about"
+    },
+    "image_side": "left"
+   }
+  },
+  {
+   "type": "rich_text",
+   "label": "Rich text",
+   "description": "A title and formatted text (Markdown or simple HTML).",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "max_length": 120
+    },
+    {
+     "key": "body",
+     "label": "Text",
+     "kind": "richtext",
+     "required": true
+    },
+    {
+     "key": "align",
+     "label": "Alignment",
+     "kind": "select",
+     "options": [
+      {
+       "value": "left",
+       "label": "Left"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "title": "",
+    "body": "Write something here.",
+    "align": "left"
+   }
+  },
+  {
+   "type": "newsletter",
+   "label": "Newsletter sign-up",
+   "description": "Email sign-up box (posts to /storefront/newsletter).",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "body",
+     "label": "Text",
+     "kind": "textarea",
+     "max_length": 300
+    },
+    {
+     "key": "placeholder",
+     "label": "Input placeholder",
+     "kind": "text",
+     "max_length": 60
+    },
+    {
+     "key": "button_label",
+     "label": "Button label",
+     "kind": "text",
+     "required": true,
+     "max_length": 30
+    }
+   ],
+   "defaults": {
+    "title": "The Scentora letter",
+    "body": "New compositions, private previews and the occasional gift. No more than twice a month.",
+    "placeholder": "Your email",
+    "button_label": "Join"
+   }
+  },
+  {
+   "type": "page_header",
+   "label": "Page header",
+   "description": "Eyebrow, title and intro at the top of listing and content pages.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "max_length": 120,
+     "help": "On brand/collection/category pages, leave empty to use its name"
+    },
+    {
+     "key": "description",
+     "label": "Intro",
+     "kind": "textarea",
+     "max_length": 600
+    },
+    {
+     "key": "image",
+     "label": "Background image (optional)",
+     "kind": "image"
+    }
+   ],
+   "defaults": {
+    "eyebrow": "",
+    "title": "",
+    "description": "",
+    "image": null
+   }
+  },
+  {
+   "type": "faq_list",
+   "label": "FAQ list",
+   "description": "The published FAQs from Content › FAQs.",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": false,
+     "max_length": 120
+    },
+    {
+     "key": "intro",
+     "label": "Intro",
+     "kind": "textarea",
+     "max_length": 400
+    }
+   ],
+   "defaults": {
+    "title": "Frequently asked questions",
+    "intro": ""
+   }
+  }
+ ],
+ "pages": [
+  {
+   "key": "global",
+   "name": "Site header & footer",
+   "description": "Shared on every page: announcement bar, header, footer and common labels.",
+   "route": "/",
+   "allowed_sections": [
+    {
+     "type": "announcement_bar",
+     "max_instances": 1
+    },
+    {
+     "type": "header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "footer",
+     "fixed": true,
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "search_label": {
+     "label": "Search button label",
+     "default": "Search"
+    },
+    "search_placeholder": {
+     "label": "Search placeholder",
+     "default": "Search by name or note — oud, rose, amber…"
+    },
+    "account_label": {
+     "label": "Account link",
+     "default": "My account"
+    },
+    "sign_in_label": {
+     "label": "Sign-in link",
+     "default": "Sign in"
+    },
+    "wishlist_label": {
+     "label": "Wishlist link",
+     "default": "Wishlist"
+    },
+    "cart_label": {
+     "label": "Bag link",
+     "default": "Bag"
+    },
+    "cart_drawer_title": {
+     "label": "Bag drawer title",
+     "default": "Your bag"
+    },
+    "cart_drawer_empty": {
+     "label": "Bag drawer, empty",
+     "default": "Your bag is empty."
+    },
+    "cart_drawer_view": {
+     "label": "Bag drawer, view bag button",
+     "default": "View bag"
+    },
+    "cart_drawer_checkout": {
+     "label": "Bag drawer, checkout button",
+     "default": "Checkout"
+    },
+    "newsletter_placeholder": {
+     "label": "Footer newsletter placeholder",
+     "default": "Your email"
+    },
+    "newsletter_button": {
+     "label": "Footer newsletter button",
+     "default": "Join"
+    },
+    "product_card_from": {
+     "label": "Product card, price prefix",
+     "default": "From"
+    },
+    "product_card_sold_out": {
+     "label": "Product card, sold out badge",
+     "default": "Sold out"
+    },
+    "product_card_best_seller": {
+     "label": "Product card, best seller badge",
+     "default": "Best seller"
+    },
+    "currency": {
+     "label": "Currency code",
+     "default": "KWD"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "f3409a82-ccfa-5d8d-b1e4-f558269dcf69",
+      "type": "announcement_bar",
+      "enabled": true,
+      "settings": {
+       "text": "Complimentary delivery · Cash on delivery · 15-day returns",
+       "href": null
+      }
+     },
+     {
+      "id": "e3ba0f3a-b3e2-57d9-9363-7f0c2a57202c",
+      "type": "header",
+      "enabled": true,
+      "settings": {
+       "brand_name": "SCENTORA",
+       "tagline": "Parfums",
+       "nav": [
+        {
+         "label": "Shop",
+         "href": "/shop"
+        },
+        {
+         "label": "Brands",
+         "href": "/brands"
+        },
+        {
+         "label": "Collections",
+         "href": "/collections"
+        },
+        {
+         "label": "Best Sellers",
+         "href": "/best-sellers"
+        }
+       ]
+      }
+     },
+     {
+      "id": "dde494fc-c552-5d0e-9d47-711ba21ef463",
+      "type": "footer",
+      "enabled": true,
+      "settings": {
+       "brand_name": "SCENTORA",
+       "about": "Timeless scents, lasting impressions. Composed in small batches, delivered across Kuwait.",
+       "newsletter_label": "The Scentora letter",
+       "columns": [
+        {
+         "title": "Shop",
+         "links": [
+          {
+           "label": "All fragrances",
+           "href": "/shop"
+          },
+          {
+           "label": "Brands",
+           "href": "/brands"
+          },
+          {
+           "label": "Collections",
+           "href": "/collections"
+          },
+          {
+           "label": "Best sellers",
+           "href": "/best-sellers"
+          }
+         ]
+        },
+        {
+         "title": "Help",
+         "links": [
+          {
+           "label": "Track your order",
+           "href": "/track-order"
+          },
+          {
+           "label": "Shipping & returns",
+           "href": "/shipping-returns"
+          },
+          {
+           "label": "FAQs",
+           "href": "/faqs"
+          },
+          {
+           "label": "Contact us",
+           "href": "/contact"
+          }
+         ]
+        },
+        {
+         "title": "House",
+         "links": [
+          {
+           "label": "Our story",
+           "href": "/about"
+          },
+          {
+           "label": "Fragrance guide",
+           "href": "/guide"
+          },
+          {
+           "label": "Privacy",
+           "href": "/privacy"
+          },
+          {
+           "label": "Terms",
+           "href": "/terms"
+          }
+         ]
+        }
+       ],
+       "social": [],
+       "copyright": "© {year} Scentora Parfums"
+      }
+     }
+    ],
+    "texts": {
+     "search_label": "Search",
+     "search_placeholder": "Search by name or note — oud, rose, amber…",
+     "account_label": "My account",
+     "sign_in_label": "Sign in",
+     "wishlist_label": "Wishlist",
+     "cart_label": "Bag",
+     "cart_drawer_title": "Your bag",
+     "cart_drawer_empty": "Your bag is empty.",
+     "cart_drawer_view": "View bag",
+     "cart_drawer_checkout": "Checkout",
+     "newsletter_placeholder": "Your email",
+     "newsletter_button": "Join",
+     "product_card_from": "From",
+     "product_card_sold_out": "Sold out",
+     "product_card_best_seller": "Best seller",
+     "currency": "KWD"
+    }
+   }
+  },
+  {
+   "key": "home",
+   "name": "Home page",
+   "description": "The landing page.",
+   "route": "/",
+   "allowed_sections": [
+    {
+     "type": "hero",
+     "max_instances": 1
+    },
+    {
+     "type": "promise_strip",
+     "max_instances": 2
+    },
+    {
+     "type": "category_grid",
+     "max_instances": 1
+    },
+    {
+     "type": "product_carousel",
+     "max_instances": 6
+    },
+    {
+     "type": "spotlight",
+     "max_instances": 3
+    },
+    {
+     "type": "brand_grid",
+     "max_instances": 1
+    },
+    {
+     "type": "collection_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 6
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 6
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "b88ccaad-4fd6-572b-b2ee-eb875c3f5887",
+      "type": "hero",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "The Luxury Collection",
+       "title": "The Art of",
+       "title_emphasis": "Gold",
+       "subtitle": "Rare oud, saffron and amber, sealed in hand-finished bottles. Composed for those who leave an impression.",
+       "image": "/images/Perfume/30.webp",
+       "image_alt": "Engraved gold perfume bottle on a gold pedestal",
+       "primary_link": {
+        "label": "Discover",
+        "href": "/collections/luxury"
+       },
+       "secondary_link": {
+        "label": "Best sellers",
+        "href": "/best-sellers"
+       },
+       "overlay": "medium",
+       "use_cms_banners": false
+      }
+     },
+     {
+      "id": "2e18f183-dbd2-5bbd-a41f-d81ba80fec57",
+      "type": "promise_strip",
+      "enabled": true,
+      "settings": {
+       "items": [
+        {
+         "text": "Complimentary delivery"
+        },
+        {
+         "text": "Cash on delivery"
+        },
+        {
+         "text": "15-day returns"
+        },
+        {
+         "text": "Authentic & sealed"
+        }
+       ]
+      }
+     },
+     {
+      "id": "4abe91a6-2484-536a-8855-f4b988ef5bff",
+      "type": "category_grid",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Shop by category",
+       "title": "For her, for him, for all",
+       "link": {
+        "label": "Shop all",
+        "href": "/shop"
+       }
+      }
+     },
+     {
+      "id": "ae7db518-7560-5792-907d-97b3aa450f6e",
+      "type": "product_carousel",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Best sellers",
+       "title": "The signatures",
+       "products": {
+        "source": "best_sellers",
+        "slug": null,
+        "limit": 4
+       },
+       "link": {
+        "label": "View all",
+        "href": "/best-sellers"
+       },
+       "layout": "grid"
+      }
+     },
+     {
+      "id": "27237a38-7999-5146-a235-27364b293699",
+      "type": "spotlight",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "The signature",
+       "product": "nicolai-leather",
+       "title": "Nicolai",
+       "title_emphasis": "Leather",
+       "body": "Apricot-soft osmanthus over supple leather and dry woods. Our most precious composition, presented in cut crystal.",
+       "image": "/images/Perfume/36.webp",
+       "image_alt": "Black crystal-cut perfume decanter against warm golden light",
+       "link": {
+        "label": "Discover",
+        "href": "/products/nicolai-leather"
+       }
+      }
+     },
+     {
+      "id": "05c26134-e775-5672-930a-28017820ddbc",
+      "type": "brand_grid",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Our houses",
+       "title": "Shop by brand",
+       "link": {
+        "label": "All brands",
+        "href": "/brands"
+       },
+       "limit": 12
+      }
+     },
+     {
+      "id": "af127405-9752-5d42-ace1-19f1ea4d68ae",
+      "type": "collection_grid",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Collections",
+       "title": "Curated worlds",
+       "link": {
+        "label": "All collections",
+        "href": "/collections"
+       },
+       "limit": 2
+      }
+     },
+     {
+      "id": "73b38f82-d1be-5a73-bb11-2a7d3e86c74d",
+      "type": "newsletter",
+      "enabled": true,
+      "settings": {
+       "title": "The Scentora letter",
+       "body": "New compositions, private previews and the occasional gift. No more than twice a month.",
+       "placeholder": "Your email",
+       "button_label": "Join"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "shop",
+   "name": "Shop",
+   "description": "All products and category listings (/shop, /shop/:category).",
+   "route": "/shop",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 3
+    },
+    {
+     "type": "product_carousel",
+     "max_instances": 2
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "results_count": {
+     "label": "Results count",
+     "default": "{count} fragrances",
+     "help": "{count} is replaced with the number of products"
+    },
+    "sort_label": {
+     "label": "Sort label",
+     "default": "Sort"
+    },
+    "sort_newest": {
+     "label": "Sort: newest",
+     "default": "Newest"
+    },
+    "sort_price_asc": {
+     "label": "Sort: price low to high",
+     "default": "Price: low to high"
+    },
+    "sort_price_desc": {
+     "label": "Sort: price high to low",
+     "default": "Price: high to low"
+    },
+    "sort_name": {
+     "label": "Sort: name",
+     "default": "Name"
+    },
+    "filter_label": {
+     "label": "Filter label",
+     "default": "Filter"
+    },
+    "filter_category": {
+     "label": "Filter: category",
+     "default": "Category"
+    },
+    "filter_brand": {
+     "label": "Filter: brand",
+     "default": "Brand"
+    },
+    "filter_clear": {
+     "label": "Clear filters",
+     "default": "Clear all"
+    },
+    "load_more": {
+     "label": "Load more",
+     "default": "Load more"
+    },
+    "empty_title": {
+     "label": "No results, title",
+     "default": "Nothing here yet"
+    },
+    "empty_body": {
+     "label": "No results, text",
+     "default": "Try another filter, or explore the full collection."
+    },
+    "empty_cta": {
+     "label": "No results, button",
+     "default": "Start exploring"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "2ed006ad-d1ac-5db3-8526-58c41118e21f",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "The collection",
+       "title": "All fragrances",
+       "description": "Oud, amber, florals and woods from the houses we love, delivered across Kuwait.",
+       "image": null
+      }
+     }
+    ],
+    "texts": {
+     "results_count": "{count} fragrances",
+     "sort_label": "Sort",
+     "sort_newest": "Newest",
+     "sort_price_asc": "Price: low to high",
+     "sort_price_desc": "Price: high to low",
+     "sort_name": "Name",
+     "filter_label": "Filter",
+     "filter_category": "Category",
+     "filter_brand": "Brand",
+     "filter_clear": "Clear all",
+     "load_more": "Load more",
+     "empty_title": "Nothing here yet",
+     "empty_body": "Try another filter, or explore the full collection.",
+     "empty_cta": "Start exploring"
+    }
+   }
+  },
+  {
+   "key": "brand",
+   "name": "Brand page",
+   "description": "A single brand (/brands/:slug). An empty title uses the brand name.",
+   "route": "/brands/:slug",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 3
+    },
+    {
+     "type": "product_carousel",
+     "max_instances": 2
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "results_count": {
+     "label": "Results count",
+     "default": "{count} fragrances",
+     "help": "{count} is replaced with the number of products"
+    },
+    "sort_label": {
+     "label": "Sort label",
+     "default": "Sort"
+    },
+    "sort_newest": {
+     "label": "Sort: newest",
+     "default": "Newest"
+    },
+    "sort_price_asc": {
+     "label": "Sort: price low to high",
+     "default": "Price: low to high"
+    },
+    "sort_price_desc": {
+     "label": "Sort: price high to low",
+     "default": "Price: high to low"
+    },
+    "sort_name": {
+     "label": "Sort: name",
+     "default": "Name"
+    },
+    "filter_label": {
+     "label": "Filter label",
+     "default": "Filter"
+    },
+    "filter_category": {
+     "label": "Filter: category",
+     "default": "Category"
+    },
+    "filter_brand": {
+     "label": "Filter: brand",
+     "default": "Brand"
+    },
+    "filter_clear": {
+     "label": "Clear filters",
+     "default": "Clear all"
+    },
+    "load_more": {
+     "label": "Load more",
+     "default": "Load more"
+    },
+    "empty_title": {
+     "label": "No results, title",
+     "default": "Nothing here yet"
+    },
+    "empty_body": {
+     "label": "No results, text",
+     "default": "Try another filter, or explore the full collection."
+    },
+    "empty_cta": {
+     "label": "No results, button",
+     "default": "Start exploring"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "49a55c3f-e303-57be-bb5e-85e792408fa3",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "The house",
+       "title": "",
+       "description": "",
+       "image": null
+      }
+     }
+    ],
+    "texts": {
+     "results_count": "{count} fragrances",
+     "sort_label": "Sort",
+     "sort_newest": "Newest",
+     "sort_price_asc": "Price: low to high",
+     "sort_price_desc": "Price: high to low",
+     "sort_name": "Name",
+     "filter_label": "Filter",
+     "filter_category": "Category",
+     "filter_brand": "Brand",
+     "filter_clear": "Clear all",
+     "load_more": "Load more",
+     "empty_title": "Nothing here yet",
+     "empty_body": "Try another filter, or explore the full collection.",
+     "empty_cta": "Start exploring"
+    }
+   }
+  },
+  {
+   "key": "collection",
+   "name": "Collection page",
+   "description": "A single collection (/collections/:slug). An empty title uses the collection name.",
+   "route": "/collections/:slug",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 3
+    },
+    {
+     "type": "product_carousel",
+     "max_instances": 2
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "results_count": {
+     "label": "Results count",
+     "default": "{count} fragrances",
+     "help": "{count} is replaced with the number of products"
+    },
+    "sort_label": {
+     "label": "Sort label",
+     "default": "Sort"
+    },
+    "sort_newest": {
+     "label": "Sort: newest",
+     "default": "Newest"
+    },
+    "sort_price_asc": {
+     "label": "Sort: price low to high",
+     "default": "Price: low to high"
+    },
+    "sort_price_desc": {
+     "label": "Sort: price high to low",
+     "default": "Price: high to low"
+    },
+    "sort_name": {
+     "label": "Sort: name",
+     "default": "Name"
+    },
+    "filter_label": {
+     "label": "Filter label",
+     "default": "Filter"
+    },
+    "filter_category": {
+     "label": "Filter: category",
+     "default": "Category"
+    },
+    "filter_brand": {
+     "label": "Filter: brand",
+     "default": "Brand"
+    },
+    "filter_clear": {
+     "label": "Clear filters",
+     "default": "Clear all"
+    },
+    "load_more": {
+     "label": "Load more",
+     "default": "Load more"
+    },
+    "empty_title": {
+     "label": "No results, title",
+     "default": "Nothing here yet"
+    },
+    "empty_body": {
+     "label": "No results, text",
+     "default": "Try another filter, or explore the full collection."
+    },
+    "empty_cta": {
+     "label": "No results, button",
+     "default": "Start exploring"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "3b3b71b5-97d8-5d16-b119-4b0be4392e2e",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Collection",
+       "title": "",
+       "description": "",
+       "image": null
+      }
+     }
+    ],
+    "texts": {
+     "results_count": "{count} fragrances",
+     "sort_label": "Sort",
+     "sort_newest": "Newest",
+     "sort_price_asc": "Price: low to high",
+     "sort_price_desc": "Price: high to low",
+     "sort_name": "Name",
+     "filter_label": "Filter",
+     "filter_category": "Category",
+     "filter_brand": "Brand",
+     "filter_clear": "Clear all",
+     "load_more": "Load more",
+     "empty_title": "Nothing here yet",
+     "empty_body": "Try another filter, or explore the full collection.",
+     "empty_cta": "Start exploring"
+    }
+   }
+  },
+  {
+   "key": "best_sellers",
+   "name": "Best sellers",
+   "description": "The best sellers listing.",
+   "route": "/best-sellers",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 3
+    },
+    {
+     "type": "product_carousel",
+     "max_instances": 2
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "results_count": {
+     "label": "Results count",
+     "default": "{count} fragrances",
+     "help": "{count} is replaced with the number of products"
+    },
+    "sort_label": {
+     "label": "Sort label",
+     "default": "Sort"
+    },
+    "sort_newest": {
+     "label": "Sort: newest",
+     "default": "Newest"
+    },
+    "sort_price_asc": {
+     "label": "Sort: price low to high",
+     "default": "Price: low to high"
+    },
+    "sort_price_desc": {
+     "label": "Sort: price high to low",
+     "default": "Price: high to low"
+    },
+    "sort_name": {
+     "label": "Sort: name",
+     "default": "Name"
+    },
+    "filter_label": {
+     "label": "Filter label",
+     "default": "Filter"
+    },
+    "filter_category": {
+     "label": "Filter: category",
+     "default": "Category"
+    },
+    "filter_brand": {
+     "label": "Filter: brand",
+     "default": "Brand"
+    },
+    "filter_clear": {
+     "label": "Clear filters",
+     "default": "Clear all"
+    },
+    "load_more": {
+     "label": "Load more",
+     "default": "Load more"
+    },
+    "empty_title": {
+     "label": "No results, title",
+     "default": "Nothing here yet"
+    },
+    "empty_body": {
+     "label": "No results, text",
+     "default": "Try another filter, or explore the full collection."
+    },
+    "empty_cta": {
+     "label": "No results, button",
+     "default": "Start exploring"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "a7447255-ea33-584f-90af-5649771ff523",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Best sellers",
+       "title": "The signatures",
+       "description": "The compositions our clients return to, again and again.",
+       "image": null
+      }
+     }
+    ],
+    "texts": {
+     "results_count": "{count} fragrances",
+     "sort_label": "Sort",
+     "sort_newest": "Newest",
+     "sort_price_asc": "Price: low to high",
+     "sort_price_desc": "Price: high to low",
+     "sort_name": "Name",
+     "filter_label": "Filter",
+     "filter_category": "Category",
+     "filter_brand": "Brand",
+     "filter_clear": "Clear all",
+     "load_more": "Load more",
+     "empty_title": "Nothing here yet",
+     "empty_body": "Try another filter, or explore the full collection.",
+     "empty_cta": "Start exploring"
+    }
+   }
+  },
+  {
+   "key": "product",
+   "name": "Product page",
+   "description": "Labels on every product page, plus optional sections below the product.",
+   "route": "/products/:slug",
+   "allowed_sections": [
+    {
+     "type": "product_carousel",
+     "max_instances": 3
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "breadcrumb_home": {
+     "label": "Breadcrumb: home",
+     "default": "Home"
+    },
+    "size_label": {
+     "label": "Size label",
+     "default": "Size"
+    },
+    "quantity_label": {
+     "label": "Quantity label",
+     "default": "Quantity"
+    },
+    "add_to_bag": {
+     "label": "Add to bag button",
+     "default": "Add to bag"
+    },
+    "sold_out": {
+     "label": "Sold out button",
+     "default": "Sold out"
+    },
+    "low_stock": {
+     "label": "Low stock note",
+     "default": "Only {count} left",
+     "help": "{count} is replaced with the stock left"
+    },
+    "save_to_wishlist": {
+     "label": "Save to wishlist",
+     "default": "Save to wishlist"
+    },
+    "remove_from_wishlist": {
+     "label": "Remove from wishlist",
+     "default": "Remove from wishlist"
+    },
+    "delivery_note": {
+     "label": "Delivery note",
+     "default": "Complimentary delivery across Kuwait"
+    },
+    "payment_note": {
+     "label": "Payment note",
+     "default": "Pay cash on delivery"
+    },
+    "returns_note": {
+     "label": "Returns note",
+     "default": "Returns within 15 days of delivery"
+    },
+    "authenticity_note": {
+     "label": "Authenticity note",
+     "default": "Authentic & sealed"
+    },
+    "description_heading": {
+     "label": "Description heading",
+     "default": "The composition"
+    },
+    "notes_heading": {
+     "label": "Notes heading",
+     "default": "Notes"
+    },
+    "notes_top": {
+     "label": "Top notes label",
+     "default": "Top"
+    },
+    "notes_heart": {
+     "label": "Heart notes label",
+     "default": "Heart"
+    },
+    "notes_base": {
+     "label": "Base notes label",
+     "default": "Base"
+    },
+    "reviews_heading": {
+     "label": "Reviews heading",
+     "default": "What clients say"
+    },
+    "reviews_empty": {
+     "label": "No reviews",
+     "default": "No reviews yet. Be the first to share your impression."
+    },
+    "review_write": {
+     "label": "Write a review button",
+     "default": "Write a review"
+    },
+    "review_rating": {
+     "label": "Review rating label",
+     "default": "Rating"
+    },
+    "review_publish": {
+     "label": "Publish review button",
+     "default": "Publish review"
+    },
+    "review_thanks": {
+     "label": "Review published message",
+     "default": "Thank you, your review is published."
+    },
+    "review_sign_in": {
+     "label": "Sign in to review",
+     "default": "Sign in to write a review."
+    },
+    "verified_purchase": {
+     "label": "Verified purchase badge",
+     "default": "Verified purchase"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "2243719a-d4ba-57d2-9042-100b5bd99954",
+      "type": "product_carousel",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "From the same family",
+       "title": "You may also like",
+       "products": {
+        "source": "related",
+        "slug": null,
+        "limit": 4
+       },
+       "link": null,
+       "layout": "grid"
+      }
+     }
+    ],
+    "texts": {
+     "breadcrumb_home": "Home",
+     "size_label": "Size",
+     "quantity_label": "Quantity",
+     "add_to_bag": "Add to bag",
+     "sold_out": "Sold out",
+     "low_stock": "Only {count} left",
+     "save_to_wishlist": "Save to wishlist",
+     "remove_from_wishlist": "Remove from wishlist",
+     "delivery_note": "Complimentary delivery across Kuwait",
+     "payment_note": "Pay cash on delivery",
+     "returns_note": "Returns within 15 days of delivery",
+     "authenticity_note": "Authentic & sealed",
+     "description_heading": "The composition",
+     "notes_heading": "Notes",
+     "notes_top": "Top",
+     "notes_heart": "Heart",
+     "notes_base": "Base",
+     "reviews_heading": "What clients say",
+     "reviews_empty": "No reviews yet. Be the first to share your impression.",
+     "review_write": "Write a review",
+     "review_rating": "Rating",
+     "review_publish": "Publish review",
+     "review_thanks": "Thank you, your review is published.",
+     "review_sign_in": "Sign in to write a review.",
+     "verified_purchase": "Verified purchase"
+    }
+   }
+  },
+  {
+   "key": "cart",
+   "name": "Bag",
+   "description": "Labels on the bag page.",
+   "route": "/cart",
+   "allowed_sections": [],
+   "text_keys": {
+    "title": {
+     "label": "Page title",
+     "default": "Your selection"
+    },
+    "empty_title": {
+     "label": "Empty bag, title",
+     "default": "Your bag is empty"
+    },
+    "empty_body": {
+     "label": "Empty bag, text",
+     "default": "Discover rare oud, amber and floral compositions."
+    },
+    "empty_cta": {
+     "label": "Empty bag, button",
+     "default": "Start exploring"
+    },
+    "quantity_decrease": {
+     "label": "Decrease quantity (screen readers)",
+     "default": "Decrease quantity"
+    },
+    "quantity_increase": {
+     "label": "Increase quantity (screen readers)",
+     "default": "Increase quantity"
+    },
+    "remove": {
+     "label": "Remove item",
+     "default": "Remove"
+    },
+    "unavailable_item": {
+     "label": "Unavailable item",
+     "default": "No longer available, please remove it"
+    },
+    "adjust_items": {
+     "label": "Adjust items notice",
+     "default": "Adjust the items marked above to continue."
+    },
+    "summary_heading": {
+     "label": "Summary heading",
+     "default": "Summary"
+    },
+    "subtotal": {
+     "label": "Subtotal",
+     "default": "Subtotal"
+    },
+    "delivery": {
+     "label": "Delivery",
+     "default": "Delivery"
+    },
+    "delivery_free": {
+     "label": "Free delivery",
+     "default": "Complimentary"
+    },
+    "total": {
+     "label": "Total",
+     "default": "Total"
+    },
+    "summary_note": {
+     "label": "Summary note",
+     "default": "Delivery and coupons are calculated at checkout."
+    },
+    "checkout_button": {
+     "label": "Checkout button",
+     "default": "Checkout"
+    },
+    "continue_shopping": {
+     "label": "Continue shopping",
+     "default": "Continue shopping"
+    }
+   },
+   "default_content": {
+    "sections": [],
+    "texts": {
+     "title": "Your selection",
+     "empty_title": "Your bag is empty",
+     "empty_body": "Discover rare oud, amber and floral compositions.",
+     "empty_cta": "Start exploring",
+     "quantity_decrease": "Decrease quantity",
+     "quantity_increase": "Increase quantity",
+     "remove": "Remove",
+     "unavailable_item": "No longer available, please remove it",
+     "adjust_items": "Adjust the items marked above to continue.",
+     "summary_heading": "Summary",
+     "subtotal": "Subtotal",
+     "delivery": "Delivery",
+     "delivery_free": "Complimentary",
+     "total": "Total",
+     "summary_note": "Delivery and coupons are calculated at checkout.",
+     "checkout_button": "Checkout",
+     "continue_shopping": "Continue shopping"
+    }
+   }
+  },
+  {
+   "key": "checkout",
+   "name": "Checkout",
+   "description": "Labels on the checkout page.",
+   "route": "/checkout",
+   "allowed_sections": [],
+   "text_keys": {
+    "title": {
+     "label": "Page title",
+     "default": "Checkout"
+    },
+    "secure_note": {
+     "label": "Secure checkout note",
+     "default": "Secure checkout"
+    },
+    "contact_heading": {
+     "label": "Contact heading",
+     "default": "Contact"
+    },
+    "name_label": {
+     "label": "Name label",
+     "default": "Full name"
+    },
+    "email_label": {
+     "label": "Email label",
+     "default": "Email"
+    },
+    "phone_label": {
+     "label": "Phone label",
+     "default": "Phone"
+    },
+    "address_heading": {
+     "label": "Address heading",
+     "default": "Delivery address"
+    },
+    "area_label": {
+     "label": "Area label",
+     "default": "Area"
+    },
+    "address_label": {
+     "label": "Address label",
+     "default": "Address"
+    },
+    "address_placeholder": {
+     "label": "Address placeholder",
+     "default": "Block, street, building"
+    },
+    "country_default": {
+     "label": "Country",
+     "default": "Kuwait"
+    },
+    "notes_label": {
+     "label": "Order notes label",
+     "default": "Order notes (optional)"
+    },
+    "payment_heading": {
+     "label": "Payment heading",
+     "default": "Payment"
+    },
+    "cod_title": {
+     "label": "Cash on delivery, title",
+     "default": "Pay cash on delivery"
+    },
+    "cod_body": {
+     "label": "Cash on delivery, text",
+     "default": "Pay in cash when your order arrives."
+    },
+    "coupon_label": {
+     "label": "Coupon label",
+     "default": "Coupon code"
+    },
+    "coupon_apply": {
+     "label": "Apply coupon button",
+     "default": "Apply"
+    },
+    "summary_heading": {
+     "label": "Summary heading",
+     "default": "Your order"
+    },
+    "subtotal": {
+     "label": "Subtotal",
+     "default": "Subtotal"
+    },
+    "discount": {
+     "label": "Discount",
+     "default": "Discount"
+    },
+    "delivery": {
+     "label": "Delivery",
+     "default": "Delivery"
+    },
+    "delivery_free": {
+     "label": "Free delivery",
+     "default": "Complimentary"
+    },
+    "total": {
+     "label": "Total",
+     "default": "Total"
+    },
+    "place_order": {
+     "label": "Place order button",
+     "default": "Place order"
+    },
+    "terms_note": {
+     "label": "Terms note",
+     "default": "By placing your order you agree to our terms."
+    },
+    "success_title": {
+     "label": "Order placed, title",
+     "default": "Thank you"
+    },
+    "success_body": {
+     "label": "Order placed, text",
+     "default": "Your order is placed. We will call to confirm delivery."
+    },
+    "success_cta": {
+     "label": "Order placed, button",
+     "default": "Continue shopping"
+    }
+   },
+   "default_content": {
+    "sections": [],
+    "texts": {
+     "title": "Checkout",
+     "secure_note": "Secure checkout",
+     "contact_heading": "Contact",
+     "name_label": "Full name",
+     "email_label": "Email",
+     "phone_label": "Phone",
+     "address_heading": "Delivery address",
+     "area_label": "Area",
+     "address_label": "Address",
+     "address_placeholder": "Block, street, building",
+     "country_default": "Kuwait",
+     "notes_label": "Order notes (optional)",
+     "payment_heading": "Payment",
+     "cod_title": "Pay cash on delivery",
+     "cod_body": "Pay in cash when your order arrives.",
+     "coupon_label": "Coupon code",
+     "coupon_apply": "Apply",
+     "summary_heading": "Your order",
+     "subtotal": "Subtotal",
+     "discount": "Discount",
+     "delivery": "Delivery",
+     "delivery_free": "Complimentary",
+     "total": "Total",
+     "place_order": "Place order",
+     "terms_note": "By placing your order you agree to our terms.",
+     "success_title": "Thank you",
+     "success_body": "Your order is placed. We will call to confirm delivery.",
+     "success_cta": "Continue shopping"
+    }
+   }
+  },
+  {
+   "key": "auth",
+   "name": "Sign in & register",
+   "description": "Labels on sign in, register and forgot password.",
+   "route": "/account/login",
+   "allowed_sections": [],
+   "text_keys": {
+    "login_title": {
+     "label": "Sign in, title",
+     "default": "Welcome back"
+    },
+    "login_subtitle": {
+     "label": "Sign in, text",
+     "default": "Your orders, addresses and wishlist in one place."
+    },
+    "login_button": {
+     "label": "Sign in, button",
+     "default": "Sign in"
+    },
+    "register_prompt": {
+     "label": "Sign in, register prompt",
+     "default": "New to Scentora?"
+    },
+    "register_link": {
+     "label": "Sign in, register link",
+     "default": "Create an account"
+    },
+    "forgot_link": {
+     "label": "Forgot password link",
+     "default": "Forgot your password?"
+    },
+    "register_title": {
+     "label": "Register, title",
+     "default": "Join Scentora"
+    },
+    "register_subtitle": {
+     "label": "Register, text",
+     "default": "Save addresses, track orders and keep your wishlist."
+    },
+    "register_button": {
+     "label": "Register, button",
+     "default": "Create account"
+    },
+    "login_prompt": {
+     "label": "Register, sign-in prompt",
+     "default": "Already have an account?"
+    },
+    "login_link": {
+     "label": "Register, sign-in link",
+     "default": "Sign in"
+    },
+    "forgot_title": {
+     "label": "Forgot password, title",
+     "default": "Reset your password"
+    },
+    "forgot_subtitle": {
+     "label": "Forgot password, text",
+     "default": "Enter your email and we will send you a code to choose a new password."
+    },
+    "forgot_button": {
+     "label": "Forgot password, button",
+     "default": "Send code"
+    },
+    "reset_button": {
+     "label": "Reset password, button",
+     "default": "Save new password"
+    },
+    "name_label": {
+     "label": "Name label",
+     "default": "Full name"
+    },
+    "email_label": {
+     "label": "Email label",
+     "default": "Email"
+    },
+    "password_label": {
+     "label": "Password label",
+     "default": "Password"
+    }
+   },
+   "default_content": {
+    "sections": [],
+    "texts": {
+     "login_title": "Welcome back",
+     "login_subtitle": "Your orders, addresses and wishlist in one place.",
+     "login_button": "Sign in",
+     "register_prompt": "New to Scentora?",
+     "register_link": "Create an account",
+     "forgot_link": "Forgot your password?",
+     "register_title": "Join Scentora",
+     "register_subtitle": "Save addresses, track orders and keep your wishlist.",
+     "register_button": "Create account",
+     "login_prompt": "Already have an account?",
+     "login_link": "Sign in",
+     "forgot_title": "Reset your password",
+     "forgot_subtitle": "Enter your email and we will send you a code to choose a new password.",
+     "forgot_button": "Send code",
+     "reset_button": "Save new password",
+     "name_label": "Full name",
+     "email_label": "Email",
+     "password_label": "Password"
+    }
+   }
+  },
+  {
+   "key": "account",
+   "name": "My account",
+   "description": "Labels in the customer account area.",
+   "route": "/account",
+   "allowed_sections": [],
+   "text_keys": {
+    "title": {
+     "label": "Page title",
+     "default": "My account"
+    },
+    "greeting": {
+     "label": "Greeting",
+     "default": "Welcome, {name}",
+     "help": "{name} is replaced with the customer name"
+    },
+    "orders_heading": {
+     "label": "Orders heading",
+     "default": "Orders"
+    },
+    "orders_empty": {
+     "label": "No orders",
+     "default": "You have not placed an order yet."
+    },
+    "order_view": {
+     "label": "View order",
+     "default": "View"
+    },
+    "order_cancel": {
+     "label": "Cancel order",
+     "default": "Cancel order"
+    },
+    "order_return": {
+     "label": "Request return",
+     "default": "Request a return"
+    },
+    "addresses_heading": {
+     "label": "Addresses heading",
+     "default": "Addresses"
+    },
+    "addresses_empty": {
+     "label": "No addresses",
+     "default": "Addresses you use at checkout can be saved here."
+    },
+    "address_add": {
+     "label": "Add address",
+     "default": "Add an address"
+    },
+    "address_default": {
+     "label": "Default address badge",
+     "default": "Default"
+    },
+    "wishlist_heading": {
+     "label": "Wishlist heading",
+     "default": "Wishlist"
+    },
+    "wishlist_empty": {
+     "label": "Empty wishlist",
+     "default": "Save the fragrances you love and find them here."
+    },
+    "profile_heading": {
+     "label": "Profile heading",
+     "default": "Profile"
+    },
+    "track_order": {
+     "label": "Track an order link",
+     "default": "Track an order"
+    },
+    "sign_out": {
+     "label": "Sign out",
+     "default": "Sign out"
+    }
+   },
+   "default_content": {
+    "sections": [],
+    "texts": {
+     "title": "My account",
+     "greeting": "Welcome, {name}",
+     "orders_heading": "Orders",
+     "orders_empty": "You have not placed an order yet.",
+     "order_view": "View",
+     "order_cancel": "Cancel order",
+     "order_return": "Request a return",
+     "addresses_heading": "Addresses",
+     "addresses_empty": "Addresses you use at checkout can be saved here.",
+     "address_add": "Add an address",
+     "address_default": "Default",
+     "wishlist_heading": "Wishlist",
+     "wishlist_empty": "Save the fragrances you love and find them here.",
+     "profile_heading": "Profile",
+     "track_order": "Track an order",
+     "sign_out": "Sign out"
+    }
+   }
+  },
+  {
+   "key": "about",
+   "name": "About",
+   "description": "Content page at /about.",
+   "route": "/about",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "e18f82a9-52ce-55c9-bbcc-6948d43dd02a",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Our story",
+       "title": "The house of Scentora",
+       "description": "Timeless scents, lasting impressions.",
+       "image": null
+      }
+     },
+     {
+      "id": "c028f523-d2a0-5649-9cb0-11a140c66e7d",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "Born in Kuwait",
+       "body": "Scentora began with a simple belief: a fragrance should be as considered as the person who wears it.\n\nWe source rare **oud**, **saffron** and **amber** from trusted growers and compose them in small batches, so every bottle is as the perfumer intended.",
+       "align": "left"
+      }
+     },
+     {
+      "id": "31084220-d56c-57c3-875a-d909afca4d3a",
+      "type": "image_with_text",
+      "enabled": true,
+      "settings": {
+       "image": "/images/Perfume/12.webp",
+       "image_alt": "",
+       "eyebrow": "Craft",
+       "title": "Hand-finished bottles",
+       "body": "Each flacon is polished, filled and sealed by hand, then delivered to your door across Kuwait.",
+       "link": {
+        "label": "Discover the collection",
+        "href": "/shop"
+       },
+       "image_side": "left"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "shipping_returns",
+   "name": "Shipping & returns",
+   "description": "Content page at /shipping-returns.",
+   "route": "/shipping-returns",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "3104dc52-9227-55c2-96bd-372395430e92",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Help",
+       "title": "Shipping & returns",
+       "description": "",
+       "image": null
+      }
+     },
+     {
+      "id": "f25068aa-bbd3-597d-9aba-13c8f10cefca",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "Delivery",
+       "body": "We deliver across Kuwait. Delivery is **complimentary** on qualifying orders, and you pay **cash on delivery** when your order arrives.\n\n- Orders placed before 4 pm are usually delivered the next working day.\n- You will receive a call to confirm your delivery time.",
+       "align": "left"
+      }
+     },
+     {
+      "id": "a6d09330-ecf5-5e9e-acdf-e9f709f9e6ce",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "Returns",
+       "body": "Changed your mind? Unopened, sealed fragrances can be returned within **15 days** of delivery. Request a return from your account or [contact us](/contact).",
+       "align": "left"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "privacy",
+   "name": "Privacy policy",
+   "description": "Content page at /privacy.",
+   "route": "/privacy",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "413a8b3c-579b-533e-ab57-ee72f66746a8",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Legal",
+       "title": "Privacy policy",
+       "description": "",
+       "image": null
+      }
+     },
+     {
+      "id": "fc4d576c-1360-588d-871c-57ab95f4ed5c",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "",
+       "body": "We collect only what we need to deliver your order and look after your account: your name, contact details, delivery address and order history.\n\nWe never sell your data. You can ask us to correct or delete it at any time by writing to our concierge.",
+       "align": "left"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "terms",
+   "name": "Terms & conditions",
+   "description": "Content page at /terms.",
+   "route": "/terms",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "d055f49f-0fb9-5525-bcd3-22c2eab1f647",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Legal",
+       "title": "Terms & conditions",
+       "description": "",
+       "image": null
+      }
+     },
+     {
+      "id": "412f7613-187e-5c18-814e-240af7b2daca",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "",
+       "body": "Prices are shown in Kuwaiti dinar (KWD) and include VAT where applicable. Payment is cash on delivery.\n\nOrders are confirmed by phone before dispatch. Returns are accepted within 15 days of delivery for unopened, sealed products.",
+       "align": "left"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "faqs",
+   "name": "FAQs",
+   "description": "Content page at /faqs.",
+   "route": "/faqs",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "5585d897-4e9e-51b0-b358-52ea6823884c",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Help",
+       "title": "Questions, answered",
+       "description": "",
+       "image": null
+      }
+     },
+     {
+      "id": "bdb75e4a-ed02-53ea-a6db-bd3b579f5898",
+      "type": "faq_list",
+      "enabled": true,
+      "settings": {
+       "title": "",
+       "intro": ""
+      }
+     }
+    ],
+    "texts": {}
+   }
+  },
+  {
+   "key": "contact",
+   "name": "Contact",
+   "description": "Content page at /contact.",
+   "route": "/contact",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {
+    "form_heading": {
+     "label": "Form heading",
+     "default": "Write to us"
+    },
+    "name_label": {
+     "label": "Name label",
+     "default": "Name"
+    },
+    "email_label": {
+     "label": "Email label",
+     "default": "Email"
+    },
+    "phone_label": {
+     "label": "Phone label",
+     "default": "Phone (optional)"
+    },
+    "subject_label": {
+     "label": "Subject label",
+     "default": "Subject"
+    },
+    "message_label": {
+     "label": "Message label",
+     "default": "Message"
+    },
+    "submit": {
+     "label": "Send button",
+     "default": "Send message"
+    },
+    "success": {
+     "label": "Sent message",
+     "default": "Thank you. Our concierge will reply within one working day."
+    },
+    "details_heading": {
+     "label": "Contact details heading",
+     "default": "Concierge"
+    },
+    "hours": {
+     "label": "Opening hours",
+     "default": "Saturday to Thursday, 10:00–22:00 (Kuwait time)"
+    }
+   },
+   "default_content": {
+    "sections": [
+     {
+      "id": "5ffff1ac-a1f1-5a05-97e5-7eb1449dc9ea",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Concierge",
+       "title": "Contact us",
+       "description": "Questions about a fragrance or an order? We are here to help.",
+       "image": null
+      }
+     }
+    ],
+    "texts": {
+     "form_heading": "Write to us",
+     "name_label": "Name",
+     "email_label": "Email",
+     "phone_label": "Phone (optional)",
+     "subject_label": "Subject",
+     "message_label": "Message",
+     "submit": "Send message",
+     "success": "Thank you. Our concierge will reply within one working day.",
+     "details_heading": "Concierge",
+     "hours": "Saturday to Thursday, 10:00–22:00 (Kuwait time)"
+    }
+   }
+  },
+  {
+   "key": "guide",
+   "name": "Fragrance guide",
+   "description": "Content page at /guide.",
+   "route": "/guide",
+   "allowed_sections": [
+    {
+     "type": "page_header",
+     "fixed": true,
+     "max_instances": 1
+    },
+    {
+     "type": "rich_text",
+     "max_instances": 10
+    },
+    {
+     "type": "image_with_text",
+     "max_instances": 10
+    },
+    {
+     "type": "faq_list",
+     "max_instances": 1
+    },
+    {
+     "type": "newsletter",
+     "max_instances": 1
+    }
+   ],
+   "text_keys": {},
+   "default_content": {
+    "sections": [
+     {
+      "id": "01aa0f70-bc70-5157-822f-620ce27c9ef4",
+      "type": "page_header",
+      "enabled": true,
+      "settings": {
+       "eyebrow": "Fragrance guide",
+       "title": "Finding your signature",
+       "description": "A short guide to the families, the notes and how to wear them.",
+       "image": null
+      }
+     },
+     {
+      "id": "912ef4a5-cb98-5b7a-b3a0-16ceb26ee29a",
+      "type": "rich_text",
+      "enabled": true,
+      "settings": {
+       "title": "The families",
+       "body": "- **Oud**: deep, resinous and smoky, the heart of Arabian perfumery.\n- **Amber**: warm, sweet and enveloping.\n- **Floral**: rose, jasmine and orange blossom, from fresh to opulent.\n- **Woody**: sandalwood, cedar and vetiver.",
+       "align": "left"
+      }
+     },
+     {
+      "id": "d8b11cef-4c6b-598f-b6cd-c4242eef7f98",
+      "type": "image_with_text",
+      "enabled": true,
+      "settings": {
+       "image": "/images/Perfume/9.webp",
+       "image_alt": "",
+       "eyebrow": "How to wear",
+       "title": "Apply to pulse points",
+       "body": "Spray on the wrists, neck and behind the ears. Let it settle; do not rub. Oud and amber last longest on moisturised skin.",
+       "link": {
+        "label": "Shop oud",
+        "href": "/shop?search=oud"
+       },
+       "image_side": "right"
+      }
+     }
+    ],
+    "texts": {}
+   }
+  }
+ ]
+}

@@ -1,39 +1,46 @@
 @import "tailwindcss";
 
-  @theme {
-    --color-pageBg: #fef8e8;
-    --color-pageBgAlt: #fffaf0;
-    --color-accent: #FC8C3D;
-    --color-accentLight: #FFCC70;
-    --color-textPrimary: #262626;
-    --color-textSecondary: #6B6B6B;
-    --color-cardBg: #fdefca;
-    --color-borderRing: #262626;
-    --color-btnAccent: linear-gradient(90deg, #F9A826 0%, #FFCC70 100%);
+/*
+ * Scentora "Luxe" theme: white, ink and champagne gold.
+ * Old token names (pageBg, accent, textPrimary, cardBg…) are kept and re-pointed
+ * so legacy pages pick up the new look without edits.
+ */
+@theme {
+  --color-ink: #0b0b0b;
+  --color-ink-soft: #2a2620;
+  --color-gold: #b08d57;
+  --color-gold-text: #8a6a35;
+  --color-champagne: #e9d9b6;
+  --color-ivory: #fbf8f2;
+  --color-line: #ece4d4;
+  --color-muted: #6b6458;
 
-    --shadow-card: 0 16px 32px rgba(0, 0, 0, 0.07);
-    --shadow-img: 0 24px 40px rgba(0, 0, 0, 0.15);
+  --color-pageBg: #ffffff;
+  --color-pageBgAlt: #fbf8f2;
+  --color-accent: #8a6a35;
+  --color-accentLight: #e9d9b6;
+  --color-textPrimary: #0b0b0b;
+  --color-textSecondary: #6b6458;
+  --color-cardBg: #fbf8f2;
+  --color-borderRing: #0b0b0b;
 
-    --font-heading: Georgia, "Times New Roman", serif;
-    --font-body: Arial, Helvetica, sans-serif;
-    --radius-pill: 9999px;
-    --radius-soft: 12px;
+  --shadow-card: 0 1px 2px rgba(11, 11, 11, 0.04), 0 8px 24px rgba(11, 11, 11, 0.05);
+  --shadow-img: 0 12px 32px rgba(11, 11, 11, 0.1);
 
-    --bg-hero-stripes: repeating-linear-gradient(to right,
-        rgba(0, 0, 0, 0) 0px,
-        rgba(0, 0, 0, 0) 20px,
-        rgba(0, 0, 0, 0.03) 20px,
-        rgba(0, 0, 0, 0.03) 24px);
+  --font-heading: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --font-body: var(--font-jost), "Jost", system-ui, sans-serif;
+  --font-display: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  --radius-pill: 9999px;
+  --radius-soft: 10px;
+}
 
-    
-  }
-
-/* smooth text rendering / reset tweaks */
 :root {
   color-scheme: light;
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -42,14 +49,15 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-/* make sure body uses our body font by default */
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  font-family: var(--font-body), system-ui, sans-serif;
-  background-color: var(--color-pageBg);
-  color: var(--color-textPrimary);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  background-color: #ffffff;
+  color: #0b0b0b;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -60,4 +68,242 @@ canvas,
 svg {
   display: block;
   max-width: 100%;
+}
+
+::selection {
+  background: #e9d9b6;
+  color: #0b0b0b;
+}
+
+/* Small uppercase label used across the storefront. */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #8a6a35;
+}
+
+/* ======================================================================================
+ * Storefront "champagne glass" (same visual language as the admin console's cms-glass,
+ * scoped to the storefront with sf-* names so the CMS tokens stay untouched).
+ * ==================================================================================== */
+:root {
+  --sf-canvas: #f7f0e3;
+  --sf-ink: #0b0b0b;
+  --sf-text: #2a2620;
+  --sf-muted: #5e5a52;
+  --sf-line: #efe5d2;
+  --sf-line-strong: #e2d6bf;
+  --sf-gold: #b08d57;
+  --sf-gold-text: #7a5a28;
+  --sf-champagne: #e9d9b6;
+  --sf-honey: #e8b64a;
+  --sf-shadow: 0 24px 60px -28px rgba(122, 90, 40, 0.35);
+  /* Height of the mobile bottom tab bar (0 on desktop); sticky bottom bars sit above it. */
+  --sf-tabbar-h: calc(72px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 1024px) {
+  :root {
+    --sf-tabbar-h: 0px;
+  }
+}
+
+/* In the components layer so Tailwind utilities (bg-*, rounded-*, h-*) can override these. */
+@layer components {
+.sf-root {
+  background-color: var(--sf-canvas);
+  color: var(--sf-ink);
+}
+.sf-root :focus-visible {
+  outline: 2px solid var(--sf-gold);
+  outline-offset: 2px;
+}
+
+/* floating glass surface */
+.sf-glass {
+  background-color: rgba(255, 253, 248, 0.58);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid var(--sf-line);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), var(--sf-shadow);
+}
+/* where text sits on busy backgrounds (forms, summaries): more opaque for AA contrast */
+.sf-glass-strong {
+  background-color: rgba(255, 253, 248, 0.84);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--sf-line);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), var(--sf-shadow);
+}
+.sf-popover {
+  background-color: rgba(255, 253, 248, 0.95);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  backdrop-filter: blur(24px) saturate(1.4);
+  border: 1px solid var(--sf-line-strong);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.65), 0 24px 50px -18px rgba(40, 28, 10, 0.4);
+}
+
+/* titles end in a gold dot, like the console's page titles */
+.sf-dot::after {
+  content: ".";
+  color: var(--sf-gold);
+}
+
+/* buttons */
+.sf-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0 1.75rem;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.sf-btn:disabled,
+.sf-btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.sf-btn-primary {
+  background-image: linear-gradient(180deg, #8f6e39, #76582a);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(122, 90, 40, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.sf-btn-primary:hover:not(:disabled) {
+  background-image: linear-gradient(180deg, #7f6131, #664b22);
+}
+.sf-btn-secondary {
+  border: 1px solid var(--sf-line-strong);
+  background-color: rgba(255, 255, 255, 0.75);
+  color: var(--sf-ink);
+}
+.sf-btn-secondary:hover:not(:disabled) {
+  border-color: var(--sf-gold);
+  background-color: #fff;
+}
+.sf-btn-dark {
+  background-color: var(--sf-ink);
+  color: #fff;
+}
+.sf-btn-dark:hover:not(:disabled) {
+  background-color: #2a2620;
+}
+
+/* form fields */
+.sf-input {
+  margin-top: 0.5rem;
+  display: block;
+  height: 48px;
+  width: 100%;
+  border-radius: 0.875rem;
+  border: 1px solid var(--sf-line-strong);
+  background-color: rgba(255, 255, 255, 0.82);
+  padding: 0 1rem;
+  font-size: 15px;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--sf-ink);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+textarea.sf-input {
+  height: auto;
+  padding: 0.75rem 1rem;
+}
+.sf-input:focus {
+  border-color: var(--sf-gold);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(176, 141, 87, 0.18);
+}
+.sf-input::placeholder {
+  color: #8f8676;
+}
+.sf-label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+/* soft-tinted chips / pills */
+.sf-chip {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid var(--sf-line-strong);
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 0 1rem;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--sf-text);
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.sf-chip:hover {
+  border-color: var(--sf-gold);
+}
+.sf-chip[aria-pressed="true"],
+.sf-chip[data-active="true"] {
+  border-color: #d9c08a;
+  background-color: #f6eedd;
+  color: var(--sf-gold-text);
+}
+
+.sf-scrollbar-none {
+  scrollbar-width: none;
+}
+.sf-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* motion */
+@keyframes sf-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sf-slide-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes sf-slide-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes sf-slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes sf-pop {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.sf-anim-fade { animation: sf-fade-in 0.2s ease-out both; }
+.sf-anim-left { animation: sf-slide-left 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sf-anim-right { animation: sf-slide-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sf-anim-up { animation: sf-slide-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sf-anim-pop { animation: sf-pop 0.18s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .sf-root *,
+  .sf-root *::before,
+  .sf-root *::after,
+  .sf-anim-fade,
+  .sf-anim-left,
+  .sf-anim-right,
+  .sf-anim-up,
+  .sf-anim-pop {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 }
