@@ -5,6 +5,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
 import { CheckField, Drawer, FormGrid, ImagePreview, MultiSelect, RowEditButton, TextArea, TextField, blankToNull, blankToUndefined, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Button, Spinner, type Column } from "@/components/admin/ui";
@@ -100,11 +101,14 @@ function CollectionForm({ collection, onClose }: { collection: Collection | null
         <TextField label="Slug" value={form.slug} onChange={(v) => set({ slug: v })} hint={`/collections/${form.slug || "…"}`} />
       </FormGrid>
       <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <div className="flex items-end gap-3">
-        <TextField className="flex-1" label="Cover image URL" value={form.image_url} onChange={(v) => set({ image_url: v })} placeholder="/images/… or https://…" invalid={!!form.image_url && !isImageUrl(form.image_url)} />
-        <ImagePreview src={form.image_url} className="h-10 w-10" />
-      </div>
-      <TextArea label="Gallery images" value={form.images} onChange={(v) => set({ images: v })} rows={4} mono hint="One URL or site path per line." />
+      <ImageUploadField label="Cover image" value={form.image_url} onChange={(v) => set({ image_url: v })} />
+      <TextArea label="Gallery images" value={form.images} onChange={(v) => set({ images: v })} rows={4} mono hint="One URL or site path per line. Uploads below are added to the list." />
+      <ImageUploadField
+        label="Add a gallery image"
+        value=""
+        allowUrl={false}
+        onChange={(url) => url && setForm((f) => ({ ...f, images: [...linesOf(f.images), url].join("\n") }))}
+      />
       {linesOf(form.images).length ? (
         <div className="flex flex-wrap gap-2">
           {linesOf(form.images).map((u, i) => <ImagePreview key={`${u}-${i}`} src={u} className="h-14 w-14" />)}

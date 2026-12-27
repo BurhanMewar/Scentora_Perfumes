@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
-import { CheckField, Drawer, categoryTree, FormGrid, ImagePreview, RowEditButton, SelectField, TextArea, TextField, blankToNull, blankToUndefined, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
+import { CheckField, Drawer, categoryTree, FormGrid, RowEditButton, SelectField, TextArea, TextField, blankToNull, blankToUndefined, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Button, type Column } from "@/components/admin/ui";
@@ -92,10 +93,7 @@ function CategoryDrawer({ category, onClose }: { category: Category | null; onCl
         placeholder="None (top level)"
       />
       <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <div className="flex items-end gap-3">
-        <TextField className="flex-1" label="Image URL" value={form.image_url} onChange={(v) => set({ image_url: v })} placeholder="/images/… or https://…" invalid={!!form.image_url && !isImageUrl(form.image_url)} />
-        <ImagePreview src={form.image_url} className="h-10 w-10" />
-      </div>
+      <ImageUploadField label="Image" value={form.image_url} onChange={(v) => set({ image_url: v })} />
       <FormGrid>
         <TextField label="Display order" type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
         <div className="pt-5">

@@ -24,7 +24,8 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CmsProductDetail, ImageInput, ProductInput, VariantInput } from "@/types/models";
 import ConfirmButton from "./ConfirmButton";
-import { CheckField, ChipsInput, FormGrid, ImagePreview, MultiSelectField, SelectField, categoryTree, TextArea, TextField, blankToUndefined, inputClass, isImageUrl, slugify } from "./form";
+import ImageUploadField from "./ImageUploadField";
+import { CheckField, ChipsInput, FormGrid, MultiSelectField, SelectField, categoryTree, TextArea, TextField, blankToUndefined, inputClass, isImageUrl, slugify } from "./form";
 import { Alert, Badge, Button, Card, CardHeader, PageHeader, formatMoney } from "./ui";
 import { useCan } from "./useCan";
 
@@ -228,12 +229,15 @@ function ImagesEditor({ rows, onChange }: { rows: ImageDraft[]; onChange: (rows:
             const invalid = img.image_url.trim() !== "" && !isImageUrl(img.image_url);
             return (
               <li key={img.key} className="flex flex-wrap items-start gap-4 border-t border-[#F1EBDF] px-5 py-4 first:border-0">
-                <ImagePreview src={img.image_url.trim()} className="h-20 w-16" />
                 <div className="grid min-w-[240px] flex-1 gap-3 sm:grid-cols-2">
-                  <label className="text-sm sm:col-span-2">
-                    <span className="sr-only">Image URL {i + 1}</span>
-                    <input value={img.image_url} onChange={(e) => set(img.key, { image_url: e.target.value })} placeholder="/images/Perfume/1.webp or https://…" aria-invalid={invalid || undefined} className={`${inputClass} ${invalid ? "border-[#D9534F]" : ""}`} />
-                  </label>
+                  <ImageUploadField
+                    className="sm:col-span-2"
+                    variant="compact"
+                    value={img.image_url}
+                    invalid={invalid}
+                    placeholder="/images/Perfume/1.webp or https://…"
+                    onChange={(url, uploaded) => set(img.key, { image_url: url, cloudinary_public_id: uploaded.publicId ?? "" })}
+                  />
                   <label className="text-sm">
                     <span className="sr-only">Alt text {i + 1}</span>
                     <input value={img.alt_text} onChange={(e) => set(img.key, { alt_text: e.target.value })} placeholder="Alt text (describe the image)" className={inputClass} />
@@ -256,9 +260,14 @@ function ImagesEditor({ rows, onChange }: { rows: ImageDraft[]; onChange: (rows:
       ) : (
         <p className="px-5 py-6 text-sm text-[#8F8676]">No images yet. The first image is used on product cards unless another is marked primary.</p>
       )}
-      <div className="border-t border-[#F1EBDF] px-5 py-3">
+      <div className="grid gap-3 border-t border-[#F1EBDF] px-5 py-4 sm:grid-cols-[1fr_auto] sm:items-center">
+        <ImageUploadField
+          value=""
+          allowUrl={false}
+          onChange={(url, uploaded) => url && onChange([...rows, { key: nextKey(), image_url: url, alt_text: "", is_primary: rows.length === 0, cloudinary_public_id: uploaded.publicId ?? "" }])}
+        />
         <Button variant="secondary" onClick={() => onChange([...rows, { key: nextKey(), image_url: "", alt_text: "", is_primary: rows.length === 0, cloudinary_public_id: "" }])}>
-          + Add image
+          + Add by URL
         </Button>
       </div>
     </div>

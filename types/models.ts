@@ -1224,6 +1224,31 @@ export type PublishedPageLayouts = Record<string, { content: PageContent; publis
 
 // ------------------------------------------------------------------ cms bulk upload
 
+/** POST /cms/uploads/sign: params for one signed browser upload straight to Cloudinary (the secret stays on the API). */
+export interface UploadSignature {
+  cloud_name: string;
+  api_key: string;
+  /** Unix seconds; Cloudinary rejects signatures older than an hour. */
+  timestamp: number;
+  folder: string;
+  /** Comma-separated, e.g. "jpg,jpeg,png,webp,avif". Signed: send it back unchanged. */
+  allowed_formats: string;
+  signature: string;
+  upload_url: string;
+  /** Largest file Cloudinary should receive (10 MB). */
+  max_file_bytes: number;
+}
+
+/** The parts of Cloudinary's upload response the admin keeps. */
+export interface CloudinaryUploadResult {
+  secure_url: string;
+  public_id: string;
+  width?: number;
+  height?: number;
+  bytes?: number;
+  format?: string;
+}
+
 export type BulkImportMode = "upsert" | "create_only";
 export type BulkSheetKey = "categories" | "brands" | "collections" | "products" | "variants";
 export type BulkRowAction = "create" | "update" | "skip" | "error";

@@ -32,6 +32,7 @@ import { addToWishlist, removeFromWishlist, selectIsInWishlist } from "@/slice/W
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { ProductCard as Card, ProductDetail } from "@/types/models";
 import StoreBreadcrumbs from "@/components/store/StoreBreadcrumbs";
+import ProductDetailsHtml from "@/components/store/ProductDetailsHtml";
 import PageSections from "@/components/page-builder/PageSections";
 import { usePageLayout, usePageTexts } from "@/components/page-builder/usePageLayout";
 
@@ -294,6 +295,11 @@ export default function ProductPage() {
               {variant ? <Pill tone={inStock ? "green" : "red"}>{inStock ? "In stock" : t("sold_out", "Sold out")}</Pill> : null}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-[#4A443B]">{product.detailed_description ?? product.description}</p>
+            {product.product_detail_html ? (
+              <a href="#details" className="mt-2 inline-flex min-h-9 items-center text-[13px] text-[#7A5A28] underline decoration-[#D9C08A] underline-offset-4 hover:text-[#0B0B0B]">
+                {t("details_link", "Read the full details")}
+              </a>
+            ) : null}
 
             {product.notes.length ? (
               <dl className="mt-6 grid grid-cols-3 gap-2 text-center">
@@ -380,6 +386,8 @@ export default function ProductPage() {
           </div>
         </div>
       </div>
+
+      <ProductDetailsHtml html={product.product_detail_html} title={t("details_heading", "Details")} className={`${sf.container} pb-14`} />
 
       <section id="reviews" className={`${sf.container} scroll-mt-28`}>
         <div className="sf-glass grid gap-8 rounded-[28px] p-5 sm:p-8 lg:grid-cols-[1fr_1.4fr] lg:gap-12 lg:p-10">

@@ -73,3 +73,30 @@ function markdownToHtml(markdown: string) {
   closeList();
   return out.join("");
 }
+
+/** Tags kept in product detail HTML (same allow-list as the API). Every attribute is dropped. */
+const PRODUCT_HTML_TAGS = new Set(["p", "h2", "h3", "h4", "ul", "ol", "li", "b", "strong", "em", "i", "br"]);
+/** Elements whose content is dropped along with the tags. */
+const DROPPED_BLOCKS = /<(script|style|iframe|object|embed|template|noscript|svg|math|textarea|title|head)\b[\s\S]*?(<\/\1\s*>|$)/gi;
+
+/**
+ * Strict allow-list sanitiser for imported product descriptions: keeps only PRODUCT_HTML_TAGS,
+ * rebuilt without attributes; any other tag is removed (its text stays) and stray "<" is escaped.
+ */
+export function sanitizeProductHtml(html: string) {
+  return html
+    .replace(/<!--[\s\S]*?(-->|$)/g, "")
+    .replace(DROPPED_BLOCKS, "")
+    .replace(/<\/?[a-zA-Z][^>]*>|</g, (tag) => {
+      if (tag === "<") return "&lt;";
+      const match = /^<(\/?)([a-zA-Z][a-zA-Z0-9]*)/.exec(tag);
+      const name = match?.[2].toLowerCase() ?? "";
+      if (!PRODUCT_HTML_TAGS.has(name)) return "";
+      if (name === "br") return "<br>";
+      return `<${match![1]}${name}>`;
+    })
+    .trim();
+}
+
+/** Plain-text length of sanitised HTML (used to decide whether to collapse long copy). */
+export const htmlTextLength = (html: string) => html.replace(/<[^>]*>/g, "").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim().length;

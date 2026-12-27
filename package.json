@@ -17,7 +17,6 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@clerk/nextjs": "^7.4.2",
     "@reduxjs/toolkit": "2.11.0",
     "boneyard-js": "^1.8.1",
     "cloudinary": "^2.10.0",

@@ -22,6 +22,7 @@ import {
   CMS_ROLE_ENDPOINTS,
   CMS_SEARCH_ENDPOINTS,
   CMS_SITE_SETTING_ENDPOINTS,
+  CMS_UPLOAD_ENDPOINTS,
   CMS_USER_ENDPOINTS,
   SF_ACCOUNT_ENDPOINTS,
   SF_AUTH_ENDPOINTS,
@@ -295,6 +296,11 @@ export const bulkUploadAPI = {
   import: (file: File, mode: M.BulkImportMode) => p.upload<M.BulkImportResult>(CMS_BULK_UPLOAD_ENDPOINTS.IMPORT, bulkForm(file, mode)),
 };
 
+export const uploadAPI = {
+  /** Cloudinary signed-upload params; the browser then posts the file to `upload_url` itself. */
+  sign: () => p.post<M.UploadSignature>(CMS_UPLOAD_ENDPOINTS.SIGN),
+};
+
 /** The API reads `mode` from the form; it goes before the file so the server sees it first. */
 function bulkForm(file: File, mode: M.BulkImportMode) {
   const form = new FormData();
@@ -339,6 +345,7 @@ const apiService = {
   newsletter: newsletterAPI,
   inquiry: inquiryAPI,
   bulkUpload: bulkUploadAPI,
+  upload: uploadAPI,
 };
 
 export default apiService;

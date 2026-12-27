@@ -5,6 +5,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
 import { CheckField, Drawer, FormGrid, ImagePreview, RowEditButton, TextArea, TextField, blankToNull, blankToUndefined, isHttpUrl, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Button, type Column } from "@/components/admin/ui";
@@ -70,10 +71,7 @@ function BrandDrawer({ brand, onClose }: { brand: Brand | null; onClose: () => v
         <TextField label="Slug" value={form.slug} onChange={(v) => set({ slug: v })} hint={`/brands/${form.slug || "…"}`} />
       </FormGrid>
       <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <div className="flex items-end gap-3">
-        <TextField className="flex-1" label="Logo URL" value={form.logo_url} onChange={(v) => set({ logo_url: v })} placeholder="/images/… or https://…" invalid={!!form.logo_url && !isImageUrl(form.logo_url)} />
-        <ImagePreview src={form.logo_url} className="h-10 w-10" />
-      </div>
+      <ImageUploadField label="Logo" value={form.logo_url} onChange={(v) => set({ logo_url: v })} />
       <TextField label="Website" type="url" value={form.website_url} onChange={(v) => set({ website_url: v })} placeholder="https://…" />
       <FormGrid>
         <TextField label="Display order" type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />

@@ -2,7 +2,8 @@
 
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useEffect, useId } from "react";
-import { Field, ImagePreview, inputClass, isImageUrl, labelClass, SelectField, TextArea, TextField } from "@/components/admin/form";
+import { Field, inputClass, labelClass, SelectField, TextArea, TextField } from "@/components/admin/form";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import Toggle from "@/components/admin/Toggle";
 import { fetchBrands, fetchCategories, fetchCollections, selectBrands, selectCategories, selectCollections } from "@/slice/CatalogSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -330,20 +331,14 @@ export default function FieldControl({
       break;
     case "image":
       control = (
-        <Field label={label} htmlFor={id} hint={hintOf(def, "Paste an image URL or a site path like /images/Perfume/12.webp (uploads are off).")}>
-          <div className="flex items-start gap-3">
-            <ImagePreview src={str} className="h-16 w-16" />
-            <input
-              id={id}
-              value={str}
-              disabled={disabled}
-              onChange={(e) => onChange(e.target.value)}
-              placeholder="/images/… or https://…"
-              aria-invalid={invalid || (str !== "" && !isImageUrl(str)) || undefined}
-              className={`${inputClass} ${invalid || (str !== "" && !isImageUrl(str)) ? "border-[#D9534F]" : ""}`}
-            />
-          </div>
-        </Field>
+        <ImageUploadField
+          label={label}
+          value={str}
+          disabled={disabled}
+          invalid={invalid}
+          hint={hintOf(def, "Upload an image, or paste a URL or a site path like /images/Perfume/12.webp.")}
+          onChange={(next) => onChange(next)}
+        />
       );
       break;
     case "color":

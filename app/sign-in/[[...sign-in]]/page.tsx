@@ -1,8 +1,12 @@
 import { redirect } from "next/navigation";
 
-/** Legacy Clerk route: customers now sign in with the Scentora account at /account/login. */
-export default async function Page({ searchParams }: { searchParams: Promise<{ redirect_url?: string | string[] }> }) {
-  const raw = (await searchParams).redirect_url;
-  const next = Array.isArray(raw) ? raw[0] : raw;
-  redirect(next && next.startsWith("/") && !next.startsWith("//") ? `/account/login?next=${encodeURIComponent(next)}` : "/account/login");
+type Params = { next?: string | string[]; redirect_url?: string | string[] };
+
+const first = (v?: string | string[]) => (Array.isArray(v) ? v[0] : v);
+
+/** Old sign-in URL: shoppers now use the Scentora account at /account/login (keeps a same-site ?next=). */
+export default async function Page({ searchParams }: { searchParams: Promise<Params> }) {
+  const params = await searchParams;
+  const next = first(params.next) ?? first(params.redirect_url);
+  redirect(next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? `/account/login?next=${encodeURIComponent(next)}` : "/account/login");
 }

@@ -201,6 +201,12 @@ export const CMS_BULK_UPLOAD_ENDPOINTS = {
   VALIDATE: `${CMS}/bulk-upload/validate`,
   IMPORT: `${CMS}/bulk-upload/import`,
 } as const;
+/** Signed direct-to-Cloudinary image uploads (503 while UPLOADS_ENABLED=false on the API). */
+export const CMS_UPLOAD_ENDPOINTS = { SIGN: `${CMS}/uploads/sign` } as const;
+/** Image files the admin uploader accepts (checked in the browser before uploading). */
+export const IMAGE_UPLOAD_TYPES: readonly string[] = ["image/jpeg", "image/png", "image/webp", "image/avif"];
+/** Largest image the admin uploader sends (the API's max_file_bytes; the signed value is checked again after signing). */
+export const IMAGE_UPLOAD_MAX_MB = 10;
 export const CMS_NEWSLETTER_ENDPOINTS = resource(`${CMS}/newsletter-subscribers`);
 export const CMS_INQUIRY_ENDPOINTS = resource(`${CMS}/contact-inquiries`);
 

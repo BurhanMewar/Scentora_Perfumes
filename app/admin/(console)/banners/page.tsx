@@ -5,6 +5,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
 import { CheckField, Drawer, FormGrid, FormSection, ImagePreview, RowEditButton, TextArea, TextField, blankToNull, blankToUndefined, fromDateTimeInput, isImageUrl, toDateTimeInput, toNumberOrUndefined } from "@/components/admin/form";
+import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Badge, Button, formatDate, type Column } from "@/components/admin/ui";
@@ -95,8 +96,8 @@ function BannerDrawer({ banner, onClose }: { banner: Banner | null; onClose: () 
       error={error ?? updateError}
     >
       <ImagePreview src={form.image_url} className="h-40 w-full" />
-      <TextField label="Image URL" required value={form.image_url} onChange={(v) => set({ image_url: v })} placeholder="/images/banner.webp or https://…" invalid={!!form.image_url && !isImageUrl(form.image_url)} />
-      <TextField label="Mobile image URL (optional)" value={form.mobile_image_url} onChange={(v) => set({ mobile_image_url: v })} invalid={!!form.mobile_image_url && !isImageUrl(form.mobile_image_url)} />
+      <ImageUploadField label="Image" required value={form.image_url} onChange={(v) => set({ image_url: v })} placeholder="/images/banner.webp or https://…" hint="Wide image, about 1920 × 800." />
+      <ImageUploadField label="Mobile image (optional)" value={form.mobile_image_url} onChange={(v) => set({ mobile_image_url: v })} hint="Portrait crop for phones; the main image is used when empty." />
       <FormGrid>
         <TextField label="Title" value={form.title} onChange={(v) => set({ title: v })} maxLength={255} />
         <TextField label="Button text" value={form.button_text} onChange={(v) => set({ button_text: v })} maxLength={100} placeholder="Shop now" />
