@@ -9,6 +9,7 @@ import { PackageSearch } from "lucide-react";
 import { FloatingInput } from "@/components/store/AuthFrame";
 import StoreBreadcrumbs from "@/components/store/StoreBreadcrumbs";
 import { Notice, sf } from "@/components/store/ui";
+import { useT } from "@/i18n/I18nProvider";
 
 function Track() {
   const dispatch = useAppDispatch();
@@ -18,6 +19,7 @@ function Track() {
   const error = useAppSelector(selectOrderError);
   const [orderNumber, setOrderNumber] = useState(params.get("order") ?? "");
   const [email, setEmail] = useState("");
+  const t = useT("storefront");
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -26,7 +28,7 @@ function Track() {
 
   return (
     <>
-      <StoreBreadcrumbs items={[{ label: "Track order" }]} contained />
+      <StoreBreadcrumbs items={[{ label: t("checkout.track_order", "Track order") }]} contained />
       <main className={`${sf.container} max-w-[1160px] pb-14 pt-6`}>
         {order ? (
           <OrderView order={order} />
@@ -35,16 +37,16 @@ function Track() {
             <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[#F6EEDD] text-[#7A5A28]" aria-hidden="true">
               <PackageSearch size={22} strokeWidth={1.5} />
             </span>
-            <p className="eyebrow mt-4">Orders</p>
-            <h1 className="sf-dot mt-2 font-display text-[32px] font-normal">Track your order</h1>
-            <p className="mt-2 text-[14px] text-[#5E5A52]">Enter your order number and the email you used at checkout.</p>
-            <div className="mt-7 space-y-3 text-left">
-              <FloatingInput label="Order number" required value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} className="[&_input]:uppercase" />
-              <FloatingInput label="Email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
+            <p className="eyebrow mt-4">{t("account.tab_orders", "Orders")}</p>
+            <h1 className="sf-dot mt-2 font-display text-[32px] font-normal">{t("header.track_order", "Track your order")}</h1>
+            <p className="mt-2 text-[14px] text-[#5E5A52]">{t("track.intro", "Enter your order number and the email you used at checkout.")}</p>
+            <div className="mt-7 space-y-3 text-start">
+              <FloatingInput label={t("track.order_number", "Order number")} dir="ltr" required value={orderNumber} onChange={(e) => setOrderNumber(e.target.value)} className="[&_input]:uppercase" />
+              <FloatingInput label={t("account.email", "Email")} type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" />
             </div>
-            {error ? <Notice className="mt-4 text-left">{error}</Notice> : null}
+            {error ? <Notice className="mt-4 text-start">{error}</Notice> : null}
             <button type="submit" disabled={isTracking} className={`${sf.btnPrimary} mt-6 w-full`}>
-              {isTracking ? "Looking…" : "Track"}
+              {isTracking ? t("track.looking", "Looking…") : t("track.submit", "Track")}
             </button>
           </form>
         )}

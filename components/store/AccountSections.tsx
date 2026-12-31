@@ -1,5 +1,6 @@
 "use client";
 
+import { DEFAULT_COUNTRY } from "@/components/store/format";
 import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import type { Id } from "@/types/api";
 import type { Address, AddressInput } from "@/types/models";
@@ -27,7 +28,9 @@ import {
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { errorMessage } from "@/slice/utils/createApiThunk";
 import ScentLoader from "@/components/ui/ScentLoader";
+import { useT } from "@/i18n/I18nProvider";
 import InfiniteLoader from "./InfiniteLoader";
+import { useDate, useNumber } from "./useMoney";
 import { EmptyState } from "./ui";
 
 export const inputClass = "sf-input";
@@ -65,6 +68,7 @@ export function ProfileForm() {
   const { user } = useAppSelector(selectAuth);
   const [name, setName] = useState<string | null>(null);
   const [note, setNote] = useState<{ tone: "error" | "success"; text: string } | null>(null);
+  const t = useT("storefront");
 
   useEffect(() => {
     void dispatch(fetchProfile());
@@ -79,24 +83,24 @@ export function ProfileForm() {
     if (updateProfile.fulfilled.match(result)) {
       dispatch(setCustomerProfileName(result.payload.data.name ?? current.trim()));
       setName(null);
-      setNote({ tone: "success", text: "Your name has been updated." });
+      setNote({ tone: "success", text: t("account.name_updated", "Your name has been updated.") });
     } else {
-      setNote({ tone: "error", text: errorMessage(result.payload, "We couldn't update your name.") });
+      setNote({ tone: "error", text: errorMessage(result.payload, t("account.name_update_failed", "We couldn't update your name.")) });
     }
   }
 
   return (
     <form onSubmit={submit} className="rounded-[22px] border border-[#EFE5D2] bg-white/65 p-5">
-      <h3 className="eyebrow">Profile</h3>
+      <h3 className="eyebrow">{t("account.profile", "Profile")}</h3>
       <label className={`${labelClass} mt-5`}>
-        Full name
+        {t("account.full_name", "Full name")}
         <input value={current} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={150} className={inputClass} />
       </label>
-      <p className="sf-label mt-5">Email</p>
-      <p className="mt-2 break-all text-[15px]">{profile?.email ?? user?.email}</p>
+      <p className="sf-label mt-5">{t("account.email", "Email")}</p>
+      <p className="mt-2 break-all text-[15px]" dir="ltr">{profile?.email ?? user?.email}</p>
       {note ? <Note tone={note.tone}>{note.text}</Note> : null}
       <button type="submit" disabled={isSavingProfile || !current.trim() || current.trim() === (profile?.name ?? "")} className={`${primaryButton} mt-7`}>
-        {isSavingProfile ? "Saving…" : "Save name"}
+        {isSavingProfile ? t("common.saving", "Saving…") : t("account.save_name", "Save name")}
       </button>
     </form>
   );
@@ -110,6 +114,7 @@ export function ChangePasswordForm() {
   const [confirm, setConfirm] = useState("");
   const [localError, setLocalError] = useState<string | null>(null);
   const [done, setDone] = useState(false);
+  const t = useT("storefront");
 
   useEffect(() => {
     dispatch(clearPasswordState());
@@ -119,8 +124,8 @@ export function ChangePasswordForm() {
     event.preventDefault();
     setLocalError(null);
     setDone(false);
-    if (next.length < 8) return setLocalError("Your new password must be at least 8 characters.");
-    if (next !== confirm) return setLocalError("The two new passwords don't match.");
+    if (next.length < 8) return setLocalError(t("account.password_too_short", "Your new password must be at least 8 characters."));
+    if (next !== confirm) return setLocalError(t("account.password_mismatch", "The two new passwords don't match."));
     const result = await dispatch(changePassword({ current_password: currentPassword, new_password: next }));
     if (changePassword.fulfilled.match(result)) {
       setCurrentPassword("");
@@ -134,23 +139,23 @@ export function ChangePasswordForm() {
 
   return (
     <form onSubmit={submit} className="rounded-[22px] border border-[#EFE5D2] bg-white/65 p-5">
-      <h3 className="eyebrow">Change password</h3>
+      <h3 className="eyebrow">{t("account.change_password", "Change password")}</h3>
       <label className={`${labelClass} mt-5`}>
-        Current password
+        {t("account.current_password", "Current password")}
         <input type="password" required value={currentPassword} onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" className={inputClass} />
       </label>
       <label className={`${labelClass} mt-5`}>
-        New password (at least 8 characters)
+        {t("account.new_password", "New password (at least 8 characters)")}
         <input type="password" required minLength={8} value={next} onChange={(e) => setNext(e.target.value)} autoComplete="new-password" className={inputClass} />
       </label>
       <label className={`${labelClass} mt-5`}>
-        Confirm new password
+        {t("account.confirm_password", "Confirm new password")}
         <input type="password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" className={inputClass} />
       </label>
       {error ? <Note tone="error">{error}</Note> : null}
-      {done ? <Note tone="success">{passwordMessage || "Your password has been changed."}</Note> : null}
+      {done ? <Note tone="success">{passwordMessage || t("account.password_changed", "Your password has been changed.")}</Note> : null}
       <button type="submit" disabled={isPasswordLoading || !currentPassword || !next} className={`${primaryButton} mt-7`}>
-        {isPasswordLoading ? "Updating…" : "Update password"}
+        {isPasswordLoading ? t("common.updating", "Updating…") : t("account.update_password", "Update password")}
       </button>
     </form>
   );
@@ -166,7 +171,7 @@ const emptyAddress: Required<AddressInput> = {
   city: "",
   state: "",
   postal_code: "",
-  country: "Kuwait",
+  country: "",
   is_default: false,
 };
 
@@ -207,6 +212,7 @@ export function AddressBook() {
   const [form, setForm] = useState(emptyAddress);
   const [confirmDelete, setConfirmDelete] = useState<Id | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const t = useT("storefront");
 
   useEffect(() => {
     void dispatch(fetchAddresses());
@@ -217,7 +223,7 @@ export function AddressBook() {
     setMessage(null);
     setConfirmDelete(null);
     if (target === "new") {
-      setForm({ ...emptyAddress, is_default: addresses.length === 0 });
+      setForm({ ...emptyAddress, country: DEFAULT_COUNTRY, is_default: addresses.length === 0 });
       setEditing("new");
     } else {
       setForm(toForm(target));
@@ -231,22 +237,22 @@ export function AddressBook() {
     const result = editing === "new" ? await dispatch(createAddress(input)) : await dispatch(updateAddress({ id: editing as Id, input }));
     if (result.meta.requestStatus === "fulfilled") {
       setEditing(null);
-      setMessage(editing === "new" ? "Address added." : "Address updated.");
+      setMessage(editing === "new" ? t("account.address_added", "Address added.") : t("account.address_updated", "Address updated."));
     }
   }
 
   async function makeDefault(a: Address) {
     setMessage(null);
     const result = await dispatch(updateAddress({ id: a.id, input: { is_default: true } }));
-    if (updateAddress.fulfilled.match(result)) setMessage("Default address updated.");
+    if (updateAddress.fulfilled.match(result)) setMessage(t("account.default_address_updated", "Default address updated."));
   }
 
   async function remove(id: Id) {
     setMessage(null);
     const result = await dispatch(deleteAddress(id));
     setConfirmDelete(null);
-    if (deleteAddress.fulfilled.match(result)) setMessage("Address removed.");
-    else setMessage(errorMessage(result.payload, "We couldn't remove that address."));
+    if (deleteAddress.fulfilled.match(result)) setMessage(t("account.address_removed", "Address removed."));
+    else setMessage(errorMessage(result.payload, t("account.address_remove_failed", "We couldn't remove that address.")));
   }
 
   const set = (key: keyof AddressInput) => (value: string) => setForm((prev) => ({ ...prev, [key]: value }));
@@ -254,33 +260,33 @@ export function AddressBook() {
   return (
     <section aria-labelledby="addresses-title">
       <SectionTitle
-        title="Address book"
+        title={t("account.address_book", "Address book")}
         action={
           editing === null ? (
             <button type="button" onClick={() => open("new")} className={linkButton}>
-              + Add address
+              + {t("account.add_address", "Add address")}
             </button>
           ) : null
         }
       />
       <span id="addresses-title" className="sr-only">
-        Address book
+        {t("account.address_book", "Address book")}
       </span>
 
       {message && editing === null ? <Note tone="success">{message}</Note> : null}
 
       {editing !== null ? (
-        <form onSubmit={save} className="mt-5 rounded-[22px] border border-[#EFE5D2] bg-white/65 p-5 sm:p-6" aria-label={editing === "new" ? "New address" : "Edit address"}>
-          <h3 className="eyebrow">{editing === "new" ? "New address" : "Edit address"}</h3>
+        <form onSubmit={save} className="mt-5 rounded-[22px] border border-[#EFE5D2] bg-white/65 p-5 sm:p-6" aria-label={editing === "new" ? t("account.new_address", "New address") : t("account.edit_address", "Edit address")}>
+          <h3 className="eyebrow">{editing === "new" ? t("account.new_address", "New address") : t("account.edit_address", "Edit address")}</h3>
           <div className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-            <AddressField label="Full name" value={form.full_name} onChange={set("full_name")} autoComplete="name" required />
-            <AddressField label="Phone" type="tel" value={form.phone} onChange={set("phone")} autoComplete="tel" required />
-            <AddressField label="Address" value={form.address_line1} onChange={set("address_line1")} autoComplete="address-line1" required wide />
-            <AddressField label="Apartment, floor (optional)" value={form.address_line2} onChange={set("address_line2")} autoComplete="address-line2" wide />
-            <AddressField label="City / area" value={form.city} onChange={set("city")} autoComplete="address-level2" required />
-            <AddressField label="Governorate (optional)" value={form.state} onChange={set("state")} autoComplete="address-level1" />
-            <AddressField label="Postal code (optional)" value={form.postal_code} onChange={set("postal_code")} autoComplete="postal-code" />
-            <AddressField label="Country" value={form.country} onChange={set("country")} autoComplete="country-name" required />
+            <AddressField label={t("account.full_name", "Full name")} value={form.full_name} onChange={set("full_name")} autoComplete="name" required />
+            <AddressField label={t("account.phone", "Phone")} type="tel" dir="ltr" value={form.phone} onChange={set("phone")} autoComplete="tel" required />
+            <AddressField label={t("checkout.address", "Address")} value={form.address_line1} onChange={set("address_line1")} autoComplete="address-line1" required wide />
+            <AddressField label={t("checkout.address_line2", "Apartment, floor (optional)")} value={form.address_line2} onChange={set("address_line2")} autoComplete="address-line2" wide />
+            <AddressField label={t("checkout.city", "City / area")} value={form.city} onChange={set("city")} autoComplete="address-level2" required />
+            <AddressField label={t("checkout.governorate", "Governorate (optional)")} value={form.state} onChange={set("state")} autoComplete="address-level1" />
+            <AddressField label={t("checkout.postal_code", "Postal code (optional)")} value={form.postal_code} onChange={set("postal_code")} autoComplete="postal-code" />
+            <AddressField label={t("checkout.country", "Country")} value={form.country} onChange={set("country")} autoComplete="country-name" required />
           </div>
           <label className="mt-6 flex min-h-10 cursor-pointer items-center gap-3 text-[13px]">
             <input
@@ -289,29 +295,29 @@ export function AddressBook() {
               onChange={(e) => setForm((prev) => ({ ...prev, is_default: e.target.checked }))}
               className="h-5 w-5 accent-[#8A6A35]"
             />
-            Use as my default address
+            {t("account.use_as_default", "Use as my default address")}
           </label>
           {updateError ? <Note tone="error">{updateError}</Note> : null}
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="submit" disabled={isSavingAddress} className={primaryButton}>
-              {isSavingAddress ? "Saving…" : "Save address"}
+              {isSavingAddress ? t("common.saving", "Saving…") : t("account.save_address", "Save address")}
             </button>
             <button type="button" onClick={() => setEditing(null)} className={ghostButton}>
-              Cancel
+              {t("common.cancel", "Cancel")}
             </button>
           </div>
         </form>
       ) : null}
 
       {isAddressesLoading && !addresses.length ? (
-        <ScentLoader label="Loading addresses" />
+        <ScentLoader label={t("account.loading_addresses", "Loading addresses")} />
       ) : addresses.length ? (
         <ul className="mt-5 grid gap-3 sm:grid-cols-2">
           {addresses.map((a) => (
             <li key={a.id} className={`flex flex-col rounded-[22px] border bg-white/70 p-5 text-[13px] ${a.is_default ? "border-[#D9C08A] shadow-[0_0_0_3px_rgba(176,141,87,0.12)]" : "border-[#EFE5D2]"}`}>
               <div className="flex items-start justify-between gap-3">
                 <p className="text-[14px] text-ink">{a.full_name}</p>
-                {a.is_default ? <span className="rounded-full bg-[#F6EEDD] px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#7A5A28]">Default</span> : null}
+                {a.is_default ? <span className="rounded-full bg-[#F6EEDD] px-2.5 py-1 text-[10px] uppercase tracking-[0.16em] text-[#7A5A28]">{t("account.default", "Default")}</span> : null}
               </div>
               <p className="mt-2 leading-6 text-[#5E5A52]">
                 {[a.address_line1, a.address_line2].filter(Boolean).join(", ")}
@@ -320,28 +326,30 @@ export function AddressBook() {
                 <br />
                 {a.country}
               </p>
-              <p className="mt-1 text-[#5E5A52]">{a.phone}</p>
-              <div className="-ml-3 mt-auto flex flex-wrap gap-x-1 pt-3">
+              <p className="mt-1 text-[#5E5A52]">
+                <span dir="ltr">{a.phone}</span>
+              </p>
+              <div className="-ms-3 mt-auto flex flex-wrap gap-x-1 pt-3">
                 <button type="button" onClick={() => open(a)} className={linkButton}>
-                  Edit
+                  {t("common.edit", "Edit")}
                 </button>
                 {!a.is_default ? (
                   <button type="button" onClick={() => void makeDefault(a)} disabled={isSavingAddress} className={linkButton}>
-                    Set as default
+                    {t("account.set_default", "Set as default")}
                   </button>
                 ) : null}
                 {confirmDelete === a.id ? (
                   <span className="flex items-center gap-4">
                     <button type="button" onClick={() => void remove(a.id)} disabled={isDeletingAddress} className={`${linkButton} text-[#A3271B]`}>
-                      {isDeletingAddress ? "Removing…" : "Confirm remove"}
+                      {isDeletingAddress ? t("account.removing", "Removing…") : t("account.confirm_remove", "Confirm remove")}
                     </button>
                     <button type="button" onClick={() => setConfirmDelete(null)} className={linkButton}>
-                      Keep
+                      {t("account.keep", "Keep")}
                     </button>
                   </span>
                 ) : (
-                  <button type="button" onClick={() => setConfirmDelete(a.id)} className={linkButton} aria-label={`Remove address for ${a.full_name}`}>
-                    Remove
+                  <button type="button" onClick={() => setConfirmDelete(a.id)} className={linkButton} aria-label={t("account.remove_address_for", "Remove address for {name}", { name: a.full_name })}>
+                    {t("common.remove", "Remove")}
                   </button>
                 )}
               </div>
@@ -349,7 +357,15 @@ export function AddressBook() {
           ))}
         </ul>
       ) : editing === null ? (
-        <EmptyState title="No saved addresses" body="Add one to speed up checkout." action={<button type="button" onClick={() => open("new")} className={primaryButton}>Add address</button>} />
+        <EmptyState
+          title={t("account.no_addresses_title", "No saved addresses")}
+          body={t("account.no_addresses_body", "Add one to speed up checkout.")}
+          action={
+            <button type="button" onClick={() => open("new")} className={primaryButton}>
+              {t("account.add_address", "Add address")}
+            </button>
+          }
+        />
       ) : null}
     </section>
   );
@@ -363,6 +379,7 @@ function AddressField({
   required,
   autoComplete,
   wide,
+  dir,
 }: {
   label: string;
   value: string;
@@ -371,11 +388,12 @@ function AddressField({
   required?: boolean;
   autoComplete?: string;
   wide?: boolean;
+  dir?: "ltr" | "rtl";
 }) {
   return (
     <label className={`${labelClass} ${wide ? "sm:col-span-2" : ""}`}>
       {label}
-      <input type={type} value={value} required={required} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} className={inputClass} />
+      <input type={type} value={value} required={required} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} dir={dir} className={inputClass} />
     </label>
   );
 }
@@ -391,6 +409,9 @@ export function NotificationsPanel() {
   const unread = useAppSelector(selectUnreadCount);
   const isLoading = useAppSelector(selectNotificationsIsLoading);
   const [error, setError] = useState(false);
+  const t = useT("storefront");
+  const num = useNumber();
+  const date = useDate();
 
   useEffect(() => {
     void dispatch(fetchNotifications({ page: 1, limit: NOTIFICATIONS_PAGE }));
@@ -406,20 +427,20 @@ export function NotificationsPanel() {
   return (
     <section aria-labelledby="notifications-title">
       <SectionTitle
-        title="Notifications"
+        title={t("account.tab_notifications", "Notifications")}
         action={
           unread > 0 ? (
             <button type="button" onClick={() => void dispatch(markAllNotificationsRead())} className={linkButton}>
-              Mark all as read ({unread})
+              {t("account.mark_all_read", "Mark all as read ({count})", { count: num(unread) })}
             </button>
           ) : null
         }
       />
       <span id="notifications-title" className="sr-only">
-        Notifications
+        {t("account.tab_notifications", "Notifications")}
       </span>
       {isLoading && !items.length ? (
-        <ScentLoader label="Loading notifications" />
+        <ScentLoader label={t("account.loading_notifications", "Loading notifications")} />
       ) : items.length ? (
         <ul className="mt-5 space-y-2">
           {items.map((n) => (
@@ -428,23 +449,23 @@ export function NotificationsPanel() {
               <div className="flex-1">
                 <p className={`text-[14px] ${n.is_read ? "text-[#4A443B]" : "text-ink"}`}>
                   {n.title}
-                  {!n.is_read ? <span className="sr-only"> (unread)</span> : null}
+                  {!n.is_read ? <span className="sr-only"> {t("account.unread", "(unread)")}</span> : null}
                 </p>
                 <p className="mt-1 text-[13px] leading-6 text-[#5E5A52]">{n.message}</p>
                 <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-[#5E5A52]">
-                  {new Date(n.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                  {date(n.created_at, { dateStyle: "medium", timeStyle: "short" })}
                 </p>
               </div>
               {!n.is_read ? (
                 <button type="button" onClick={() => void dispatch(markNotificationRead(n.id))} className={linkButton}>
-                  Mark read
+                  {t("account.mark_read", "Mark read")}
                 </button>
               ) : null}
             </li>
           ))}
         </ul>
       ) : (
-        <EmptyState title="You’re all caught up" body="Order updates will appear here." />
+        <EmptyState title={t("account.caught_up_title", "You’re all caught up")} body={t("account.caught_up_body", "Order updates will appear here.")} />
       )}
       <InfiniteLoader
         hasMore={Boolean(meta?.hasNextPage)}
@@ -453,7 +474,7 @@ export function NotificationsPanel() {
         onLoadMore={loadMore}
         total={meta?.totalItems}
         shown={items.length}
-        noun="notifications"
+        noun={t("account.notifications_noun", "notifications")}
       />
     </section>
   );

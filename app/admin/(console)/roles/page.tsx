@@ -3,6 +3,8 @@
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import { CheckField, Drawer, RowEditButton, TextArea, TextField } from "@/components/admin/form";
+import { taskName } from "@/components/admin/breadcrumbs";
+import { msg, tm, useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import { Alert, Badge, Button, Card, CardHeader, PageHeader, Spinner } from "@/components/admin/ui";
 import {
@@ -24,10 +26,10 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { PermissionFlagsInput, Role, RolePermission } from "@/types/models";
 
 const FLAGS = [
-  ["can_view", "View"],
-  ["can_create", "Create"],
-  ["can_update", "Update"],
-  ["can_delete", "Delete"],
+  ["can_view", msg("roles.flag.view", "View")],
+  ["can_create", msg("roles.flag.create", "Create")],
+  ["can_update", msg("roles.flag.update", "Update")],
+  ["can_delete", msg("roles.flag.delete", "Delete")],
 ] as const;
 
 /** Flat task list → depth-first order with indent level, so the matrix reads like the menu. */
@@ -49,6 +51,7 @@ function orderTree(rows: RolePermission[]) {
 }
 
 function Matrix({ role }: { role: Role }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const saved = useAppSelector(selectRolePermissions);
   const isLoading = useAppSelector(selectRolePermissionsIsLoading);
@@ -83,15 +86,15 @@ function Matrix({ role }: { role: Role }) {
   return (
     <Card className="flex flex-col overflow-hidden xl:min-h-0">
       <CardHeader
-        title={`${role.name} · permissions`}
+        title={t("roles.permissions_title", "{role} · permissions", { role: role.name })}
         action={
           editable ? (
             <div className="flex gap-2">
-              {draft ? <Button variant="ghost" onClick={() => setDraft(null)}>Discard</Button> : null}
-              <Button onClick={save} disabled={!draft || isSaving}>{isSaving ? "Saving…" : "Save permissions"}</Button>
+              {draft ? <Button variant="ghost" onClick={() => setDraft(null)}>{t("roles.discard", "Discard")}</Button> : null}
+              <Button onClick={save} disabled={!draft || isSaving}>{isSaving ? t("common.saving", "Saving…") : t("roles.save_permissions", "Save permissions")}</Button>
             </div>
           ) : locked ? (
-            <Badge tone="gold">System role · always full access</Badge>
+            <Badge tone="gold">{t("roles.system_full_access", "System role · always full access")}</Badge>
           ) : null
         }
       />
@@ -104,23 +107,23 @@ function Matrix({ role }: { role: Role }) {
           <table className="w-full min-w-[620px] text-sm">
             <thead>
               <tr className="bg-[#FBF8F2] text-[11px] uppercase tracking-[0.14em] text-[#5E5A52]">
-                <th scope="col" className="sticky top-0 z-10 bg-[#FBF8F2] px-5 py-3 text-left font-medium shadow-[inset_0_-1px_0_#ECE4D4]">Permission task</th>
-                {FLAGS.map(([, label]) => <th key={label} scope="col" className="sticky top-0 z-10 w-24 bg-[#FBF8F2] px-2 py-3 font-medium shadow-[inset_0_-1px_0_#ECE4D4]">{label}</th>)}
+                <th scope="col" className="sticky top-0 z-10 bg-[#FBF8F2] px-5 py-3 text-start font-medium shadow-[inset_0_-1px_0_#ECE4D4]">{t("roles.col.task", "Permission task")}</th>
+                {FLAGS.map(([flag, label]) => <th key={flag} scope="col" className="sticky top-0 z-10 w-24 bg-[#FBF8F2] px-2 py-3 font-medium shadow-[inset_0_-1px_0_#ECE4D4]">{tm(t, label)}</th>)}
               </tr>
             </thead>
             <tbody>
               {ordered.map(({ row, depth }) => (
                 <tr key={row.permission_task_id} className={`border-t border-[#F1EBDF] ${depth === 0 ? "bg-[#FDFBF7]" : ""}`}>
-                  <th scope="row" className={`px-5 py-2 text-left ${depth === 0 ? "font-semibold" : "font-normal"}`} style={{ paddingLeft: 20 + depth * 20 }}>
-                    {row.name}
-                    {row.path ? <span className="ml-2 text-xs font-normal text-[#8F8676]">{row.path}</span> : null}
+                  <th scope="row" className={`px-5 py-2 text-start ${depth === 0 ? "font-semibold" : "font-normal"}`} style={{ paddingInlineStart: 20 + depth * 20 }}>
+                    {taskName(t, row)}
+                    {row.path ? <span className="ms-2 text-xs font-normal text-[#8F8676]">{row.path}</span> : null}
                   </th>
                   {FLAGS.map(([flag, label]) => (
                     <td key={flag} className="text-center">
                       <label className="inline-grid h-10 w-10 cursor-pointer place-items-center">
                         <input
                           type="checkbox"
-                          aria-label={`${label} ${row.name}`}
+                          aria-label={t("roles.flag_aria", "{action} {task}", { action: tm(t, label), task: taskName(t, row) })}
                           checked={row[flag]}
                           disabled={!editable}
                           onChange={() => toggle(row.permission_task_id, flag)}
@@ -140,6 +143,7 @@ function Matrix({ role }: { role: Role }) {
 }
 
 function RoleDrawer({ role, onClose }: { role: Role; onClose: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { isUpdating, updateError } = useAppSelector(selectRoleState);
   const locked = role.is_super_admin || role.name.toLowerCase() === "super admin";
@@ -161,22 +165,22 @@ function RoleDrawer({ role, onClose }: { role: Role; onClose: () => void }) {
   return (
     <Drawer
       open
-      eyebrow="User management"
-      title={`Edit ${role.name}`}
+      eyebrow={t("nav.task.user_management", "User Management")}
+      title={t("roles.edit_title", "Edit {name}", { name: role.name })}
       onClose={onClose}
       onSubmit={submit}
-      submitLabel="Save role"
+      submitLabel={t("roles.save", "Save role")}
       isSubmitting={isUpdating}
       submitDisabled={!form.name.trim()}
       error={updateError}
     >
-      {locked ? <Alert tone="green">Super Admin is a protected system role: only its description can change.</Alert> : null}
-      <TextField label="Name" required value={form.name} onChange={(v) => set({ name: v })} disabled={locked} />
-      <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <CheckField label="Active" hint="Inactive roles grant no permissions." checked={form.is_active} onChange={(v) => set({ is_active: v })} disabled={locked} />
+      {locked ? <Alert tone="green">{t("roles.super_admin_locked", "Super Admin is a protected system role: only its description can change.")}</Alert> : null}
+      <TextField label={t("common.name", "Name")} required value={form.name} onChange={(v) => set({ name: v })} disabled={locked} />
+      <TextArea label={t("common.description", "Description")} value={form.description} onChange={(v) => set({ description: v })} rows={3} />
+      <CheckField label={t("common.active", "Active")} hint={t("roles.active_hint", "Inactive roles grant no permissions.")} checked={form.is_active} onChange={(v) => set({ is_active: v })} disabled={locked} />
       <CheckField
-        label="Storefront role"
-        hint="For shopper accounts (storefront permissions) rather than CMS staff."
+        label={t("roles.storefront_role", "Storefront role")}
+        hint={t("roles.storefront_hint", "For shopper accounts (storefront permissions) rather than CMS staff.")}
         checked={form.is_storefront}
         onChange={(v) => set({ is_storefront: v })}
         disabled={locked || role.is_system_role}
@@ -186,6 +190,7 @@ function RoleDrawer({ role, onClose }: { role: Role; onClose: () => void }) {
 }
 
 export default function RolesPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { items, meta, isLoading, isLoadingMore, isCreating, error } = useAppSelector(selectRoleState);
   const can = useCan("ROLES");
@@ -210,7 +215,7 @@ export default function RolesPage() {
 
   return (
     <div className="flex flex-col xl:min-h-0 xl:flex-1">
-      <PageHeader eyebrow="User management" title="Roles & permissions" description="Choose a role, tick what it may view, create, update or delete, then save. Changes apply immediately." />
+      <PageHeader eyebrow={t("nav.task.user_management", "User Management")} title={t("roles.title", "Roles & permissions")} description={t("roles.description", "Choose a role, tick what it may view, create, update or delete, then save. Changes apply immediately.")} />
       {error ? <div className="mb-4"><Alert>{error}</Alert></div> : null}
       <div className="grid gap-6 xl:min-h-0 xl:flex-1 xl:grid-cols-[300px_1fr] xl:grid-rows-[minmax(0,1fr)]">
         <div className="flex flex-col gap-4 xl:min-h-0">
@@ -220,18 +225,18 @@ export default function RolesPage() {
             ) : (
               <ul className="max-h-[60vh] overflow-y-auto overscroll-contain xl:max-h-none xl:min-h-0 xl:flex-1">
                 <li className="sticky top-0 z-10 flex items-center justify-between bg-[#FBF8F2] px-4 py-3 text-[11px] uppercase tracking-[0.14em] text-[#5E5A52] shadow-[inset_0_-1px_0_#ECE4D4]">
-                  <span>Roles</span>
+                  <span>{t("roles.list_title", "Roles")}</span>
                   <span>{meta?.totalItems ?? items.length}</span>
                 </li>
                 {items.map((r) => (
                   <li key={r.id} className="border-t border-[#F1EBDF] first:border-0">
                     <div className={`flex items-center justify-between gap-2 px-4 py-3 ${selected?.id === r.id ? "bg-[#FBF7EF]" : ""}`}>
-                      <button type="button" onClick={() => setSelectedId(r.id)} aria-pressed={selected?.id === r.id} className="min-h-10 flex-1 text-left">
+                      <button type="button" onClick={() => setSelectedId(r.id)} aria-pressed={selected?.id === r.id} className="min-h-10 flex-1 text-start">
                         <span className="block text-sm font-medium">{r.name}</span>
                         <span className="mt-1 flex gap-1">
-                          {r.is_system_role ? <Badge tone="gold">System</Badge> : null}
-                          <Badge tone={r.is_storefront ? "green" : "blue"}>{r.is_storefront ? "Storefront" : "CMS"}</Badge>
-                          {!r.is_active ? <Badge>Inactive</Badge> : null}
+                          {r.is_system_role ? <Badge tone="gold">{t("roles.badge.system", "System")}</Badge> : null}
+                          <Badge tone={r.is_storefront ? "green" : "blue"}>{r.is_storefront ? t("roles.badge.storefront", "Storefront") : t("roles.badge.cms", "CMS")}</Badge>
+                          {!r.is_active ? <Badge>{t("common.inactive", "Inactive")}</Badge> : null}
                         </span>
                       </button>
                       <span className="flex shrink-0 items-center">
@@ -244,7 +249,7 @@ export default function RolesPage() {
                 {meta?.hasNextPage ? (
                   <li className="border-t border-[#F1EBDF] px-4 py-3 text-center">
                     <Button variant="secondary" disabled={isLoadingMore} onClick={() => dispatch(fetchMoreRoles({ page: meta.page + 1, limit: 50 }))}>
-                      {isLoadingMore ? "Loading…" : "Load more roles"}
+                      {isLoadingMore ? t("roles.loading", "Loading…") : t("roles.load_more", "Load more roles")}
                     </Button>
                   </li>
                 ) : null}
@@ -254,9 +259,9 @@ export default function RolesPage() {
           {can.create ? (
             <Card>
               <form onSubmit={add} className="flex gap-2 p-4">
-                <label className="sr-only" htmlFor="new-role">New role name</label>
-                <input id="new-role" value={name} onChange={(e) => setName(e.target.value)} placeholder="New role, e.g. Catalog Manager" className="h-10 flex-1 rounded-lg border border-[#D9CFBC] px-3 text-sm" />
-                <Button type="submit" disabled={!name || isCreating}>Add</Button>
+                <label className="sr-only" htmlFor="new-role">{t("roles.new_name", "New role name")}</label>
+                <input id="new-role" value={name} onChange={(e) => setName(e.target.value)} placeholder={t("roles.new_placeholder", "New role, e.g. Catalog Manager")} className="h-10 flex-1 rounded-lg border border-[#D9CFBC] px-3 text-sm" />
+                <Button type="submit" disabled={!name || isCreating}>{t("common.add", "Add")}</Button>
               </form>
             </Card>
           ) : null}

@@ -20,6 +20,8 @@ import {
 } from "@/slice/DashboardSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { useAdminTrail } from "./breadcrumbs";
+import { adminLocale, useAdminT } from "./i18n";
+import LanguageMenu from "./LanguageMenu";
 import { StatusBadge, formatMoney, glass } from "./ui";
 import { useCan } from "./useCan";
 
@@ -42,9 +44,9 @@ function useDismiss(ref: RefObject<HTMLElement | null>, open: boolean, onClose: 
   }, [open, ref]);
 }
 
-const popover = "cms-popover absolute right-0 top-[calc(100%+10px)] z-50 rounded-2xl p-2 text-[13px]";
+const popover = "cms-popover absolute end-0 top-[calc(100%+10px)] z-50 rounded-2xl p-2 text-[13px]";
 
-const shortDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+const shortDate = (d: Date) => d.toLocaleDateString(adminLocale(), { day: "numeric", month: "short" });
 function periodRange(days: number) {
   const to = new Date();
   const from = new Date();
@@ -55,6 +57,7 @@ function periodRange(days: number) {
 // ------------------------------------------------------------------ search
 
 function GlobalSearch() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const results = useAppSelector(selectSearchResults);
@@ -91,11 +94,11 @@ function GlobalSearch() {
   const groups = useMemo(() => {
     if (!results) return [];
     return [
-      { key: "orders", label: "Orders", icon: ShoppingBag, items: (results.orders ?? []).map((o) => ({ id: o.id, href: `/admin/orders/${o.id}`, title: o.order_number, sub: [o.customer_name ?? o.customer_email, o.total ?? o.total_amount ? formatMoney(o.total ?? o.total_amount) : null].filter(Boolean).join(" · "), status: o.status })) },
-      { key: "products", label: "Products", icon: Package, items: (results.products ?? []).map((p) => ({ id: p.id, href: `/admin/products/${p.id}`, title: p.name, sub: [p.matched_sku ? `SKU ${p.matched_sku}` : p.model_no, p.price ? formatMoney(p.price) : null].filter(Boolean).join(" · "), status: undefined })) },
-      { key: "customers", label: "Customers", icon: UserRound, items: (results.customers ?? []).map((c) => ({ id: c.id, href: `/admin/customers/${c.id}`, title: c.name || c.email, sub: c.email, status: undefined })) },
+      { key: "orders", label: t("topbar.search.orders", "Orders"), icon: ShoppingBag, items: (results.orders ?? []).map((o) => ({ id: o.id, href: `/admin/orders/${o.id}`, title: o.order_number, sub: [o.customer_name ?? o.customer_email, o.total ?? o.total_amount ? formatMoney(o.total ?? o.total_amount) : null].filter(Boolean).join(" · "), status: o.status })) },
+      { key: "products", label: t("topbar.search.products", "Products"), icon: Package, items: (results.products ?? []).map((p) => ({ id: p.id, href: `/admin/products/${p.id}`, title: p.name, sub: [p.matched_sku ? t("topbar.search.sku", "SKU {sku}", { sku: p.matched_sku }) : p.model_no, p.price ? formatMoney(p.price) : null].filter(Boolean).join(" · "), status: undefined })) },
+      { key: "customers", label: t("topbar.search.customers", "Customers"), icon: UserRound, items: (results.customers ?? []).map((c) => ({ id: c.id, href: `/admin/customers/${c.id}`, title: c.name || c.email, sub: c.email, status: undefined })) },
     ].filter((g) => g.items.length);
-  }, [results]);
+  }, [results, t]);
 
   const go = (href: string) => {
     setOpen(false);
@@ -108,7 +111,7 @@ function GlobalSearch() {
     <div ref={boxRef} className="relative w-full min-w-0 max-w-md">
       <label className="flex h-11 items-center gap-2.5 rounded-xl border border-[#EFE5D2] bg-white/80 px-3.5 text-[13px] transition focus-within:border-[#B08D57] focus-within:bg-white">
         <Search className="h-4 w-4 shrink-0 text-[#8F8676]" aria-hidden="true" />
-        <span className="sr-only">Search orders, products, customers</span>
+        <span className="sr-only">{t("topbar.search.label", "Search orders, products, customers")}</span>
         <input
           ref={inputRef}
           value={q}
@@ -117,7 +120,7 @@ function GlobalSearch() {
           onKeyDown={(e) => {
             if (e.key === "Enter" && groups[0]?.items[0]) go(groups[0].items[0].href);
           }}
-          placeholder="Search orders, products, customers…"
+          placeholder={t("topbar.search.placeholder", "Search orders, products, customers…")}
           className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#A39A8A]"
           role="combobox"
           aria-expanded={showPanel}
@@ -127,9 +130,9 @@ function GlobalSearch() {
         <kbd className="hidden shrink-0 rounded-md border border-[#E2D6BF] bg-[#FBF7EF] px-1.5 py-0.5 text-[10px] font-medium text-[#8F8676] sm:block">⌘K</kbd>
       </label>
       {showPanel ? (
-        <div id="cms-search-results" className={`${popover} left-0 right-auto w-full min-w-[min(320px,calc(100vw-24px))] max-h-[60vh] overflow-y-auto`}>
-          {isSearching && !groups.length ? <p className="px-3 py-3 text-[#8F8676]">Searching…</p> : null}
-          {!isSearching && results && !groups.length ? <p className="px-3 py-3 text-[#8F8676]">Nothing matches “{q.trim()}”.</p> : null}
+        <div id="cms-search-results" className={`${popover} start-0 end-auto w-full min-w-[min(320px,calc(100vw-24px))] max-h-[60vh] overflow-y-auto`}>
+          {isSearching && !groups.length ? <p className="px-3 py-3 text-[#8F8676]">{t("topbar.search.searching", "Searching…")}</p> : null}
+          {!isSearching && results && !groups.length ? <p className="px-3 py-3 text-[#8F8676]">{t("topbar.search.no_results", "Nothing matches “{query}”.", { query: q.trim() })}</p> : null}
           {groups.map((g) => (
             <div key={g.key} className="py-1">
               <p className="flex items-center gap-2 px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8A6A35]">
@@ -137,7 +140,7 @@ function GlobalSearch() {
                 {g.label}
               </p>
               {g.items.map((item) => (
-                <button key={item.id} type="button" onClick={() => go(item.href)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left hover:bg-[#FBF5EA]">
+                <button key={item.id} type="button" onClick={() => go(item.href)} className="flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-start hover:bg-[#FBF5EA]">
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-[#0B0B0B]">{item.title}</span>
                     {item.sub ? <span className="block truncate text-xs text-[#8F8676]">{item.sub}</span> : null}
@@ -168,22 +171,24 @@ function StatChip({ href, icon, label, value, tone }: { href: string; icon: Reac
 }
 
 function PeriodSelect() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const days = useAppSelector(selectDashboardDays);
   return (
     <Select
-      aria-label="Dashboard period"
+      aria-label={t("topbar.period", "Dashboard period")}
       size="md"
       className="w-[168px]"
       value={String(days)}
       onChange={(v) => v && void dispatch(fetchDashboard(Number(v) as DashboardDays))}
-      options={DASHBOARD_PERIODS.map((d) => ({ value: String(d), label: `Last ${d} days`, description: periodRange(d) }))}
+      options={DASHBOARD_PERIODS.map((d) => ({ value: String(d), label: t("topbar.last_days", "Last {days} days", { days: d }), description: periodRange(d) }))}
       searchable={false}
     />
   );
 }
 
 function AlertsBell() {
+  const t = useAdminT();
   const summary = useAppSelector(selectDashboard);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -191,23 +196,23 @@ function AlertsBell() {
   const a = summary?.alerts;
   const items = summary
     ? [
-        { label: "Orders awaiting action", count: a?.pending_orders ?? summary.awaiting_action, href: "/admin/orders?status=PENDING", icon: ShoppingBag, tone: "bg-[#FDF1DA] text-[#8A4B0B]" },
-        { label: "Sizes low on stock", count: a?.low_stock ?? summary.low_stock.length, href: "/admin/inventory?low_stock=1", icon: AlertTriangle, tone: "bg-[#FBE7E5] text-[#A3271B]" },
-        { label: "Reviews to moderate", count: a?.pending_reviews ?? summary.pending_reviews, href: "/admin/reviews", icon: Star, tone: "bg-[#F6EEDD] text-[#8A6A35]" },
-        { label: "New inquiries", count: a?.new_inquiries ?? summary.new_inquiries, href: "/admin/contact-inquiries", icon: MessageSquare, tone: "bg-[#E8F0FB] text-[#1D4F91]" },
+        { label: t("topbar.alerts.pending_orders", "Orders awaiting action"), count: a?.pending_orders ?? summary.awaiting_action, href: "/admin/orders?status=PENDING", icon: ShoppingBag, tone: "bg-[#FDF1DA] text-[#8A4B0B]" },
+        { label: t("topbar.alerts.low_stock", "Sizes low on stock"), count: a?.low_stock ?? summary.low_stock.length, href: "/admin/inventory?low_stock=1", icon: AlertTriangle, tone: "bg-[#FBE7E5] text-[#A3271B]" },
+        { label: t("topbar.alerts.pending_reviews", "Reviews to moderate"), count: a?.pending_reviews ?? summary.pending_reviews, href: "/admin/reviews", icon: Star, tone: "bg-[#F6EEDD] text-[#8A6A35]" },
+        { label: t("topbar.alerts.new_inquiries", "New inquiries"), count: a?.new_inquiries ?? summary.new_inquiries, href: "/admin/contact-inquiries", icon: MessageSquare, tone: "bg-[#E8F0FB] text-[#1D4F91]" },
       ]
     : [];
   const total = items.reduce((n, i) => n + i.count, 0);
 
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-label={`Alerts${total ? ` (${total})` : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative grid h-11 w-11 place-items-center rounded-xl border border-[#EFE5D2] bg-white/70 text-[#4A443B] transition hover:border-[#B08D57]">
+      <button type="button" aria-label={total ? t("topbar.alerts.aria_count", "Alerts ({count})", { count: total }) : t("topbar.alerts.aria", "Alerts")} aria-expanded={open} onClick={() => setOpen((o) => !o)} className="relative grid h-11 w-11 place-items-center rounded-xl border border-[#EFE5D2] bg-white/70 text-[#4A443B] transition hover:border-[#B08D57]">
         <Bell className="h-[18px] w-[18px]" aria-hidden="true" />
-        {total ? <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D8432F] ring-2 ring-white" aria-hidden="true" /> : null}
+        {total ? <span className="absolute end-2.5 top-2.5 h-2 w-2 rounded-full bg-[#D8432F] ring-2 ring-white" aria-hidden="true" /> : null}
       </button>
       {open ? (
         <div className={`${popover} w-72`}>
-          <p className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8A6A35]">Needs attention</p>
+          <p className="px-3 pb-1 pt-2 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8A6A35]">{t("topbar.alerts.title", "Needs attention")}</p>
           {items.length ? (
             items.map((i) => (
               <Link key={i.label} href={i.href} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-[#FBF5EA]">
@@ -217,7 +222,7 @@ function AlertsBell() {
               </Link>
             ))
           ) : (
-            <p className="px-3 py-3 text-[#8F8676]">No alerts available.</p>
+            <p className="px-3 py-3 text-[#8F8676]">{t("topbar.alerts.empty", "No alerts available.")}</p>
           )}
         </div>
       ) : null}
@@ -226,27 +231,28 @@ function AlertsBell() {
 }
 
 function UserMenu({ onChangePassword, onAppearance }: { onChangePassword: () => void; onAppearance: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const { user, role } = useAppSelector(selectCmsAuth);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   useDismiss(ref, open, () => setOpen(false));
-  const name = user?.name || user?.email || "Staff";
+  const name = user?.name || user?.email || t("topbar.user.staff", "Staff");
 
   async function signOut() {
     await dispatch(logoutStaff());
     router.replace("/admin/login");
   }
 
-  const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left hover:bg-[#FBF5EA]";
+  const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start hover:bg-[#FBF5EA]";
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)} className="flex h-11 items-center gap-2.5 rounded-xl border border-[#EFE5D2] bg-white/70 py-1 pl-1.5 pr-2.5 transition hover:border-[#B08D57]">
+      <button type="button" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)} className="flex h-11 items-center gap-2.5 rounded-xl border border-[#EFE5D2] bg-white/70 py-1 ps-1.5 pe-2.5 transition hover:border-[#B08D57]">
         <span className="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-br from-[#E9D9B6] to-[#B08D57] font-[family-name:var(--font-cms-display)] text-sm text-white">{name.slice(0, 1).toUpperCase()}</span>
-        <span className="hidden text-left leading-tight md:block">
+        <span className="hidden text-start leading-tight md:block">
           <span className="block max-w-[140px] truncate text-[13px] font-medium text-[#0B0B0B]">{name}</span>
-          <span className="block text-[11px] text-[#8A6A35]">{role?.name ?? "No role"}</span>
+          <span className="block text-[11px] text-[#8A6A35]">{role?.name ?? t("topbar.user.no_role", "No role")}</span>
         </span>
         <ChevronDown className="h-4 w-4 text-[#8F8676]" aria-hidden="true" />
       </button>
@@ -259,25 +265,25 @@ function UserMenu({ onChangePassword, onAppearance }: { onChangePassword: () => 
           <div className="pt-1">
             <Link role="menuitem" href="/admin/profile" onClick={() => setOpen(false)} className={item}>
               <UserRound className="h-4 w-4 text-[#8A6A35]" aria-hidden="true" />
-              <span className="flex-1">My profile</span>
-              <span aria-hidden="true" className="text-[#B5AC9C]">→</span>
+              <span className="flex-1">{t("topbar.user.profile", "My profile")}</span>
+              <span aria-hidden="true" className="text-[#B5AC9C] rtl:-scale-x-100">→</span>
             </Link>
             <button role="menuitem" type="button" onClick={() => (setOpen(false), onAppearance())} className={item}>
               <Palette className="h-4 w-4 text-[#8A6A35]" aria-hidden="true" />
-              Appearance
+              {t("topbar.user.appearance", "Appearance")}
             </button>
             <button role="menuitem" type="button" onClick={() => (setOpen(false), onChangePassword())} className={item}>
               <KeyRound className="h-4 w-4 text-[#8A6A35]" aria-hidden="true" />
-              Change password
+              {t("topbar.user.change_password", "Change password")}
             </button>
             <a role="menuitem" href="/" target="_blank" rel="noreferrer" className={item}>
               <Store className="h-4 w-4 text-[#8A6A35]" aria-hidden="true" />
-              <span className="flex-1">Storefront</span>
+              <span className="flex-1">{t("topbar.user.storefront", "Storefront")}</span>
               <span aria-hidden="true" className="text-[#B5AC9C]">↗</span>
             </a>
             <button role="menuitem" type="button" onClick={signOut} className={`${item} text-[#A3271B]`}>
               <LogOut className="h-4 w-4" aria-hidden="true" />
-              Sign out
+              {t("topbar.user.sign_out", "Sign out")}
             </button>
           </div>
         </div>
@@ -288,6 +294,7 @@ function UserMenu({ onChangePassword, onAppearance }: { onChangePassword: () => 
 
 /** Floating top bar: search, quick stats, period, alerts and the user menu, with the breadcrumb trail below. */
 export default function TopBar({ onMenu, menuOpen, onChangePassword, onAppearance }: { onMenu: () => void; menuOpen: boolean; onChangePassword: () => void; onAppearance: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const summary = useAppSelector(selectDashboard);
   const canDashboard = useCan("DASHBOARD").view;
@@ -305,23 +312,24 @@ export default function TopBar({ onMenu, menuOpen, onChangePassword, onAppearanc
   return (
     <header className={`${glass} sticky top-0 z-50 shrink-0 px-3 py-2.5 lg:relative lg:px-4`}>
       <div className="flex items-center gap-3">
-        <button type="button" aria-label="Menu" aria-expanded={menuOpen} onClick={onMenu} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#EFE5D2] bg-white/70 lg:hidden">
+        <button type="button" aria-label={t("topbar.menu", "Menu")} aria-expanded={menuOpen} onClick={onMenu} className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#EFE5D2] bg-white/70 lg:hidden">
           <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
         <GlobalSearch />
         {summary ? (
           <div className="hidden items-center gap-2 2xl:flex">
-            {orders !== null ? <StatChip href="/admin/orders" label="Orders" value={orders} icon={<ShoppingBag className="h-4 w-4" />} tone="bg-[#F6EEDD] text-[#8A6A35]" /> : null}
-            {lowStock !== null ? <StatChip href="/admin/inventory?low_stock=1" label="Low stock" value={lowStock} icon={<AlertTriangle className="h-4 w-4" />} tone="bg-[#FBE7E5] text-[#A3271B]" /> : null}
-            {pending !== null ? <StatChip href="/admin/orders?status=PENDING" label="Pending" value={pending} icon={<Package className="h-4 w-4" />} tone="bg-[#FDF1DA] text-[#8A4B0B]" /> : null}
+            {orders !== null ? <StatChip href="/admin/orders" label={t("topbar.stat.orders", "Orders")} value={orders} icon={<ShoppingBag className="h-4 w-4" />} tone="bg-[#F6EEDD] text-[#8A6A35]" /> : null}
+            {lowStock !== null ? <StatChip href="/admin/inventory?low_stock=1" label={t("topbar.stat.low_stock", "Low stock")} value={lowStock} icon={<AlertTriangle className="h-4 w-4" />} tone="bg-[#FBE7E5] text-[#A3271B]" /> : null}
+            {pending !== null ? <StatChip href="/admin/orders?status=PENDING" label={t("topbar.stat.pending", "Pending")} value={pending} icon={<Package className="h-4 w-4" />} tone="bg-[#FDF1DA] text-[#8A4B0B]" /> : null}
           </div>
         ) : null}
-        <div className="ml-auto flex shrink-0 items-center gap-2">
+        <div className="ms-auto flex shrink-0 items-center gap-2">
           {canDashboard ? (
             <div className="hidden md:block">
               <PeriodSelect />
             </div>
           ) : null}
+          <LanguageMenu />
           {canDashboard ? <AlertsBell /> : null}
           <UserMenu onChangePassword={onChangePassword} onAppearance={onAppearance} />
         </div>

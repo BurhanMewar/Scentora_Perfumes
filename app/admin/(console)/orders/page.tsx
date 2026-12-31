@@ -4,8 +4,9 @@ import Select from "@/components/ui/Select";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useState } from "react";
+import { useAdminT } from "@/components/admin/i18n";
 import { useListPage } from "@/components/admin/useListPage";
-import { Alert, ListScreen, TableCard, DataTable, PageHeader, SearchInput, StatusBadge, formatDate, formatMoney, humanize, type Column } from "@/components/admin/ui";
+import { Alert, ListScreen, TableCard, DataTable, PageHeader, SearchInput, StatusBadge, formatDate, formatMoney, useStatusLabel, type Column } from "@/components/admin/ui";
 import { fetchCmsOrders, fetchMoreCmsOrders, selectCmsOrderError, selectCmsOrderMeta, selectCmsOrders, selectCmsOrdersIsLoading } from "@/slice/CmsOrderSlice";
 import { useAppSelector } from "@/store/hooks";
 import type { CmsOrderQuery, OrderStatus, OrderSummary } from "@/types/models";
@@ -16,6 +17,8 @@ const STATUSES: OrderStatus[] = [
 ];
 
 function OrdersList() {
+  const t = useAdminT();
+  const statusLabel = useStatusLabel();
   const params = useSearchParams();
   const [status, setStatus] = useState<OrderStatus | "">((params.get("status") as OrderStatus) ?? "");
   const rows = useAppSelector(selectCmsOrders);
@@ -31,48 +34,48 @@ function OrdersList() {
   const columns: Column<OrderSummary>[] = [
     {
       key: "order",
-      header: "Order",
+      header: t("orders.col.order", "Order"),
       render: (o) => (
         <Link href={`/admin/orders/${o.id}`} className="font-medium hover:text-[#8A6A35]">
           {o.order_number}
         </Link>
       ),
     },
-    { key: "date", header: "Placed", render: (o) => formatDate(o.created_at) },
+    { key: "date", header: t("orders.col.placed", "Placed"), render: (o) => formatDate(o.created_at) },
     {
       key: "customer",
-      header: "Customer",
+      header: t("orders.col.customer", "Customer"),
       render: (o) => (
         <div>
-          <p>{o.customer_name ?? "Guest"}</p>
+          <p>{o.customer_name ?? t("orders.guest", "Guest")}</p>
           <p className="text-xs text-[#8F8676]">{o.customer_email}</p>
         </div>
       ),
     },
-    { key: "items", header: "Items", render: (o) => o.item_count ?? "—" },
-    { key: "total", header: "Total", render: (o) => <span className="font-medium">{formatMoney(o.total_amount)}</span> },
-    { key: "payment", header: "Payment", render: (o) => <StatusBadge status={o.payment_status} /> },
-    { key: "status", header: "Status", render: (o) => <StatusBadge status={o.status} /> },
+    { key: "items", header: t("orders.col.items", "Items"), render: (o) => o.item_count ?? "—" },
+    { key: "total", header: t("orders.col.total", "Total"), render: (o) => <span className="font-medium">{formatMoney(o.total_amount)}</span> },
+    { key: "payment", header: t("orders.col.payment", "Payment"), render: (o) => <StatusBadge status={o.payment_status} /> },
+    { key: "status", header: t("common.status", "Status"), render: (o) => <StatusBadge status={o.status} /> },
   ];
 
   return (
     <ListScreen>
-      <PageHeader eyebrow="Sales" title="Orders" description="Cash-on-delivery orders from the storefront. Open one to move it along." />
+      <PageHeader eyebrow={t("nav.task.sales", "Sales")} title={t("orders.title", "Orders")} description={t("orders.description", "Cash-on-delivery orders from the storefront. Open one to move it along.")} />
       {error ? <div className="mb-4 shrink-0"><Alert>{error}</Alert></div> : null}
       <TableCard>
         <div className="flex shrink-0 flex-wrap items-center gap-3 border-b border-[#ECE4D4] px-5 py-4">
-          <SearchInput value={search} onChange={setSearch} placeholder="Order no., name, email, phone…" />
+          <SearchInput value={search} onChange={setSearch} placeholder={t("orders.search_placeholder", "Order no., name, email, phone…")} />
           <Select
-            aria-label="Status"
+            aria-label={t("common.status", "Status")}
             className="w-52"
             value={status}
             onChange={(v) => setStatus(v as OrderStatus | "")}
-            placeholder="All statuses"
+            placeholder={t("orders.all_statuses", "All statuses")}
             clearable
-            options={STATUSES.map((s) => ({ value: s, label: humanize(s) }))}
+            options={STATUSES.map((s) => ({ value: s, label: statusLabel(s) }))}
           />
         </div>
-        <DataTable rows={rows} columns={columns} isLoading={isLoading} empty="No orders yet" scroll={scroll} />
+        <DataTable rows={rows} columns={columns} isLoading={isLoading} empty={t("orders.empty", "No orders yet")} scroll={scroll} />
       </TableCard>
     </ListScreen>
   );

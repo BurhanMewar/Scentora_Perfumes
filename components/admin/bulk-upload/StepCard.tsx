@@ -1,4 +1,7 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { useAdminT } from "@/components/admin/i18n";
 import { glass } from "@/components/admin/ui";
 
 /** One numbered step of the bulk upload flow (glass card with a step badge). */
@@ -18,6 +21,7 @@ export default function StepCard({
   action?: ReactNode;
   children?: ReactNode;
 }) {
+  const t = useAdminT();
   const badge =
     state === "done"
       ? "bg-gradient-to-b from-[#A07A40] to-[#8A6A35] text-white"
@@ -33,7 +37,7 @@ export default function StepCard({
           </span>
           <div className="min-w-0">
             <h2 id={`bulk-step-${step}`} className="text-[15px] font-medium text-[#0B0B0B]">
-              <span className="sr-only">Step {step}: </span>
+              <span className="sr-only">{t("bulk_upload.step_sr", "Step {step}:", { step })} </span>
               {title}
             </h2>
             {description ? <p className="mt-0.5 text-[12.5px] text-[#5E5A52]">{description}</p> : null}

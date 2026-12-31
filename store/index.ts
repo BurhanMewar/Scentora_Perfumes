@@ -36,6 +36,7 @@ import newsletterReducer from "../slice/NewsletterSlice";
 import inquiryReducer from "../slice/InquirySlice";
 import pageBuilderReducer from "../slice/PageBuilderSlice";
 import bulkUploadReducer from "../slice/BulkUploadSlice";
+import translationReducer from "../slice/TranslationSlice";
 
 export const makeStore = () =>
   configureStore({
@@ -77,6 +78,7 @@ export const makeStore = () =>
       inquiry: inquiryReducer,
       pageBuilder: pageBuilderReducer,
       bulkUpload: bulkUploadReducer,
+      translation: translationReducer,
     },
     devTools: process.env.NODE_ENV !== "production",
   });

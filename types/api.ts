@@ -1,5 +1,5 @@
 /**
- * Response envelope used by every Scentora API endpoint (success and error).
+ * Response envelope used by every Scentub API endpoint (success and error).
  * Ids and money values arrive as strings (BigInt / Decimal on the server).
  */
 export interface PaginationMeta {

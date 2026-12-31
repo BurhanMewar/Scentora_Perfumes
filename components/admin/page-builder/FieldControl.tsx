@@ -3,6 +3,7 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useEffect, useId } from "react";
 import { Field, inputClass, labelClass, SelectField, TextArea, TextField } from "@/components/admin/form";
+import { type Msg, msg, tm, useAdminT } from "@/components/admin/i18n";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import Toggle from "@/components/admin/Toggle";
 import { fetchBrands, fetchCategories, fetchCollections, selectBrands, selectCategories, selectCollections } from "@/slice/CatalogSlice";
@@ -61,15 +62,17 @@ function hintOf(def: PageFieldDefinition, extra?: string) {
 // ---- link ---------------------------------------------------------------------------------------------
 
 function LinkInputs({ value, onChange, disabled, compact }: { value: PageLink; onChange: (v: PageLink) => void; disabled?: boolean; compact?: boolean }) {
+  const t = useAdminT();
   return (
     <div className={`grid gap-2 ${compact ? "grid-cols-[1fr_1.3fr]" : "sm:grid-cols-[1fr_1.3fr]"}`}>
-      <input aria-label="Label" placeholder="Label" value={value.label} disabled={disabled} onChange={(e) => onChange({ ...value, label: e.target.value })} className={inputClass} />
-      <input aria-label="Link" placeholder="/shop or https://…" value={value.href} disabled={disabled} onChange={(e) => onChange({ ...value, href: e.target.value })} className={inputClass} />
+      <input aria-label={t("page_builder.field.link_label", "Label")} placeholder={t("page_builder.field.link_label", "Label")} value={value.label} disabled={disabled} onChange={(e) => onChange({ ...value, label: e.target.value })} className={inputClass} />
+      <input aria-label={t("page_builder.field.link_href", "Link")} placeholder={t("page_builder.field.link_href_placeholder", "/shop or https://…")} dir="ltr" value={value.href} disabled={disabled} onChange={(e) => onChange({ ...value, href: e.target.value })} className={inputClass} />
     </div>
   );
 }
 
 function LinkListInput({ def, value, onChange, disabled }: { def: PageFieldDefinition; value: PageLink[]; onChange: (v: PageLink[]) => void; disabled?: boolean }) {
+  const t = useAdminT();
   const max = def.max_items ?? 12;
   return (
     <div className="space-y-2">
@@ -78,13 +81,13 @@ function LinkListInput({ def, value, onChange, disabled }: { def: PageFieldDefin
           <div className="min-w-0 flex-1">
             <LinkInputs compact value={item} disabled={disabled} onChange={(next) => onChange(value.map((v, j) => (j === i ? next : v)))} />
           </div>
-          <IconButton label="Move up" disabled={disabled || i === 0} onClick={() => onChange(move(value, i, i - 1))}>
+          <IconButton label={t("page_builder.sections.move_up", "Move up")} disabled={disabled || i === 0} onClick={() => onChange(move(value, i, i - 1))}>
             <ArrowUp size={14} />
           </IconButton>
-          <IconButton label="Move down" disabled={disabled || i === value.length - 1} onClick={() => onChange(move(value, i, i + 1))}>
+          <IconButton label={t("page_builder.sections.move_down", "Move down")} disabled={disabled || i === value.length - 1} onClick={() => onChange(move(value, i, i + 1))}>
             <ArrowDown size={14} />
           </IconButton>
-          <IconButton label="Remove link" tone="danger" disabled={disabled} onClick={() => onChange(value.filter((_, j) => j !== i))}>
+          <IconButton label={t("page_builder.field.remove_link", "Remove link")} tone="danger" disabled={disabled} onClick={() => onChange(value.filter((_, j) => j !== i))}>
             <Trash2 size={14} />
           </IconButton>
         </div>
@@ -95,7 +98,7 @@ function LinkListInput({ def, value, onChange, disabled }: { def: PageFieldDefin
         onClick={() => onChange([...value, { label: "", href: "" }])}
         className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#8a6a35] hover:text-[#0b0b0b] disabled:opacity-40"
       >
-        <Plus size={13} /> Add link {value.length ? `(${value.length}/${max})` : ""}
+        <Plus size={13} /> {t("page_builder.field.add_link", "Add link")} {value.length ? `(${value.length}/${max})` : ""}
       </button>
     </div>
   );
@@ -103,14 +106,21 @@ function LinkListInput({ def, value, onChange, disabled }: { def: PageFieldDefin
 
 // ---- product_source -----------------------------------------------------------------------------------
 
-const SOURCE_LABELS: Record<string, string> = {
-  best_sellers: "Best sellers",
-  featured: "Featured products",
-  newest: "Newest arrivals",
-  category: "A category",
-  brand: "A brand",
-  collection: "A collection",
-  related: "Related to the product being viewed",
+const SOURCE_LABELS: Record<string, Msg> = {
+  best_sellers: msg("page_builder.source.best_sellers", "Best sellers"),
+  featured: msg("page_builder.source.featured", "Featured products"),
+  newest: msg("page_builder.source.newest", "Newest arrivals"),
+  category: msg("page_builder.source.category", "A category"),
+  brand: msg("page_builder.source.brand", "A brand"),
+  collection: msg("page_builder.source.collection", "A collection"),
+  related: msg("page_builder.source.related", "Related to the product being viewed"),
+};
+
+/** Label of the item picker once a category / brand / collection source is chosen. */
+const SLUG_LABELS: Record<string, Msg> = {
+  category: msg("page_builder.source.pick_category", "Category"),
+  brand: msg("page_builder.source.pick_brand", "Brand"),
+  collection: msg("page_builder.source.pick_collection", "Collection"),
 };
 
 function ProductSourceInput({
@@ -126,6 +136,7 @@ function ProductSourceInput({
   catalog: PageBuilderCatalog;
   pageKey: string;
 }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const categories = useAppSelector(selectCategories);
   const brands = useAppSelector(selectBrands);
@@ -141,7 +152,7 @@ function ProductSourceInput({
 
   const sourceOptions = catalog.product_sources
     .filter((s) => !s.pages || s.pages.includes(pageKey))
-    .map((s) => ({ value: s.value, label: SOURCE_LABELS[s.value] ?? s.value }));
+    .map((s) => ({ value: s.value, label: SOURCE_LABELS[s.value] ? tm(t, SOURCE_LABELS[s.value]) : s.value }));
   const slugOptions = (value.source === "category" ? categories : value.source === "brand" ? brands : value.source === "collection" ? collections : []).map((row) => ({
     value: row.slug,
     label: row.name,
@@ -152,7 +163,7 @@ function ProductSourceInput({
   return (
     <div className="space-y-3 rounded-lg border border-[#ECE4D4] bg-[#FBF8F2]/60 p-3">
       <SelectField
-        label="Source"
+        label={t("page_builder.field.source", "Source")}
         value={value.source}
         disabled={disabled}
         options={sourceOptions}
@@ -160,10 +171,10 @@ function ProductSourceInput({
       />
       {needsSlug ? (
         <SelectField
-          label={SOURCE_LABELS[value.source]?.replace(/^A /, "") ?? "Item"}
+          label={SLUG_LABELS[value.source] ? tm(t, SLUG_LABELS[value.source]) : t("page_builder.field.item", "Item")}
           value={value.slug ?? ""}
           disabled={disabled}
-          placeholder="Choose…"
+          placeholder={t("page_builder.field.choose", "Choose…")}
           required
           searchable
           options={slugOptions}
@@ -171,7 +182,7 @@ function ProductSourceInput({
         />
       ) : null}
       <TextField
-        label="How many"
+        label={t("page_builder.field.how_many", "How many")}
         type="number"
         min={min}
         value={String(value.limit ?? "")}
@@ -204,6 +215,7 @@ function ListInput({
   errorsByPath?: Record<string, string>;
   path: string;
 }) {
+  const t = useAdminT();
   const max = def.max_items ?? catalog.limits.LIST_MAX_ITEMS;
   const fields = def.item_fields ?? [];
   const blank = () => Object.fromEntries(fields.map((f) => [f.key, f.kind === "link_list" ? [] : f.kind === "boolean" ? false : ""])) as PageSettings;
@@ -213,16 +225,16 @@ function ListInput({
         <div key={i} className="rounded-lg border border-[#ECE4D4] bg-white">
           <div className="flex items-center justify-between gap-2 border-b border-[#ECE4D4] px-3 py-1.5">
             <span className="truncate text-xs font-medium uppercase tracking-[0.14em] text-[#8a6a35]">
-              {i + 1}. {String(item[fields[0]?.key] ?? "") || "Item"}
+              {i + 1}. {String(item[fields[0]?.key] ?? "") || t("page_builder.field.item", "Item")}
             </span>
             <div className="flex">
-              <IconButton label="Move up" disabled={disabled || i === 0} onClick={() => onChange(move(value, i, i - 1))}>
+              <IconButton label={t("page_builder.sections.move_up", "Move up")} disabled={disabled || i === 0} onClick={() => onChange(move(value, i, i - 1))}>
                 <ArrowUp size={14} />
               </IconButton>
-              <IconButton label="Move down" disabled={disabled || i === value.length - 1} onClick={() => onChange(move(value, i, i + 1))}>
+              <IconButton label={t("page_builder.sections.move_down", "Move down")} disabled={disabled || i === value.length - 1} onClick={() => onChange(move(value, i, i + 1))}>
                 <ArrowDown size={14} />
               </IconButton>
-              <IconButton label="Remove item" tone="danger" disabled={disabled} onClick={() => onChange(value.filter((_, j) => j !== i))}>
+              <IconButton label={t("page_builder.field.remove_item", "Remove item")} tone="danger" disabled={disabled} onClick={() => onChange(value.filter((_, j) => j !== i))}>
                 <Trash2 size={14} />
               </IconButton>
             </div>
@@ -250,7 +262,7 @@ function ListInput({
         onClick={() => onChange([...value, blank()])}
         className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#8a6a35] hover:text-[#0b0b0b] disabled:opacity-40"
       >
-        <Plus size={13} /> Add {def.label.toLowerCase().replace(/s$/, "")} {value.length ? `(${value.length}/${max})` : ""}
+        <Plus size={13} /> {t("page_builder.field.add_named", "Add {name}", { name: def.label.toLowerCase().replace(/s$/, "") })} {value.length ? `(${value.length}/${max})` : ""}
       </button>
     </div>
   );
@@ -289,6 +301,7 @@ export default function FieldControl({
   errorsByPath?: Record<string, string>;
   path?: string;
 }) {
+  const t = useAdminT();
   const id = useId();
   const errors = def.kind === "list" ? errorsFor(errorsByPath, path).filter((e) => !/^\[\d+\]\./.test(e)) : errorsFor(errorsByPath, path);
   const invalid = errors.length > 0;
@@ -308,7 +321,7 @@ export default function FieldControl({
           invalid={invalid}
           disabled={disabled}
           maxLength={maxLength}
-          placeholder={def.kind === "url" ? "/shop, #faq, https://…" : undefined}
+          placeholder={def.kind === "url" ? t("page_builder.field.url_placeholder", "/shop, #faq, https://…") : undefined}
           hint={hintOf(def, counter)}
           onChange={(next) => onChange(next)}
         />
@@ -324,7 +337,7 @@ export default function FieldControl({
           value={str}
           rows={9}
           mono
-          hint={hintOf(def, "Markdown: **bold**, *italic*, - lists, ## headings, [link](/shop). Simple HTML also works.")}
+          hint={hintOf(def, t("page_builder.field.markdown_hint", "Markdown: **bold**, *italic*, - lists, ## headings, [link](/shop). Simple HTML also works."))}
           onChange={(next) => onChange(next)}
         />
       );
@@ -336,7 +349,7 @@ export default function FieldControl({
           value={str}
           disabled={disabled}
           invalid={invalid}
-          hint={hintOf(def, "Upload an image, or paste a URL or a site path like /images/Perfume/12.webp.")}
+          hint={hintOf(def, t("page_builder.field.image_hint", "Upload an image, or paste a URL or a site path like /images/Perfume/12.webp."))}
           onChange={(next) => onChange(next)}
         />
       );
@@ -347,7 +360,7 @@ export default function FieldControl({
           <div className="flex items-center gap-2">
             <input
               type="color"
-              aria-label={`${def.label} picker`}
+              aria-label={t("page_builder.field.color_picker", "{label} picker", { label: def.label })}
               value={/^#[0-9a-f]{6}$/i.test(str) ? str : "#b08d57"}
               disabled={disabled}
               onChange={(e) => onChange(e.target.value)}
@@ -400,7 +413,7 @@ export default function FieldControl({
         <div className="text-sm">
           <span className={labelClass}>{label}</span>
           <LinkInputs value={asLink(value)} disabled={disabled} onChange={(next) => onChange(next.label || next.href ? next : null)} />
-          {def.help ? <p className="mt-1 text-xs text-[#8F8676]">{def.help}</p> : <p className="mt-1 text-xs text-[#8F8676]">Leave both empty to hide it.</p>}
+          {def.help ? <p className="mt-1 text-xs text-[#8F8676]">{def.help}</p> : <p className="mt-1 text-xs text-[#8F8676]">{t("page_builder.field.link_empty_hint", "Leave both empty to hide it.")}</p>}
         </div>
       );
       break;
@@ -441,7 +454,7 @@ export default function FieldControl({
       );
       break;
     default:
-      control = <p className="text-xs text-[#8F8676]">Unsupported field “{def.kind}”.</p>;
+      control = <p className="text-xs text-[#8F8676]">{t("page_builder.field.unsupported", "Unsupported field “{kind}”.", { kind: def.kind })}</p>;
   }
 
   return (

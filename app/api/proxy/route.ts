@@ -9,11 +9,12 @@ import {
   REFRESH_ENDPOINTS,
   TOKEN_ISSUING_ENDPOINTS,
 } from "@/constants/apiConstants";
+import { LANG_COOKIE, LANG_HEADER, isLangCode } from "@/i18n/config";
 import type { ApiResponse, Portal } from "@/types/api";
 import { COOKIE_NAMES, REFRESH_COOKIE_MAX_AGE_SECONDS, sessionCookieOptions } from "@/utils/cookieConstants";
 
 /**
- * Same-origin gateway to the Scentora API.
+ * Same-origin gateway to the Scentub API.
  *  - Only forwards to /storefront/* and /cms/* on SCENTORA_API_URL (never to arbitrary URLs).
  *  - Attaches the portal's access token from an httpOnly cookie.
  *  - On 401, refreshes once (shared between concurrent requests) and retries.
@@ -53,6 +54,12 @@ function apiBaseUrl() {
   return url ? url.replace(/\/+$/, "") : null;
 }
 
+/** The visitor's language (language dropdown cookie), forwarded to the API as X-Lang. */
+async function langHeader(): Promise<Record<string, string>> {
+  const code = (await cookies()).get(LANG_COOKIE)?.value;
+  return isLangCode(code) ? { [LANG_HEADER]: code } : {};
+}
+
 function portalOf(path: string): Portal {
   return path.startsWith(API_SECTIONS.CMS) ? "cms" : "storefront";
 }
@@ -84,6 +91,7 @@ async function callApi(base: string, req: ProxyRequestBody, accessToken?: string
     method: req.method,
     headers: {
       Accept: "application/json",
+      ...(await langHeader()),
       ...(hasBody ? { "Content-Type": "application/json" } : {}),
       ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
     },
@@ -216,10 +224,10 @@ async function forwardUpload(request: NextRequest, base: string) {
   if (!body) return envelope(413, "The file is too large");
   const portal = portalOf(path);
   try {
-    const response = await withSession(base, portal, (token) =>
+    const response = await withSession(base, portal, async (token) =>
       fetch(`${base}${path}`, {
         method: "POST",
-        headers: { Accept: "application/json", "Content-Type": contentType, ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        headers: { Accept: "application/json", "Content-Type": contentType, ...(await langHeader()), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body,
         cache: "no-store",
       }),
@@ -227,7 +235,7 @@ async function forwardUpload(request: NextRequest, base: string) {
     if (!response) return envelope(401, SESSION_EXPIRED, { sessionExpired: true, portal });
     return passThrough(response);
   } catch {
-    return envelope(503, "The Scentora API is unreachable. Please try again.");
+    return envelope(503, "The Scentub API is unreachable. Please try again.");
   }
 }
 
@@ -239,13 +247,13 @@ export async function GET(request: NextRequest) {
   if (!path) return envelope(400, "Invalid proxy request");
   const portal = portalOf(path);
   try {
-    const response = await withSession(base, portal, (token) =>
-      fetch(`${base}${path}`, { headers: token ? { Authorization: `Bearer ${token}` } : {}, cache: "no-store" }),
+    const response = await withSession(base, portal, async (token) =>
+      fetch(`${base}${path}`, { headers: { ...(await langHeader()), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, cache: "no-store" }),
     );
     if (!response) return envelope(401, SESSION_EXPIRED, { sessionExpired: true, portal });
     return passThrough(response);
   } catch {
-    return envelope(503, "The Scentora API is unreachable. Please try again.");
+    return envelope(503, "The Scentub API is unreachable. Please try again.");
   }
 }
 
@@ -300,6 +308,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json(json, { status });
   } catch {
-    return envelope(503, "The Scentora API is unreachable. Please try again.");
+    return envelope(503, "The Scentub API is unreachable. Please try again.");
   }
 }

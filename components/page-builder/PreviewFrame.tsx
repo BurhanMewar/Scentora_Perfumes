@@ -13,12 +13,13 @@ import type { PageContent } from "@/types/models";
 import { defaultPageDefinition } from "./catalog";
 import PageSections from "./PageSections";
 import { PreviewLayoutsProvider, usePageLayout, usePageTexts } from "./usePageLayout";
+import { useT, type TFunction } from "@/i18n/I18nProvider";
 
 /** postMessage protocol between the editor (parent) and this frame. Same-origin only. */
 export const PREVIEW_MESSAGES = {
-  READY: "scentora:page-builder:ready",
-  RENDER: "scentora:page-builder:render",
-  SELECT: "scentora:page-builder:select",
+  READY: "scentub:page-builder:ready",
+  RENDER: "scentub:page-builder:render",
+  SELECT: "scentub:page-builder:select",
 } as const;
 
 export interface PreviewRenderMessage {
@@ -28,18 +29,36 @@ export interface PreviewRenderMessage {
   selectedId: string | null;
 }
 
-const LISTING_SAMPLES: Record<string, { eyebrow: string; title: string; description?: string }> = {
-  shop: { eyebrow: "The collection", title: "All fragrances", description: "Oud, amber, florals and woods. Every Scentora composition in one place." },
-  brand: { eyebrow: "Brand", title: "Brand name" },
-  collection: { eyebrow: "Collection", title: "Collection name" },
-  best_sellers: { eyebrow: "Best sellers", title: "The signatures", description: "The fragrances our clients return to, again and again." },
-};
+const LISTING_PAGES = ["shop", "brand", "collection", "best_sellers"];
+
+/** Sample header copy for listing previews (the same built-in labels the real pages use). */
+function listingSample(pageKey: string, t: TFunction): { eyebrow: string; title: string; description?: string } {
+  switch (pageKey) {
+    case "brand":
+      return { eyebrow: t("listing.brand", "Brand"), title: t("preview.brand_name", "Brand name") };
+    case "collection":
+      return { eyebrow: t("listing.collection", "Collection"), title: t("preview.collection_name", "Collection name") };
+    case "best_sellers":
+      return {
+        eyebrow: t("nav.best_sellers_short", "Best sellers"),
+        title: t("header.the_signatures", "The signatures"),
+        description: t("listing.best_sellers_description", "The fragrances our clients return to, again and again."),
+      };
+    default:
+      return {
+        eyebrow: t("listing.the_collection", "The collection"),
+        title: t("header.all_fragrances", "All fragrances"),
+        description: t("listing.shop_description", "Oud, amber, florals and woods. Every Scentub composition in one place."),
+      };
+  }
+}
 
 /**
  * The page-builder live preview (rendered inside the editor's iframe at /admin/page-builder-preview).
  * It draws the real storefront components with the editor's working copy, so what you see is what ships.
  */
 export default function PreviewFrame() {
+  const t = useT("storefront");
   const [message, setMessage] = useState<PreviewRenderMessage | null>(null);
 
   useEffect(() => {
@@ -82,7 +101,7 @@ export default function PreviewFrame() {
   }, [selectedId, message]);
 
   if (!message) {
-    return <div className="sf-root grid min-h-screen place-items-center"><ScentLoader label="Preparing preview" /></div>;
+    return <div className="sf-root grid min-h-screen place-items-center"><ScentLoader label={t("preview.preparing", "Preparing preview")} /></div>;
   }
 
   return (
@@ -101,10 +120,11 @@ export default function PreviewFrame() {
 }
 
 function PagePreview({ pageKey, content }: { pageKey: string; content: PageContent }) {
+  const t = useT("storefront");
   const sections = content.sections.filter((s) => s.enabled);
   if (pageKey === "global") return <GlobalBody />;
-  if (pageKey in LISTING_SAMPLES) {
-    const sample = LISTING_SAMPLES[pageKey];
+  if (LISTING_PAGES.includes(pageKey)) {
+    const sample = listingSample(pageKey, t);
     return <ProductListing layoutKey={pageKey} eyebrow={sample.eyebrow} title={sample.title} description={sample.description} breadcrumbs={[{ label: sample.title }]} />;
   }
   if (pageKey === "product") return <ProductPreview sections={sections} />;
@@ -142,6 +162,7 @@ function GlobalBody() {
 /** Product page: a stand-in product panel using the page labels, then the page's own sections. */
 function ProductPreview({ sections }: { sections: PageContent["sections"] }) {
   const t = usePageTexts("product");
+  const ts = useT("storefront");
   return (
     <main>
       <section className="mx-auto grid max-w-[1320px] gap-10 px-5 pt-10 md:grid-cols-2">
@@ -150,8 +171,8 @@ function ProductPreview({ sections }: { sections: PageContent["sections"] }) {
           <img src="/images/Perfume/36.webp" alt="" className="h-full w-full object-cover" />
         </div>
         <div className="flex flex-col justify-center">
-          <p className="text-[10px] uppercase tracking-[0.28em] text-gold-text">Scentora</p>
-          <h1 className="mt-2 font-display text-[36px] font-normal">Sample fragrance</h1>
+          <p className="text-[10px] uppercase tracking-[0.28em] text-gold-text">Scentub</p>
+          <h1 className="mt-2 font-display text-[36px] font-normal">{ts("preview.sample_fragrance", "Sample fragrance")}</h1>
           <p className="mt-6 text-[11px] uppercase tracking-[0.24em] text-muted">{t("size_label", "Size")}</p>
           <div className="mt-2 flex gap-2">
             {["50 ml", "100 ml"].map((size, i) => (

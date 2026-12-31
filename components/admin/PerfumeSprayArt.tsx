@@ -1,13 +1,16 @@
 "use client";
 
 import { useId } from "react";
+import { useAdminT } from "./i18n";
 
 /**
- * Scentora's own illustration: three glass bottles with gold caps on a soft podium, the tall one with an
+ * Scentub's own illustration: three glass bottles with gold caps on a soft podium, the tall one with an
  * atomizer bulb releasing a drifting champagne mist, plus a few floating petals. Pure inline SVG + CSS
  * keyframes; motion stops under `prefers-reduced-motion`.
  */
-export default function PerfumeSprayArt({ className = "", title = "Scentora perfume bottles releasing a soft mist" }: { className?: string; title?: string }) {
+export default function PerfumeSprayArt({ className = "", title: titleProp }: { className?: string; title?: string }) {
+  const t = useAdminT();
+  const title = titleProp ?? t("art.perfume_bottles", "Scentub perfume bottles releasing a soft mist");
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const id = (name: string) => `${name}-${uid}`;
   // Mist particles: start at the nozzle (x≈196, y≈92) and drift up-left.
@@ -102,7 +105,7 @@ export default function PerfumeSprayArt({ className = "", title = "Scentora perf
         <rect x="196" y="128" width="7" height="100" rx="3.5" fill="#FFFFFF" opacity="0.65" />
         {/* label */}
         <rect x="204" y="176" width="44" height="30" rx="3" fill="#FFFDF8" opacity="0.92" stroke="#E2CFA6" />
-        <text x="226" y="190" textAnchor="middle" fontSize="7" letterSpacing="2" fill="#8A6A35" fontFamily="serif">SCENTORA</text>
+        <text x="226" y="190" textAnchor="middle" fontSize="7" letterSpacing="2" fill="#8A6A35" fontFamily="serif">SCENTUB</text>
         <line x1="214" x2="238" y1="196" y2="196" stroke="#B08D57" strokeWidth="0.8" />
         <text x="226" y="202" textAnchor="middle" fontSize="4.5" letterSpacing="1" fill="#8F8676" fontFamily="serif">EAU DE PARFUM</text>
       </g>

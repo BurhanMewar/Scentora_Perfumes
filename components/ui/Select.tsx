@@ -13,9 +13,10 @@ import {
   useState,
 } from "react";
 import { createPortal } from "react-dom";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
- * Scentora dropdown — the one select used across the storefront and the CMS.
+ * Scentub dropdown — the one select used across the storefront and the CMS.
  * Replaces native <select> (whose popup can't be styled). Accessible listbox:
  * ↑/↓/Home/End to move, Enter/Space to choose, Esc to close, type to jump/search.
  * The popup is portalled and fixed-positioned so it is never clipped by scroll boxes or drawers.
@@ -72,7 +73,7 @@ const TYPEAHEAD_RESET_MS = 600;
 export default function Select<V extends string = string>(props: SelectProps<V>) {
   const {
     options,
-    placeholder = "Select…",
+    placeholder: placeholderProp,
     label,
     hint,
     disabled,
@@ -82,8 +83,11 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
     size = "md",
     className = "",
     triggerClassName = "",
-    emptyText = "No matches",
+    emptyText: emptyTextProp,
   } = props;
+  const t = useT("storefront");
+  const placeholder = placeholderProp ?? t("common.select_placeholder", "Select…");
+  const emptyText = emptyTextProp ?? t("common.no_matches", "No matches");
   const multiple = props.multiple === true;
   const selected = useMemo<V[]>(
     () => (multiple ? (props.value as V[]) : props.value ? [props.value as V] : []),
@@ -102,7 +106,7 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
-  const [position, setPosition] = useState<{ top: number; left: number; width: number; maxHeight: number; above: boolean } | null>(null);
+  const [position, setPosition] = useState<{ top: number; left: number; right: number; rtl: boolean; width: number; maxHeight: number; above: boolean } | null>(null);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -110,7 +114,7 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
   }, [options, query]);
 
   const selectedLabels = options.filter((o) => selected.includes(o.value)).map((o) => o.label);
-  const display = selectedLabels.length ? (multiple && selectedLabels.length > 2 ? `${selectedLabels.length} selected` : selectedLabels.join(", ")) : "";
+  const display = selectedLabels.length ? (multiple && selectedLabels.length > 2 ? t("common.n_selected", "{count} selected", { count: selectedLabels.length }) : selectedLabels.join(", ")) : "";
 
   const place = useCallback(() => {
     const trigger = triggerRef.current;
@@ -120,7 +124,7 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
     const aboveSpace = rect.top - POPUP_GAP;
     const above = below < Math.min(POPUP_MAX_HEIGHT, 200) && aboveSpace > below;
     const maxHeight = Math.max(120, Math.min(POPUP_MAX_HEIGHT, (above ? aboveSpace : below) - 8));
-    setPosition({ top: above ? rect.top - POPUP_GAP : rect.bottom + POPUP_GAP, left: rect.left, width: rect.width, maxHeight, above });
+    setPosition({ top: above ? rect.top - POPUP_GAP : rect.bottom + POPUP_GAP, left: rect.left, right: window.innerWidth - rect.right, rtl: getComputedStyle(trigger).direction === "rtl", width: rect.width, maxHeight, above });
   }, []);
 
   const close = useCallback((focusTrigger = true) => {
@@ -276,16 +280,16 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
           aria-label={props["aria-label"]}
           onClick={() => (open ? close(false) : openPopup())}
           onKeyDown={onKeyDown}
-          className={`flex w-full items-center gap-2 rounded-lg border bg-white pl-3 text-left text-[#0B0B0B] outline-none transition focus-visible:ring-2 focus-visible:ring-[#B08D57]/40 disabled:cursor-not-allowed disabled:bg-[#FBF8F2] disabled:text-[#8F8676] ${clearable && selected.length ? "pr-14" : "pr-9"} ${sizes} ${border} ${triggerClassName}`}
+          className={`flex w-full items-center gap-2 rounded-lg border bg-white ps-3 text-start text-[#0B0B0B] outline-none transition focus-visible:ring-2 focus-visible:ring-[#B08D57]/40 disabled:cursor-not-allowed disabled:bg-[#FBF8F2] disabled:text-[#8F8676] ${clearable && selected.length ? "pe-14" : "pe-9"} ${sizes} ${border} ${triggerClassName}`}
         >
           <span className={`min-w-0 flex-1 truncate ${display ? "" : "text-[#8F8676]"}`}>{display || placeholder}</span>
         </button>
         {clearable && selected.length && !disabled ? (
           <button
             type="button"
-            aria-label="Clear selection"
+            aria-label={t("common.clear_selection", "Clear selection")}
             onClick={clear}
-            className="absolute right-8 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-[#8F8676] hover:bg-[#F3EDE1] hover:text-[#0B0B0B]"
+            className="absolute end-8 top-1/2 grid h-6 w-6 -translate-y-1/2 place-items-center rounded-full text-[#8F8676] hover:bg-[#F3EDE1] hover:text-[#0B0B0B]"
           >
             <X size={13} />
           </button>
@@ -294,7 +298,7 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
           size={16}
           strokeWidth={1.6}
           aria-hidden="true"
-          className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#8A6A35] transition ${open ? "rotate-180" : ""}`}
+          className={`pointer-events-none absolute end-3 top-1/2 -translate-y-1/2 text-[#8A6A35] transition ${open ? "rotate-180" : ""}`}
         />
       </div>
       {hint ? <p className="mt-1 text-xs text-[#8F8676]">{hint}</p> : null}
@@ -306,7 +310,7 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
               onKeyDown={onKeyDown}
               style={{
                 position: "fixed",
-                left: position.left,
+                ...(position.rtl ? { right: position.right } : { left: position.left }),
                 width: Math.max(position.width, 180),
                 ...(position.above ? { bottom: window.innerHeight - position.top } : { top: position.top }),
                 zIndex: 1000,
@@ -323,8 +327,8 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
                       setQuery(e.target.value);
                       setActive(0);
                     }}
-                    placeholder="Search…"
-                    aria-label="Search options"
+                    placeholder={t("common.search_placeholder", "Search…")}
+                    aria-label={t("common.search_options", "Search options")}
                     aria-controls={listId}
                     className="h-10 flex-1 bg-transparent text-sm outline-none placeholder:text-[#8F8676]"
                   />
@@ -355,8 +359,8 @@ export default function Select<V extends string = string>(props: SelectProps<V>)
                         onMouseEnter={() => !option.disabled && setActive(index)}
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => choose(option)}
-                        style={{ paddingLeft: 12 + (option.depth ?? 0) * 16 }}
-                        className={`flex cursor-pointer items-center gap-3 py-2 pr-3 text-sm ${
+                        style={{ paddingInlineStart: 12 + (option.depth ?? 0) * 16 }}
+                        className={`flex cursor-pointer items-center gap-3 py-2 pe-3 text-sm ${
                           option.disabled ? "cursor-not-allowed text-[#B5AEA2]" : isActive ? "bg-[#FBF7EF] text-[#0B0B0B]" : "text-[#2A2620]"
                         }`}
                       >

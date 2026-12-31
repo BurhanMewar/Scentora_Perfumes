@@ -5,6 +5,7 @@ import { type DragEvent, type ReactNode, useEffect, useId, useRef, useState } fr
 import { IMAGE_UPLOAD_MAX_MB, IMAGE_UPLOAD_TYPES } from "@/constants/apiConstants";
 import { UploadError, checkAgainstSignature, checkImageFile, postToCloudinary, signImageUpload } from "@/utils/cloudinaryUpload";
 import { ImagePreview, inputClass, isImageUrl, labelClass } from "./form";
+import { useAdminT } from "./i18n";
 
 export interface UploadedImage {
   url: string;
@@ -33,7 +34,6 @@ type Props = {
 type Upload = { status: "idle" } | { status: "signing"; preview: string } | { status: "uploading"; preview: string; progress: number };
 
 const ACCEPT = IMAGE_UPLOAD_TYPES.join(",");
-const LIMIT_TEXT = `JPG, PNG, WebP or AVIF · up to ${IMAGE_UPLOAD_MAX_MB} MB`;
 
 /**
  * Admin image input: drag-and-drop or choose a file (signed upload straight to Cloudinary, with progress),
@@ -47,11 +47,14 @@ export default function ImageUploadField({
   required,
   disabled,
   invalid,
-  placeholder = "/images/… or https://…",
+  placeholder,
   variant = "default",
   allowUrl = true,
   className = "",
 }: Props) {
+  const t = useAdminT();
+  const limitText = t("image_upload.limit", "JPG, PNG, WebP or AVIF · up to {mb} MB", { mb: IMAGE_UPLOAD_MAX_MB });
+  const urlPlaceholder = placeholder ?? t("image_upload.url_placeholder", "/images/… or https://…");
   const id = useId();
   const fileInput = useRef<HTMLInputElement>(null);
   /** The in-flight upload (abort + preview object URL); only touched in handlers and the unmount cleanup. */
@@ -114,7 +117,7 @@ export default function ImageUploadField({
       latestOnChange.current(result.secure_url, { url: result.secure_url, publicId: result.public_id });
     } catch (err) {
       const aborted = err instanceof UploadError && err.aborted;
-      if (!aborted) setError(err instanceof Error ? err.message : "The upload failed. Please try again.");
+      if (!aborted) setError(err instanceof Error ? err.message : t("image_upload.failed", "The upload failed. Please try again."));
     } finally {
       if (live.current.preview === preview) {
         release();
@@ -181,34 +184,34 @@ export default function ImageUploadField({
             <>
               <p className="flex flex-wrap items-center gap-x-1.5 text-[13px] text-[#2A2620]">
                 <ImageUp size={15} strokeWidth={1.6} className="text-[#8A6A35]" aria-hidden="true" />
-                {compact ? null : <span>Drop an image here or</span>}
+                {compact ? null : <span>{t("image_upload.drop_or", "Drop an image here or")}</span>}
                 <button
                   type="button"
                   disabled={disabled}
                   onClick={() => fileInput.current?.click()}
                   className="font-medium text-[#8A6A35] underline decoration-[#D9C08A] underline-offset-4 hover:text-[#0B0B0B] disabled:cursor-not-allowed"
                 >
-                  {compact ? (value ? "Replace image" : "Upload image") : "choose a file"}
+                  {compact ? (value ? t("image_upload.replace", "Replace image") : t("image_upload.upload", "Upload image")) : t("image_upload.choose_file", "choose a file")}
                 </button>
               </p>
-              <p className="mt-1 text-xs text-[#8F8676]">{compact ? `or drop a file · ${LIMIT_TEXT}` : LIMIT_TEXT}</p>
+              <p className="mt-1 text-xs text-[#8F8676]">{compact ? t("image_upload.or_drop", "or drop a file · {limit}", { limit: limitText }) : limitText}</p>
             </>
           ) : (
             <div role="status" aria-live="polite">
               <p className="flex items-center gap-2 text-[13px] text-[#2A2620]">
                 <Loader2 size={14} className="animate-spin text-[#8A6A35]" aria-hidden="true" />
-                {upload.status === "signing" ? "Preparing upload…" : `Uploading… ${upload.progress}%`}
+                {upload.status === "signing" ? t("image_upload.preparing", "Preparing upload…") : t("image_upload.uploading", "Uploading… {progress}%", { progress: upload.progress })}
               </p>
               <div
                 role="progressbar"
-                aria-label="Upload progress"
+                aria-label={t("image_upload.progress", "Upload progress")}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={upload.status === "uploading" ? upload.progress : 0}
                 className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#EFE5D2]"
               >
                 <span
-                  className="block h-full rounded-full bg-gradient-to-r from-[#E8B64A] to-[#B08D57] transition-[width] duration-200"
+                  className="block h-full rounded-full bg-gradient-to-r rtl:bg-gradient-to-l from-[#E8B64A] to-[#B08D57] transition-[width] duration-200"
                   style={{ width: `${upload.status === "uploading" ? upload.progress : 4}%` }}
                 />
               </div>
@@ -223,18 +226,18 @@ export default function ImageUploadField({
             onChange={(e) => choose(e.target.files)}
             className="sr-only"
             tabIndex={-1}
-            aria-label={label ? `${label}: choose file` : "Choose image file"}
+            aria-label={label ? t("image_upload.choose_file_for", "{label}: choose file", { label }) : t("image_upload.choose_image_file", "Choose image file")}
           />
         </div>
         {busy ? (
           <button type="button" onClick={cancel} className="min-h-9 shrink-0 rounded-lg px-2 text-xs text-[#5E5A52] hover:bg-[#F3EDE1] hover:text-[#0B0B0B]">
-            Cancel
+            {t("common.cancel", "Cancel")}
           </button>
         ) : value && !disabled ? (
           <button
             type="button"
             onClick={() => onChange("", { url: "", publicId: null })}
-            aria-label={label ? `Remove ${label.toLowerCase()}` : "Remove image"}
+            aria-label={label ? t("common.remove_item", "Remove {name}", { name: label }) : t("image_upload.remove", "Remove image")}
             className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-[#A3271B] hover:bg-[#FDF3F2]"
           >
             <X size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -244,7 +247,7 @@ export default function ImageUploadField({
 
       {allowUrl ? (
         <div className="relative mt-2">
-          <Link2 size={14} strokeWidth={1.6} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#8F8676]" aria-hidden="true" />
+          <Link2 size={14} strokeWidth={1.6} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[#8F8676]" aria-hidden="true" />
           <input
             id={`${id}-url`}
             value={value}
@@ -254,10 +257,10 @@ export default function ImageUploadField({
               setError(null);
               onChange(e.target.value, { url: e.target.value, publicId: null });
             }}
-            placeholder={`Or paste a URL: ${placeholder}`}
+            placeholder={t("image_upload.paste_url", "Or paste a URL: {example}", { example: urlPlaceholder })}
             aria-invalid={urlInvalid || undefined}
             aria-describedby={error ? `${id}-error` : undefined}
-            className={`${inputClass} pl-8 ${urlInvalid ? "border-[#D9534F]" : ""}`}
+            className={`${inputClass} ps-8 ${urlInvalid ? "border-[#D9534F]" : ""}`}
           />
         </div>
       ) : null}

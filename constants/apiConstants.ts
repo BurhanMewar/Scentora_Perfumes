@@ -1,5 +1,5 @@
 /**
- * Every Scentora NestJS endpoint, grouped like the API sections.
+ * Every Scentub NestJS endpoint, grouped like the API sections.
  * Paths are relative to the API base URL (SCENTORA_API_URL, server-side only);
  * the browser never calls the API directly, it goes through /api/proxy.
  */
@@ -209,6 +209,15 @@ export const IMAGE_UPLOAD_TYPES: readonly string[] = ["image/jpeg", "image/png",
 export const IMAGE_UPLOAD_MAX_MB = 10;
 export const CMS_NEWSLETTER_ENDPOINTS = resource(`${CMS}/newsletter-subscribers`);
 export const CMS_INQUIRY_ENDPOINTS = resource(`${CMS}/contact-inquiries`);
+/** Languages & Translations (permission task TRANSLATIONS). */
+export const CMS_I18N_ENDPOINTS = {
+  LANGUAGES: `${CMS}/languages`,
+  LANGUAGE: (id: string) => `${CMS}/languages/${id}`,
+  NAMESPACES: `${CMS}/translations/namespaces`,
+  TRANSLATIONS: `${CMS}/translations`,
+  IMPORT: `${CMS}/translations/import`,
+  EXPORT: `${CMS}/translations/export`,
+} as const;
 
 /**
  * Responses from these endpoints carry tokens. The proxy stores them in httpOnly cookies

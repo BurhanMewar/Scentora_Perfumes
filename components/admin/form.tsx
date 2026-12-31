@@ -2,6 +2,7 @@
 
 import { type FormEvent, type ReactNode, useEffect, useId, useMemo, useRef, useState } from "react";
 import Select, { type SelectOption } from "@/components/ui/Select";
+import { useAdminT } from "./i18n";
 import { Alert, Button } from "./ui";
 
 /** Shared CMS form controls (labels, inputs, chips, multi-select, drawer) and value helpers. */
@@ -205,8 +206,9 @@ export function SelectField({
 }
 
 /** Labelled multi-choice dropdown (checkbox rows in the shared `Select` popup). */
-export function MultiSelectField({ label, value, onChange, options, placeholder = "None selected", hint, className }: { label: string; value: string[]; onChange: (value: string[]) => void; options: SelectOption[]; placeholder?: string; hint?: ReactNode; className?: string }) {
-  return <Select multiple label={label} hint={hint} className={`text-sm ${className ?? ""}`} value={value} onChange={onChange} options={options} placeholder={placeholder} clearable />;
+export function MultiSelectField({ label, value, onChange, options, placeholder, hint, className }: { label: string; value: string[]; onChange: (value: string[]) => void; options: SelectOption[]; placeholder?: string; hint?: ReactNode; className?: string }) {
+  const t = useAdminT();
+  return <Select multiple label={label} hint={hint} className={`text-sm ${className ?? ""}`} value={value} onChange={onChange} options={options} placeholder={placeholder ?? t("common.none_selected", "None selected")} clearable />;
 }
 
 /** Labelled checkbox row (for boolean flags inside forms). */
@@ -223,7 +225,8 @@ export function CheckField({ label, checked, onChange, hint, disabled }: { label
 }
 
 /** Free-text list edited as chips: Enter or comma adds, × removes. */
-export function ChipsInput({ label, values, onChange, placeholder = "Type and press Enter", hint }: { label: string; values: string[]; onChange: (values: string[]) => void; placeholder?: string; hint?: ReactNode }) {
+export function ChipsInput({ label, values, onChange, placeholder, hint }: { label: string; values: string[]; onChange: (values: string[]) => void; placeholder?: string; hint?: ReactNode }) {
+  const t = useAdminT();
   const id = useId();
   const [draft, setDraft] = useState("");
   const add = () => {
@@ -239,9 +242,9 @@ export function ChipsInput({ label, values, onChange, placeholder = "Type and pr
     <Field label={label} hint={hint} htmlFor={id}>
       <div className="flex min-h-10 flex-wrap items-center gap-1.5 rounded-xl border border-[#E2D6BF] bg-white/85 px-2 py-1.5 focus-within:border-[#B08D57]">
         {values.map((v) => (
-          <span key={v} className="inline-flex items-center gap-1 rounded-full bg-[#F6EEDD] py-0.5 pl-2.5 pr-1 text-xs text-[#7A5A28]">
+          <span key={v} className="inline-flex items-center gap-1 rounded-full bg-[#F6EEDD] py-0.5 ps-2.5 pe-1 text-xs text-[#7A5A28]">
             {v}
-            <button type="button" aria-label={`Remove ${v}`} onClick={() => onChange(values.filter((x) => x !== v))} className="grid h-5 w-5 place-items-center rounded-full hover:bg-[#EADBBE]">
+            <button type="button" aria-label={t("common.remove_item", "Remove {name}", { name: v })} onClick={() => onChange(values.filter((x) => x !== v))} className="grid h-5 w-5 place-items-center rounded-full hover:bg-[#EADBBE]">
               ×
             </button>
           </span>
@@ -257,7 +260,7 @@ export function ChipsInput({ label, values, onChange, placeholder = "Type and pr
             } else if (e.key === "Backspace" && !draft && values.length) onChange(values.slice(0, -1));
           }}
           onBlur={add}
-          placeholder={values.length ? "" : placeholder}
+          placeholder={values.length ? "" : (placeholder ?? t("common.chips_placeholder", "Type and press Enter"))}
           className="h-7 min-w-[120px] flex-1 bg-transparent px-1 text-sm outline-none"
         />
       </div>
@@ -272,7 +275,7 @@ export function MultiSelect({
   selected,
   onChange,
   hint,
-  emptyText = "Nothing to choose from",
+  emptyText,
   maxHeight = 240,
 }: {
   label: string;
@@ -283,6 +286,7 @@ export function MultiSelect({
   emptyText?: string;
   maxHeight?: number;
 }) {
+  const t = useAdminT();
   const [query, setQuery] = useState("");
   const set = useMemo(() => new Set(selected), [selected]);
   const filtered = useMemo(() => {
@@ -296,10 +300,10 @@ export function MultiSelect({
       <div className="mb-1 flex items-center justify-between gap-2">
         <span className={labelClass + " mb-0"}>{label}</span>
         <span className="text-xs text-[#8F8676]">
-          {selected.length} selected
+          {t("common.selected_count", "{count} selected", { count: selected.length })}
           {selected.length ? (
-            <button type="button" onClick={() => onChange([])} className="ml-2 text-[#8A6A35] hover:underline">
-              Clear
+            <button type="button" onClick={() => onChange([])} className="ms-2 text-[#8A6A35] hover:underline">
+              {t("common.clear", "Clear")}
             </button>
           ) : null}
         </span>
@@ -308,10 +312,10 @@ export function MultiSelect({
         {options.length > 6 ? (
           <input
             type="search"
-            aria-label={`Filter ${label}`}
+            aria-label={t("common.filter_label", "Filter {label}", { label })}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter…"
+            placeholder={t("common.filter_placeholder", "Filter…")}
             className="h-9 w-full rounded-t-lg border-b border-[#ECE4D4] px-3 text-sm outline-none"
           />
         ) : null}
@@ -329,7 +333,7 @@ export function MultiSelect({
               </li>
             ))
           ) : (
-            <li className="px-3 py-3 text-xs text-[#8F8676]">{emptyText}</li>
+            <li className="px-3 py-3 text-xs text-[#8F8676]">{emptyText ?? t("common.nothing_to_choose", "Nothing to choose from")}</li>
           )}
         </ul>
       </div>
@@ -340,9 +344,10 @@ export function MultiSelect({
 
 /** Small preview for an image URL (absolute or site-relative). */
 export function ImagePreview({ src, className = "h-16 w-16" }: { src: string; className?: string }) {
+  const t = useAdminT();
   const [failed, setFailed] = useState<string | null>(null);
   if (!src || !isImageUrl(src) || failed === src) {
-    return <span className={`grid shrink-0 place-items-center rounded-lg bg-[#F3EDE1] text-[10px] uppercase tracking-wider text-[#8F8676] ${className}`}>{src && failed === src ? "Broken" : "No image"}</span>;
+    return <span className={`grid shrink-0 place-items-center rounded-lg bg-[#F3EDE1] text-[10px] uppercase tracking-wider text-[#8F8676] ${className}`}>{src && failed === src ? t("common.image_broken", "Broken") : t("common.no_image", "No image")}</span>;
   }
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" onError={() => setFailed(src)} className={`shrink-0 rounded-lg border border-[#ECE4D4] object-cover ${className}`} />;
@@ -361,7 +366,7 @@ export function Drawer({
   eyebrow,
   onClose,
   onSubmit,
-  submitLabel = "Save",
+  submitLabel,
   isSubmitting,
   submitDisabled,
   error,
@@ -382,6 +387,7 @@ export function Drawer({
   footerExtra?: ReactNode;
   wide?: boolean;
 }) {
+  const t = useAdminT();
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   useEffect(() => {
@@ -417,10 +423,10 @@ export function Drawer({
           <div>{footerExtra}</div>
           <div className="flex gap-2">
             <Button variant="ghost" onClick={onClose}>
-              Cancel
+              {t("common.cancel", "Cancel")}
             </Button>
             <Button type="submit" disabled={isSubmitting || submitDisabled}>
-              {isSubmitting ? "Saving…" : submitLabel}
+              {isSubmitting ? t("common.saving", "Saving…") : (submitLabel ?? t("common.save", "Save"))}
             </Button>
           </div>
         </div>
@@ -430,7 +436,7 @@ export function Drawer({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 font-[family-name:var(--font-cms-body)] sm:p-6">
-      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-[#3A2E1C]/25 backdrop-blur-[6px]" />
+      <button type="button" aria-label={t("common.close", "Close")} tabIndex={-1} onClick={onClose} className="absolute inset-0 cursor-default bg-[#3A2E1C]/25 backdrop-blur-[6px]" />
       <div
         ref={panelRef}
         role="dialog"
@@ -446,7 +452,7 @@ export function Drawer({
               <span className="text-[#B08D57]">.</span>
             </h2>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#EFE5D2] bg-white text-lg text-[#5E5A52] transition hover:border-[#B08D57] hover:text-[#0B0B0B]">
+          <button type="button" onClick={onClose} aria-label={t("common.close", "Close")} className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#EFE5D2] bg-white text-lg text-[#5E5A52] transition hover:border-[#B08D57] hover:text-[#0B0B0B]">
             ×
           </button>
         </div>
@@ -475,7 +481,7 @@ export function DetailRows({ rows }: { rows: { label: string; value: ReactNode }
       {rows.map((r) => (
         <div key={r.label} className="flex items-start justify-between gap-4 px-4 py-3">
           <dt className="text-[12px] text-[#7A7266]">{r.label}</dt>
-          <dd className="text-right text-[13px] font-medium text-[#0B0B0B]">{r.value}</dd>
+          <dd className="text-end text-[13px] font-medium text-[#0B0B0B]">{r.value}</dd>
         </div>
       ))}
     </dl>
@@ -498,10 +504,11 @@ export function FormSection({ title, children, description }: { title: string; c
 }
 
 /** "Edit" text button used in list rows. */
-export function RowEditButton({ onClick, label = "Edit" }: { onClick: () => void; label?: string }) {
+export function RowEditButton({ onClick, label }: { onClick: () => void; label?: string }) {
+  const t = useAdminT();
   return (
     <button type="button" onClick={onClick} className="min-h-9 rounded-lg px-3 text-xs font-medium text-[#8A6A35] hover:bg-[#F6EEDD]">
-      {label}
+      {label ?? t("common.edit", "Edit")}
     </button>
   );
 }

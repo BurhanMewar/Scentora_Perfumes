@@ -5,6 +5,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
 import { CheckField, Drawer, FormGrid, RowEditButton, SelectField, TextField, blankToUndefined, toNumberOrUndefined } from "@/components/admin/form";
+import { useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Badge, Button, type Column } from "@/components/admin/ui";
@@ -47,6 +48,7 @@ function treeOrder(tasks: PermissionTask[]) {
 }
 
 function TaskDrawer({ task, onClose }: { task: PermissionTask | null; onClose: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { isCreating, isUpdating, updateError } = useAppSelector(selectPermissionTaskState);
   const parents = useAppSelector(selectPermissionTaskParents);
@@ -70,8 +72,8 @@ function TaskDrawer({ task, onClose }: { task: PermissionTask | null; onClose: (
 
   async function submit() {
     setError(null);
-    if (form.code && !CODE.test(form.code)) return setError("Code must be UPPER_SNAKE_CASE, e.g. GIFT_CARDS.");
-    if (form.path && !form.path.startsWith("/")) return setError('Path must start with "/", e.g. /gift-cards.');
+    if (form.code && !CODE.test(form.code)) return setError(t("permission_tasks.error.code", "Code must be UPPER_SNAKE_CASE, e.g. GIFT_CARDS."));
+    if (form.path && !form.path.startsWith("/")) return setError(t("permission_tasks.error.path", "Path must start with \"/\", e.g. /gift-cards."));
     const base = {
       name: form.name.trim(),
       parent_id: form.parent_id || null,
@@ -93,45 +95,46 @@ function TaskDrawer({ task, onClose }: { task: PermissionTask | null; onClose: (
   return (
     <Drawer
       open
-      eyebrow="User management"
-      title={isNew ? "New permission task" : `Edit ${task.name}`}
+      eyebrow={t("nav.task.user_management", "User Management")}
+      title={isNew ? t("permission_tasks.new", "New permission task") : t("permission_tasks.edit_title", "Edit {name}", { name: task.name })}
       onClose={onClose}
       onSubmit={submit}
-      submitLabel={isNew ? "Create task" : "Save changes"}
+      submitLabel={isNew ? t("permission_tasks.create", "Create task") : t("common.save_changes", "Save changes")}
       isSubmitting={isCreating || isUpdating}
       submitDisabled={!form.name.trim()}
       error={error ?? updateError}
     >
-      <TextField label="Name" required value={form.name} onChange={(v) => set({ name: v })} hint="Shown in the sidebar and the role permission matrix." />
+      <TextField label={t("common.name", "Name")} required value={form.name} onChange={(v) => set({ name: v })} hint={t("permission_tasks.name_hint", "Shown in the sidebar and the role permission matrix.")} />
       <FormGrid>
-        <TextField label="Code" value={form.code} onChange={(v) => set({ code: v.toUpperCase().replace(/[^A-Z0-9_]/g, "_") })} placeholder="GIFT_CARDS" hint="Used by the API and by buttons to check access." />
-        <TextField label="Path" value={form.path} onChange={(v) => set({ path: v })} placeholder="/gift-cards" hint={form.path ? `Opens /admin${form.path}` : "Leave empty for a menu group."} />
+        <TextField label={t("common.code", "Code")} value={form.code} onChange={(v) => set({ code: v.toUpperCase().replace(/[^A-Z0-9_]/g, "_") })} placeholder="GIFT_CARDS" hint={t("permission_tasks.code_hint", "Used by the API and by buttons to check access.")} />
+        <TextField label={t("permission_tasks.path", "Path")} value={form.path} onChange={(v) => set({ path: v })} placeholder="/gift-cards" hint={form.path ? t("permission_tasks.opens", "Opens {url}", { url: `/admin${form.path}` }) : t("permission_tasks.path_hint", "Leave empty for a menu group.")} />
       </FormGrid>
       <SelectField
-        label="Parent group"
+        label={t("permission_tasks.parent", "Parent group")}
         value={form.parent_id}
         onChange={(v) => set({ parent_id: v })}
         options={parents.filter((p) => p.id !== task?.id).map((p) => ({ value: p.id, label: p.name }))}
-        placeholder="None (top-level group)"
+        placeholder={t("permission_tasks.parent_none", "None (top-level group)")}
       />
       <FormGrid>
-        <TextField label="Icon" value={form.icon} onChange={(v) => set({ icon: v })} placeholder="gift" />
-        <TextField label="Display order" type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
+        <TextField label={t("permission_tasks.icon", "Icon")} value={form.icon} onChange={(v) => set({ icon: v })} placeholder="gift" />
+        <TextField label={t("common.display_order", "Display order")} type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
       </FormGrid>
-      <CheckField label="Show in menu" hint="Untick for permission-only tasks that have no sidebar entry." checked={form.is_menu} onChange={(v) => set({ is_menu: v })} />
-      <CheckField label="Active" checked={form.is_active} onChange={(v) => set({ is_active: v })} />
+      <CheckField label={t("permission_tasks.show_in_menu", "Show in menu")} hint={t("permission_tasks.show_in_menu_hint", "Untick for permission-only tasks that have no sidebar entry.")} checked={form.is_menu} onChange={(v) => set({ is_menu: v })} />
+      <CheckField label={t("common.active", "Active")} checked={form.is_active} onChange={(v) => set({ is_active: v })} />
     </Drawer>
   );
 }
 
 export default function PermissionTasksPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { items, meta, isLoading, error, updateError } = useAppSelector(selectPermissionTaskState);
   const can = useCan("PERMISSION_TASKS");
   const { scroll } = useListPage<ListQuery>((q) => fetchPermissionTasks(q), { limit: 100, searchKey: null, more: fetchMorePermissionTasks, meta });
   const [editing, setEditing] = useState<PermissionTask | "new" | null>(null);
   const parents = useAppSelector(selectPermissionTaskParents);
-  const nameOf = new Map([...parents, ...items].map((t) => [t.id, t.name]));
+  const nameOf = new Map([...parents, ...items].map((p) => [p.id, p.name]));
   // All tasks fit in one page (API max 100), so the tree can be ordered client-side.
   const ordered = useMemo(() => treeOrder(items), [items]);
   const depthOf = new Map(ordered.map((o) => [o.task.id, o.depth]));
@@ -144,31 +147,31 @@ export default function PermissionTasksPage() {
   const columns: Column<PermissionTask>[] = [
     {
       key: "n",
-      header: "Task",
-      render: (t) => {
-        const depth = depthOf.get(t.id) ?? 0;
+      header: t("permission_tasks.col.task", "Task"),
+      render: (row) => {
+        const depth = depthOf.get(row.id) ?? 0;
         return (
-          <span className={depth ? "text-[#2A2620]" : "font-semibold"} style={{ paddingLeft: depth * 20 }}>
-            {depth ? <span className="mr-2 text-[#C9BFAC]" aria-hidden="true">└</span> : null}
-            {t.name}
+          <span className={depth ? "text-[#2A2620]" : "font-semibold"} style={{ paddingInlineStart: depth * 20 }}>
+            {depth ? <span className="me-2 inline-block text-[#C9BFAC] rtl:-scale-x-100" aria-hidden="true">└</span> : null}
+            {row.name}
           </span>
         );
       },
     },
-    { key: "c", header: "Code", render: (t) => (t.code ? <code className="text-xs">{t.code}</code> : "—") },
-    { key: "p", header: "Path", render: (t) => t.path ?? "—" },
-    { key: "g", header: "Group", render: (t) => (t.parent_id ? nameOf.get(t.parent_id) ?? "—" : <Badge tone="gold">Menu group</Badge>) },
-    { key: "o", header: "Order", render: (t) => t.display_order },
-    { key: "m", header: "Menu", render: (t) => (t.is_menu ? "Yes" : "—") },
-    { key: "a", header: "Active", render: (t) => <Toggle label={`Active: ${t.name}`} checked={t.is_active} disabled={!can.update} onChange={(v) => dispatch(updatePermissionTask({ id: t.id, input: { is_active: v } }))} /> },
+    { key: "c", header: t("common.code", "Code"), render: (row) => (row.code ? <code className="text-xs">{row.code}</code> : "—") },
+    { key: "p", header: t("permission_tasks.path", "Path"), render: (row) => row.path ?? "—" },
+    { key: "g", header: t("permission_tasks.col.group", "Group"), render: (row) => (row.parent_id ? nameOf.get(row.parent_id) ?? "—" : <Badge tone="gold">{t("permission_tasks.menu_group", "Menu group")}</Badge>) },
+    { key: "o", header: t("common.order", "Order"), render: (row) => row.display_order },
+    { key: "m", header: t("permission_tasks.col.menu", "Menu"), render: (row) => (row.is_menu ? t("common.yes", "Yes") : "—") },
+    { key: "a", header: t("common.active", "Active"), render: (row) => <Toggle label={t("permission_tasks.active_toggle", "Active: {name}", { name: row.name })} checked={row.is_active} disabled={!can.update} onChange={(v) => dispatch(updatePermissionTask({ id: row.id, input: { is_active: v } }))} /> },
     {
       key: "x",
       header: "",
-      className: "text-right whitespace-nowrap",
-      render: (t) => (
+      className: "text-end whitespace-nowrap",
+      render: (row) => (
         <span className="inline-flex gap-1">
-          {can.update ? <RowEditButton onClick={() => setEditing(t)} /> : null}
-          {can.delete ? <ConfirmButton onConfirm={() => dispatch(deletePermissionTask(t.id))} /> : null}
+          {can.update ? <RowEditButton onClick={() => setEditing(row)} /> : null}
+          {can.delete ? <ConfirmButton onConfirm={() => dispatch(deletePermissionTask(row.id))} /> : null}
         </span>
       ),
     },
@@ -176,16 +179,16 @@ export default function PermissionTasksPage() {
 
   return (
     <ListPage
-      eyebrow="User management"
-      title="Permission tasks"
-      description="The screens and menu entries that permissions are granted on. Built-in tasks are protected."
+      eyebrow={t("nav.task.user_management", "User Management")}
+      title={t("permission_tasks.title", "Permission tasks")}
+      description={t("permission_tasks.description", "The screens and menu entries that permissions are granted on. Built-in tasks are protected.")}
       rows={rows}
       columns={columns}
       meta={meta}
       isLoading={isLoading}
       error={editing ? error : (error ?? updateError)}
       scroll={scroll}
-      actions={can.create ? <Button onClick={() => setEditing("new")}>+ New task</Button> : null}
+      actions={can.create ? <Button onClick={() => setEditing("new")}>{t("permission_tasks.new_button", "+ New task")}</Button> : null}
     >
       {editing ? <TaskDrawer key={editing === "new" ? "new" : editing.id} task={editing === "new" ? null : editing} onClose={() => setEditing(null)} /> : null}
     </ListPage>

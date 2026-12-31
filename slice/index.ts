@@ -40,3 +40,4 @@ export { default as newsletterReducer } from "./NewsletterSlice";
 export { default as inquiryReducer } from "./InquirySlice";
 export { default as pageBuilderReducer } from "./PageBuilderSlice";
 export { default as bulkUploadReducer } from "./BulkUploadSlice";
+export { default as translationReducer } from "./TranslationSlice";

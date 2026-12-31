@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useAdminT } from "@/components/admin/i18n";
 import { Button } from "@/components/admin/ui";
 
 /** Small modal confirm (Esc / backdrop cancel, focus on the confirm button). */
@@ -17,6 +18,7 @@ export default function ConfirmDialog({
   onConfirm: () => void;
   onCancel: () => void;
 }) {
+  const t = useAdminT();
   const confirmRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     confirmRef.current?.querySelector<HTMLButtonElement>("button[data-confirm]")?.focus();
@@ -40,7 +42,7 @@ export default function ConfirmDialog({
         </h2>
         <div className="mt-2 text-[13px] text-[#4A443B]">{children}</div>
         <div className="mt-5 flex flex-wrap justify-end gap-2">
-          <Button variant="secondary" onClick={onCancel}>Cancel</Button>
+          <Button variant="secondary" onClick={onCancel}>{t("common.cancel", "Cancel")}</Button>
           <span data-confirm-wrap>
             <ConfirmAction label={confirmLabel} onClick={onConfirm} />
           </span>

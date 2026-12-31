@@ -1,6 +1,6 @@
 # API And Admin Panel Integration Plan
 
-This plan is for turning the current Scentora Next.js perfume storefront into a full ecommerce app with APIs, payment gateway integration, and an admin panel.
+This plan is for turning the current Scentub Next.js perfume storefront into a full ecommerce app with APIs, payment gateway integration, and an admin panel.
 
 ## Recommended Stack
 

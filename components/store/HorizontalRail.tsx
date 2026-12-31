@@ -2,9 +2,11 @@
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { isValidElement, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
- * Horizontally scrollable row with scroll-snap. The scrollbar is hidden; on desktop, arrow buttons
+ * Horizontally scrollable row with scroll-snap (RTL aware: in RTL, scrollLeft runs from 0 to negative values
+ * and "previous" is on the right). The scrollbar is hidden; on desktop, arrow buttons
  * appear only when the row overflows. `itemClassName` sets each slot's width (e.g. 4 per row on lg).
  */
 export default function HorizontalRail({
@@ -19,13 +21,15 @@ export default function HorizontalRail({
   itemClassName?: string;
   className?: string;
 }) {
+  const t = useT("storefront");
   const track = useRef<HTMLDivElement | null>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
 
   const measure = useCallback(() => {
     const el = track.current;
     if (!el) return;
-    setEdges({ start: el.scrollLeft <= 4, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 });
+    const offset = Math.abs(el.scrollLeft);
+    setEdges({ start: offset <= 4, end: offset + el.clientWidth >= el.scrollWidth - 4 });
   }, []);
 
   useEffect(() => {
@@ -44,7 +48,9 @@ export default function HorizontalRail({
 
   function page(direction: 1 | -1) {
     const el = track.current;
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.9, behavior: "smooth" });
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: rtl * direction * el.clientWidth * 0.9, behavior: "smooth" });
   }
 
   const overflowing = !(edges.start && edges.end);
@@ -68,11 +74,11 @@ export default function HorizontalRail({
       </div>
       {overflowing ? (
         <>
-          <button type="button" onClick={() => page(-1)} disabled={edges.start} aria-label="Scroll left" className={`${arrow} -left-5`}>
-            <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
+          <button type="button" onClick={() => page(-1)} disabled={edges.start} aria-label={t("common.scroll_previous", "Scroll back")} className={`${arrow} -start-5`}>
+            <ChevronLeft className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
-          <button type="button" onClick={() => page(1)} disabled={edges.end} aria-label="Scroll right" className={`${arrow} -right-5`}>
-            <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+          <button type="button" onClick={() => page(1)} disabled={edges.end} aria-label={t("common.scroll_next", "Scroll forward")} className={`${arrow} -end-5`}>
+            <ChevronRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
           </button>
         </>
       ) : null}

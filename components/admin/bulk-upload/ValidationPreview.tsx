@@ -4,13 +4,15 @@ import { useState } from "react";
 import Select from "@/components/ui/Select";
 import { Badge, Button, type Tone } from "@/components/admin/ui";
 import type { BulkRowAction, BulkSheetKey, BulkValidationReport } from "@/types/models";
-import { saveBlob, SHEET_KEYS, toCsv } from "./constants";
+import { tm, useAdminT } from "@/components/admin/i18n";
+import { ACTION_LABELS, saveBlob, SHEET_KEYS, SHEET_TITLES, toCsv } from "./constants";
 
 const ACTION_TONE: Record<BulkRowAction, Tone> = { create: "green", update: "blue", skip: "neutral", error: "red" };
 const ALL = "all";
 
 /** Per-sheet summary chips, preview tabs and the error table of a validation report. */
 export default function ValidationPreview({ report, fileName }: { report: BulkValidationReport; fileName: string }) {
+  const t = useAdminT();
   const present = SHEET_KEYS.filter((k) => report.sheets[k].rows > 0 || report.sheets[k].errors > 0);
   const [tab, setTab] = useState<BulkSheetKey | null>(null);
   const [errorSheet, setErrorSheet] = useState<string>(ALL);
@@ -29,20 +31,20 @@ export default function ValidationPreview({ report, fileName }: { report: BulkVa
 
   return (
     <div className="space-y-5">
-      <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5" aria-label="Summary per sheet">
+      <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5" aria-label={t("bulk_upload.preview.summary", "Summary per sheet")}>
         {SHEET_KEYS.map((key) => {
           const s = report.sheets[key];
           return (
             <li key={key} className={`rounded-xl border px-3 py-2.5 ${s.errors ? "border-[#F2C9C4] bg-[#FDF3F2]/70" : "border-[#EFE5D2] bg-white/60"}`}>
-              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#5E5A52]">{s.title}</p>
+              <p className="text-[12px] font-medium uppercase tracking-[0.14em] text-[#5E5A52]">{tm(t, SHEET_TITLES[key])}</p>
               <p className="mt-0.5 text-[18px] font-medium text-[#0B0B0B]">
-                {s.rows} <span className="text-[12px] font-normal text-[#5E5A52]">rows</span>
+                {s.rows} <span className="text-[12px] font-normal text-[#5E5A52]">{t("bulk_upload.preview.rows", "rows")}</span>
               </p>
               <div className="mt-1.5 flex flex-wrap gap-1">
-                <Badge tone="green">{s.create} new</Badge>
-                <Badge tone="blue">{s.update} update</Badge>
-                {s.skip ? <Badge tone="neutral">{s.skip} skip</Badge> : null}
-                {s.errors ? <Badge tone="red">{s.errors} errors</Badge> : null}
+                <Badge tone="green">{t("bulk_upload.preview.new_count", "{count} new", { count: s.create })}</Badge>
+                <Badge tone="blue">{t("bulk_upload.preview.update_count", "{count} update", { count: s.update })}</Badge>
+                {s.skip ? <Badge tone="neutral">{t("bulk_upload.preview.skip_count", "{count} skip", { count: s.skip })}</Badge> : null}
+                {s.errors ? <Badge tone="red">{t("bulk_upload.preview.error_count", "{count} errors", { count: s.errors })}</Badge> : null}
               </div>
             </li>
           );
@@ -59,7 +61,7 @@ export default function ValidationPreview({ report, fileName }: { report: BulkVa
 
       {active ? (
         <div>
-          <div role="tablist" aria-label="Preview sheet" className="flex gap-1 overflow-x-auto border-b border-[#EFE5D2]">
+          <div role="tablist" aria-label={t("bulk_upload.preview.tabs", "Preview sheet")} className="flex gap-1 overflow-x-auto border-b border-[#EFE5D2]">
             {present.map((key) => (
               <button
                 key={key}
@@ -71,7 +73,7 @@ export default function ValidationPreview({ report, fileName }: { report: BulkVa
                   key === active ? "border-[#B08D57] text-[#0B0B0B]" : "border-transparent text-[#5E5A52] hover:text-[#0B0B0B]"
                 }`}
               >
-                {report.sheets[key].title}
+                {tm(t, SHEET_TITLES[key])}
               </button>
             ))}
           </div>
@@ -83,31 +85,31 @@ export default function ValidationPreview({ report, fileName }: { report: BulkVa
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
             <h3 className="text-[14px] font-medium text-[#A3271B]">
-              {report.total_errors} error{report.total_errors === 1 ? "" : "s"} to fix
-              {report.total_errors > report.errors.length ? ` (first ${report.errors.length} shown)` : ""}
+              {report.total_errors === 1 ? t("bulk_upload.preview.errors_one", "1 error to fix") : t("bulk_upload.preview.errors_many", "{count} errors to fix", { count: report.total_errors })}
+              {report.total_errors > report.errors.length ? ` ${t("bulk_upload.preview.first_shown", "(first {count} shown)", { count: report.errors.length })}` : ""}
             </h3>
             <div className="flex flex-wrap items-center gap-2">
               <Select
-                aria-label="Filter errors by sheet"
+                aria-label={t("bulk_upload.preview.filter_sheet", "Filter errors by sheet")}
                 size="sm"
                 className="w-44"
                 value={errorSheet}
                 onChange={(v) => setErrorSheet(v || ALL)}
-                options={[{ value: ALL, label: "All sheets" }, ...sheetTitles.map((t) => ({ value: t, label: t }))]}
+                options={[{ value: ALL, label: t("bulk_upload.preview.all_sheets", "All sheets") }, ...sheetTitles.map((title) => ({ value: title, label: title }))]}
               />
               <Button variant="secondary" onClick={downloadErrors}>
-                Download error report
+                {t("bulk_upload.preview.download_errors", "Download error report")}
               </Button>
             </div>
           </div>
           <div className="max-h-[420px] overflow-auto rounded-xl border border-[#F2C9C4] bg-white/70">
-            <table className="w-full min-w-[560px] text-left text-[12.5px]">
+            <table className="w-full min-w-[560px] text-start text-[12.5px]">
               <thead className="sticky top-0 bg-[#FDF3F2] text-[11px] uppercase tracking-[0.12em] text-[#7A2A20]">
                 <tr>
-                  <th scope="col" className="px-3 py-2 font-medium">Sheet</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Row</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Column</th>
-                  <th scope="col" className="px-3 py-2 font-medium">Message</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.sheet", "Sheet")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.row", "Row")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.column", "Column")}</th>
+                  <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.message", "Message")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,16 +131,17 @@ export default function ValidationPreview({ report, fileName }: { report: BulkVa
 }
 
 function PreviewTable({ report, sheet }: { report: BulkValidationReport; sheet: BulkSheetKey }) {
+  const t = useAdminT();
   const s = report.sheets[sheet];
-  if (!s.preview.length) return <p className="py-6 text-center text-[13px] text-[#5E5A52]">No data rows in this sheet.</p>;
+  if (!s.preview.length) return <p className="py-6 text-center text-[13px] text-[#5E5A52]">{t("bulk_upload.preview.no_rows", "No data rows in this sheet.")}</p>;
   return (
     <div className="mt-3">
       <div className="max-h-[420px] overflow-auto rounded-xl border border-[#EFE5D2] bg-white/70">
-        <table className="w-full text-left text-[12.5px]">
+        <table className="w-full text-start text-[12.5px]">
           <thead className="sticky top-0 bg-[#FBF8F2] text-[11px] uppercase tracking-[0.12em] text-[#5E5A52]">
             <tr>
-              <th scope="col" className="px-3 py-2 font-medium">Row</th>
-              <th scope="col" className="px-3 py-2 font-medium">Action</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.row", "Row")}</th>
+              <th scope="col" className="px-3 py-2 font-medium">{t("bulk_upload.col.action", "Action")}</th>
               {s.columns.map((c) => (
                 <th key={c} scope="col" className="px-3 py-2 font-medium whitespace-nowrap">{c}</th>
               ))}
@@ -148,7 +151,7 @@ function PreviewTable({ report, sheet }: { report: BulkValidationReport; sheet: 
             {s.preview.map((r) => (
               <tr key={r.row} className="border-t border-[#F3EDE1] align-top">
                 <td className="px-3 py-2 tabular-nums text-[#5E5A52]">{r.row}</td>
-                <td className="px-3 py-2"><Badge tone={ACTION_TONE[r.action]}>{r.action}</Badge></td>
+                <td className="px-3 py-2"><Badge tone={ACTION_TONE[r.action]}>{ACTION_LABELS[r.action] ? tm(t, ACTION_LABELS[r.action]) : r.action}</Badge></td>
                 {s.columns.map((c) => (
                   <td key={c} className="max-w-[240px] truncate px-3 py-2" title={r.values[c] ?? ""}>
                     {r.values[c] || <span className="text-[#B9B0A0]">—</span>}
@@ -159,7 +162,7 @@ function PreviewTable({ report, sheet }: { report: BulkValidationReport; sheet: 
           </tbody>
         </table>
       </div>
-      {s.rows > s.preview.length ? <p className="mt-1.5 text-[12px] text-[#5E5A52]">Showing the first {s.preview.length} of {s.rows} rows.</p> : null}
+      {s.rows > s.preview.length ? <p className="mt-1.5 text-[12px] text-[#5E5A52]">{t("bulk_upload.preview.showing_first", "Showing the first {shown} of {total} rows.", { shown: s.preview.length, total: s.rows })}</p> : null}
     </div>
   );
 }

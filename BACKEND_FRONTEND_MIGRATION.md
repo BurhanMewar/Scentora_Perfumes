@@ -1,4 +1,4 @@
-# Scentora NestJS Backend + Next.js Frontend Migration
+# Scentub NestJS Backend + Next.js Frontend Migration
 
 ## Current project in plain language
 

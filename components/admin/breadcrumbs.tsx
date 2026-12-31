@@ -6,11 +6,23 @@ import type { Crumb } from "@/components/ui/Breadcrumbs";
 import { selectStaffPermissions } from "@/slice/CmsAuthSlice";
 import { useAppSelector } from "@/store/hooks";
 import type { PermissionNode } from "@/types/models";
+import { type TFunction, useAdminT } from "./i18n";
 
 /** Permission-task paths ("/products") live under /admin in this app; the dashboard is /admin itself. */
 export function adminHref(path: string | null) {
   if (!path || path === "/dashboard") return "/admin";
   return `/admin${path}`;
+}
+
+/** Menu / screen name of a permission task in the UI language: `nav.task.<code>`, the API's name as fallback. */
+export function taskName(t: TFunction, node: Pick<PermissionNode, "code" | "name">) {
+  return node.code ? t(`nav.task.${node.code.toLowerCase()}`, node.name) : node.name;
+}
+
+/** `const name = useTaskName(); name(node)`. */
+export function useTaskName() {
+  const t = useAdminT();
+  return (node: Pick<PermissionNode, "code" | "name">) => taskName(t, node);
 }
 
 interface Trail {
@@ -68,17 +80,21 @@ export function useAdminTrail(): Trail {
   const pathname = usePathname() ?? "/admin";
   const permissions = useAppSelector(selectStaffPermissions);
   const { crumb } = useContext(CrumbContext);
+  const t = useAdminT();
 
   return useMemo(() => {
-    const home: Crumb = { label: "Dashboard", href: "/admin" };
-    if (pathname === "/admin") return { items: [{ label: "Dashboard" }], group: null };
+    const dashboard = t("nav.task.dashboard", "Dashboard");
+    const home: Crumb = { label: dashboard, href: "/admin" };
+    if (pathname === "/admin") return { items: [{ label: dashboard }], group: null };
     const match = matchScreen(permissions, pathname);
-    if (!match) return { items: [home, { label: crumb ?? "Page" }], group: null };
+    if (!match) return { items: [home, { label: crumb ?? t("breadcrumbs.page", "Page") }], group: null };
     const items: Crumb[] = [home];
-    if (match.group) items.push({ label: match.group.name });
+    const groupName = match.group ? taskName(t, match.group) : null;
+    if (groupName) items.push({ label: groupName });
     const isScreen = pathname === match.href;
-    items.push(isScreen && !crumb ? { label: match.node.name } : { label: match.node.name, href: match.href });
-    if (!isScreen || crumb) items.push({ label: crumb ?? "Details" });
-    return { items, group: match.group?.name ?? null };
-  }, [pathname, permissions, crumb]);
+    const screen = taskName(t, match.node);
+    items.push(isScreen && !crumb ? { label: screen } : { label: screen, href: match.href });
+    if (!isScreen || crumb) items.push({ label: crumb ?? t("breadcrumbs.details", "Details") });
+    return { items, group: groupName };
+  }, [pathname, permissions, crumb, t]);
 }

@@ -4,7 +4,8 @@ import { ChevronDown, ShieldCheck, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Stepper } from "@/components/store/CartDrawer";
-import { money } from "@/components/store/format";
+import { useMoney } from "@/components/store/useMoney";
+import { useT } from "@/i18n/I18nProvider";
 import { EmptyState, Notice, PageTitle, sf } from "@/components/store/ui";
 import { removeCartItem, selectCart, selectCartIsLoading, selectCartPendingVariantId, updateCartItem } from "@/slice/CartSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
@@ -23,6 +24,8 @@ export default function CartPage() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   // Labels from page-builder layout "cart".
   const t = usePageTexts("cart");
+  const ts = useT("storefront");
+  const money = useMoney();
 
   const checkoutButton = (className = "") => (
     <Link href={blocked ? "#" : "/checkout"} aria-disabled={blocked} className={`${sf.btnPrimary} w-full ${blocked ? "pointer-events-none" : ""} ${className}`}>
@@ -32,12 +35,12 @@ export default function CartPage() {
 
   return (
     <>
-      <StoreBreadcrumbs items={[{ label: "Bag" }]} contained />
+      <StoreBreadcrumbs items={[{ label: ts("header.bag", "Bag") }]} contained />
       <main className={`${sf.container} max-w-[1160px] pb-28 lg:pb-14`}>
-        <PageTitle center eyebrow="Your selection" title={t("title", "Bag")} className="py-8 sm:py-10" />
+        <PageTitle center eyebrow={ts("cart.eyebrow", "Your selection")} title={t("title", ts("header.bag", "Bag"))} className="py-8 sm:py-10" />
 
         {isLoading && !cart.items.length ? (
-          <ScentLoader label="Loading your bag" />
+          <ScentLoader label={ts("cart.loading", "Loading your bag")} />
         ) : !cart.items.length ? (
           <div className="sf-glass mx-auto max-w-2xl rounded-[28px]">
             <EmptyState
@@ -54,9 +57,9 @@ export default function CartPage() {
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-8">
             {/* mobile: collapsible summary on top */}
             <div className="sf-glass-strong rounded-[22px] lg:hidden">
-              <button type="button" aria-expanded={summaryOpen} aria-controls="cart-summary-mobile" onClick={() => setSummaryOpen((o) => !o)} className="flex min-h-14 w-full items-center justify-between gap-3 px-5 text-left">
+              <button type="button" aria-expanded={summaryOpen} aria-controls="cart-summary-mobile" onClick={() => setSummaryOpen((o) => !o)} className="flex min-h-14 w-full items-center justify-between gap-3 px-5 text-start">
                 <span className="min-w-0 text-[12px] uppercase tracking-[0.16em] text-[#4A443B]">
-                  {t("summary_heading", "Summary")} · {cart.total_quantity} items
+                  {t("summary_heading", "Summary")} · {ts("cart.items_count", "{count} items", { count: cart.total_quantity })}
                 </span>
                 <span className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-[18px]">
                   {money(cart.subtotal)}
@@ -82,7 +85,7 @@ export default function CartPage() {
                         {line.variant_name} · {money(line.unit_price)}
                       </p>
                       {!line.purchasable ? <p className="mt-1 text-[12px] text-[#A3271B]">{t("unavailable_item", "No longer available, please remove it")}</p> : null}
-                      {line.purchasable && !line.in_stock ? <p className="mt-1 text-[12px] text-[#A3271B]">Only {line.available} left</p> : null}
+                      {line.purchasable && !line.in_stock ? <p className="mt-1 text-[12px] text-[#A3271B]">{ts("cart.only_left", "Only {count} left", { count: line.available })}</p> : null}
                     </div>
                     <div className="flex items-center justify-between gap-3 sm:justify-end sm:gap-5">
                       <Stepper
@@ -92,11 +95,11 @@ export default function CartPage() {
                         labels={{ decrease: t("quantity_decrease", "Decrease quantity"), increase: t("quantity_increase", "Increase quantity") }}
                         onChange={(quantity) => dispatch(updateCartItem({ variantId: line.variant_id, quantity }))}
                       />
-                      <span className="text-right text-[15px] font-medium sm:w-28">{money(line.line_total)}</span>
+                      <span className="text-end text-[15px] font-medium sm:w-28">{money(line.line_total)}</span>
                       <button
                         type="button"
                         onClick={() => dispatch(removeCartItem(line.variant_id))}
-                        aria-label={`${t("remove", "Remove")} ${line.product_name}`}
+                        aria-label={ts("cart.remove_named", "{action} {name}", { action: t("remove", "Remove"), name: line.product_name })}
                         className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-[#7A7266] hover:bg-[#FBE7E5] hover:text-[#A3271B]"
                       >
                         <Trash2 size={16} strokeWidth={1.5} />
@@ -115,7 +118,7 @@ export default function CartPage() {
               {checkoutButton("mt-6")}
               {blocked ? <Notice className="mt-3">{t("adjust_items", "Adjust the items marked above to continue.")}</Notice> : null}
               <p className="mt-4 flex items-center justify-center gap-2 text-[12px] text-[#5E5A52]">
-                <ShieldCheck size={14} className="text-[#B08D57]" aria-hidden="true" /> Cash on delivery · 15-day returns
+                <ShieldCheck size={14} className="text-[#B08D57]" aria-hidden="true" /> {ts("cart.assurance", "Cash on delivery · 15-day returns")}
               </p>
             </aside>
 
@@ -132,6 +135,7 @@ export default function CartPage() {
 }
 
 function Totals({ subtotal, label, note }: { subtotal: string; label: string; note: string }) {
+  const money = useMoney();
   return (
     <>
       <div className="flex items-baseline justify-between text-[15px]">

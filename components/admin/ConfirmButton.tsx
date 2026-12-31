@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAdminT } from "./i18n";
 
 const CONFIRM_WINDOW_MS = 4000;
 
 /** Two-step destructive action: first click arms it ("Confirm?"), second click runs it. No browser dialog. */
 export default function ConfirmButton({
-  label = "Delete",
-  confirmLabel = "Confirm delete",
+  label,
+  confirmLabel,
   onConfirm,
   disabled,
 }: {
@@ -16,6 +17,7 @@ export default function ConfirmButton({
   onConfirm: () => void;
   disabled?: boolean;
 }) {
+  const t = useAdminT();
   const [armed, setArmed] = useState(false);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export default function ConfirmButton({
         armed ? "bg-[#A3271B] text-white" : "text-[#A3271B] hover:bg-[#FDF3F2]"
       }`}
     >
-      {armed ? confirmLabel : label}
+      {armed ? (confirmLabel ?? t("common.confirm_delete", "Confirm delete")) : (label ?? t("common.delete", "Delete"))}
     </button>
   );
 }

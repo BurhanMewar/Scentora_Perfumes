@@ -1,6 +1,6 @@
 import PreviewFrame from "@/components/page-builder/PreviewFrame";
 
-export const metadata = { title: "Page preview | Scentora", robots: { index: false, follow: false } };
+export const metadata = { title: "Page preview | Scentub", robots: { index: false, follow: false } };
 
 /**
  * Live preview frame for Admin › Page Builder (loaded in an iframe by the editor).

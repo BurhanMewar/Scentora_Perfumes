@@ -1,0 +1,4438 @@
+{
+  "appearance.accent.champagne": {
+    "en": "Champagne",
+    "ar": "شامبانيا"
+  },
+  "appearance.accent.emerald": {
+    "en": "Emerald",
+    "ar": "زمردي"
+  },
+  "appearance.accent.gold": {
+    "en": "Gold",
+    "ar": "ذهبي"
+  },
+  "appearance.accent.rose": {
+    "en": "Rose gold",
+    "ar": "ذهبي وردي"
+  },
+  "appearance.accent.sapphire": {
+    "en": "Sapphire",
+    "ar": "ياقوتي"
+  },
+  "appearance.accent_label": {
+    "en": "Accent colour",
+    "ar": "اللون المميز"
+  },
+  "appearance.density.comfortable": {
+    "en": "Comfortable",
+    "ar": "مريح"
+  },
+  "appearance.density.compact": {
+    "en": "Compact",
+    "ar": "مضغوط"
+  },
+  "appearance.density_hint": {
+    "en": "Table row height and card padding.",
+    "ar": "ارتفاع صفوف الجداول والمسافات الداخلية للبطاقات."
+  },
+  "appearance.density_label": {
+    "en": "Density",
+    "ar": "الكثافة"
+  },
+  "appearance.eyebrow": {
+    "en": "Your account",
+    "ar": "حسابك"
+  },
+  "appearance.font.default": {
+    "en": "Default",
+    "ar": "افتراضي"
+  },
+  "appearance.font.large": {
+    "en": "Large",
+    "ar": "كبير"
+  },
+  "appearance.font.small": {
+    "en": "Small",
+    "ar": "صغير"
+  },
+  "appearance.font_size": {
+    "en": "Font size",
+    "ar": "حجم الخط"
+  },
+  "appearance.glass.balanced": {
+    "en": "Balanced",
+    "ar": "متوازن"
+  },
+  "appearance.glass.glass": {
+    "en": "Glass",
+    "ar": "زجاجي"
+  },
+  "appearance.glass.solid": {
+    "en": "Solid",
+    "ar": "مصمت"
+  },
+  "appearance.preview.total_sales": {
+    "en": "Total sales",
+    "ar": "إجمالي المبيعات"
+  },
+  "appearance.reduce_motion": {
+    "en": "Reduce motion",
+    "ar": "تقليل الحركة"
+  },
+  "appearance.reduce_motion_hint": {
+    "en": "Stops the mist animation and transitions.",
+    "ar": "يوقف حركة الرذاذ والانتقالات."
+  },
+  "appearance.reduce_motion_system": {
+    "en": "Following your system setting.",
+    "ar": "وفق إعداد النظام لديك."
+  },
+  "appearance.reset": {
+    "en": "Reset to default",
+    "ar": "استعادة الإعدادات الافتراضية"
+  },
+  "appearance.saved_note": {
+    "en": "Saved for your account on this browser.",
+    "ar": "محفوظ لحسابك على هذا المتصفح."
+  },
+  "appearance.sidebar.collapsed": {
+    "en": "Collapsed rail",
+    "ar": "شريط مطوي"
+  },
+  "appearance.sidebar.expanded": {
+    "en": "Expanded",
+    "ar": "موسّع"
+  },
+  "appearance.sidebar_label": {
+    "en": "Sidebar",
+    "ar": "الشريط الجانبي"
+  },
+  "appearance.theme.dark": {
+    "en": "Dark",
+    "ar": "داكن"
+  },
+  "appearance.theme.light": {
+    "en": "Light",
+    "ar": "فاتح"
+  },
+  "appearance.theme.system": {
+    "en": "System",
+    "ar": "حسب النظام"
+  },
+  "appearance.theme_label": {
+    "en": "Theme",
+    "ar": "السمة"
+  },
+  "appearance.title": {
+    "en": "Appearance",
+    "ar": "المظهر"
+  },
+  "appearance.transparency": {
+    "en": "Transparency",
+    "ar": "الشفافية"
+  },
+  "appearance.transparency_hint": {
+    "en": "Solid is lighter on older computers.",
+    "ar": "الخيار المصمت أخف على الأجهزة القديمة."
+  },
+  "art.perfume_bottles": {
+    "en": "Scentub perfume bottles releasing a soft mist",
+    "ar": "زجاجات عطر Scentub تطلق رذاذًا ناعمًا"
+  },
+  "banners.active_label": {
+    "en": "Active: {name}",
+    "ar": "نشطة: {name}"
+  },
+  "banners.add": {
+    "en": "+ New banner",
+    "ar": "+ لافتة جديدة"
+  },
+  "banners.button_placeholder": {
+    "en": "Shop now",
+    "ar": "تسوّق الآن"
+  },
+  "banners.button_text": {
+    "en": "Button text",
+    "ar": "نص الزر"
+  },
+  "banners.create": {
+    "en": "Create banner",
+    "ar": "إنشاء اللافتة"
+  },
+  "banners.description": {
+    "en": "Home page slides, shown in order while active and in date.",
+    "ar": "شرائح الصفحة الرئيسية، تُعرض بالترتيب ما دامت نشطة وضمن فترتها."
+  },
+  "banners.edit": {
+    "en": "Edit banner",
+    "ar": "تعديل اللافتة"
+  },
+  "banners.edit_named": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "banners.empty": {
+    "en": "No banners yet",
+    "ar": "لا توجد لافتات بعد"
+  },
+  "banners.ends": {
+    "en": "Ends",
+    "ar": "تنتهي"
+  },
+  "banners.error.dates": {
+    "en": "The end date must be after the start date.",
+    "ar": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+  },
+  "banners.error.image": {
+    "en": "Image must be an https:// URL or a site path like /images/…",
+    "ar": "يجب أن تكون الصورة رابط https:// أو مسارًا في الموقع مثل /images/…"
+  },
+  "banners.error.mobile_image": {
+    "en": "Mobile image must be an https:// URL or a site path.",
+    "ar": "يجب أن تكون صورة الجوال رابط https:// أو مسارًا في الموقع."
+  },
+  "banners.image_hint": {
+    "en": "Wide image, about 1920 × 800.",
+    "ar": "صورة عريضة، بحجم 1920 × 800 تقريبًا."
+  },
+  "banners.image_placeholder": {
+    "en": "/images/banner.webp or https://…",
+    "ar": "/images/banner.webp أو https://…"
+  },
+  "banners.link": {
+    "en": "Link",
+    "ar": "الرابط"
+  },
+  "banners.link_placeholder": {
+    "en": "/collections/luxury or https://…",
+    "ar": "/collections/luxury أو https://…"
+  },
+  "banners.mobile_image": {
+    "en": "Mobile image (optional)",
+    "ar": "صورة الجوال (اختياري)"
+  },
+  "banners.mobile_image_hint": {
+    "en": "Portrait crop for phones; the main image is used when empty.",
+    "ar": "قصّ عمودي للهواتف؛ تُستخدم الصورة الرئيسية عند تركه فارغًا."
+  },
+  "banners.new": {
+    "en": "New banner",
+    "ar": "لافتة جديدة"
+  },
+  "banners.schedule": {
+    "en": "Schedule",
+    "ar": "الجدولة"
+  },
+  "banners.schedule_hint": {
+    "en": "Leave blank to show it as soon as it's active, with no end date.",
+    "ar": "اتركه فارغًا لعرضها فور تفعيلها، دون تاريخ انتهاء."
+  },
+  "banners.starts": {
+    "en": "Starts",
+    "ar": "تبدأ"
+  },
+  "banners.state.ended": {
+    "en": "Ended",
+    "ar": "منتهية"
+  },
+  "banners.state.hidden": {
+    "en": "Hidden",
+    "ar": "مخفية"
+  },
+  "banners.state.live": {
+    "en": "Live",
+    "ar": "معروضة"
+  },
+  "banners.state.scheduled": {
+    "en": "Scheduled",
+    "ar": "مجدولة"
+  },
+  "banners.subtitle": {
+    "en": "Subtitle",
+    "ar": "العنوان الفرعي"
+  },
+  "banners.title": {
+    "en": "Banners",
+    "ar": "اللافتات"
+  },
+  "banners.untitled": {
+    "en": "Untitled",
+    "ar": "بدون عنوان"
+  },
+  "best_sellers.choose_button": {
+    "en": "Choose from products",
+    "ar": "اختر من المنتجات"
+  },
+  "best_sellers.col.category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "best_sellers.col.price": {
+    "en": "Price",
+    "ar": "السعر"
+  },
+  "best_sellers.col.product": {
+    "en": "Product",
+    "ar": "المنتج"
+  },
+  "best_sellers.col.stock": {
+    "en": "Stock",
+    "ar": "المخزون"
+  },
+  "best_sellers.description": {
+    "en": "Shown on the home page and the Best Sellers page. Add more from Products with the Best seller switch.",
+    "ar": "تظهر في الصفحة الرئيسية وصفحة الأكثر مبيعًا. أضف المزيد من صفحة المنتجات باستخدام مفتاح «الأكثر مبيعًا»."
+  },
+  "best_sellers.title": {
+    "en": "Best sellers",
+    "ar": "الأكثر مبيعًا"
+  },
+  "brands.col.brand": {
+    "en": "Brand",
+    "ar": "العلامة التجارية"
+  },
+  "brands.col.page": {
+    "en": "Page",
+    "ar": "الصفحة"
+  },
+  "brands.col.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "brands.create_button": {
+    "en": "Create brand",
+    "ar": "إنشاء العلامة التجارية"
+  },
+  "brands.description": {
+    "en": "The perfume houses shown on the storefront's Brands page.",
+    "ar": "دور العطور المعروضة في صفحة العلامات التجارية بالمتجر."
+  },
+  "brands.error.logo_url": {
+    "en": "Logo must be an https:// URL or a site path like /images/…",
+    "ar": "يجب أن يكون الشعار رابط https:// أو مسارًا في الموقع مثل /images/…"
+  },
+  "brands.error.website_url": {
+    "en": "Website must be a full URL starting with https://",
+    "ar": "يجب أن يكون الموقع الإلكتروني رابطًا كاملًا يبدأ بـ https://"
+  },
+  "brands.logo": {
+    "en": "Logo",
+    "ar": "الشعار"
+  },
+  "brands.new_button": {
+    "en": "+ New brand",
+    "ar": "+ علامة تجارية جديدة"
+  },
+  "brands.new_title": {
+    "en": "New brand",
+    "ar": "علامة تجارية جديدة"
+  },
+  "brands.title": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "brands.website": {
+    "en": "Website",
+    "ar": "الموقع الإلكتروني"
+  },
+  "breadcrumbs.details": {
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "breadcrumbs.page": {
+    "en": "Page",
+    "ar": "الصفحة"
+  },
+  "bulk_upload.action.create": {
+    "en": "Create",
+    "ar": "إنشاء"
+  },
+  "bulk_upload.action.error": {
+    "en": "Error",
+    "ar": "خطأ"
+  },
+  "bulk_upload.action.skip": {
+    "en": "Skip",
+    "ar": "تخطٍّ"
+  },
+  "bulk_upload.action.update": {
+    "en": "Update",
+    "ar": "تحديث"
+  },
+  "bulk_upload.col.action": {
+    "en": "Action",
+    "ar": "الإجراء"
+  },
+  "bulk_upload.col.column": {
+    "en": "Column",
+    "ar": "العمود"
+  },
+  "bulk_upload.col.created": {
+    "en": "Created",
+    "ar": "أُنشئ"
+  },
+  "bulk_upload.col.message": {
+    "en": "Message",
+    "ar": "الرسالة"
+  },
+  "bulk_upload.col.row": {
+    "en": "Row",
+    "ar": "الصف"
+  },
+  "bulk_upload.col.sheet": {
+    "en": "Sheet",
+    "ar": "الورقة"
+  },
+  "bulk_upload.col.skipped": {
+    "en": "Skipped",
+    "ar": "تُخطّي"
+  },
+  "bulk_upload.col.updated": {
+    "en": "Updated",
+    "ar": "حُدّث"
+  },
+  "bulk_upload.confirm.counts": {
+    "en": "{created} records will be created and {updated} updated.",
+    "ar": "سيُنشأ {created} سجلًا ويُحدَّث {updated}."
+  },
+  "bulk_upload.confirm.create_only": {
+    "en": "Create only: existing records are left as they are.",
+    "ar": "إنشاء فقط: تبقى السجلات الموجودة كما هي."
+  },
+  "bulk_upload.confirm.import_now": {
+    "en": "Import now",
+    "ar": "استيراد الآن"
+  },
+  "bulk_upload.confirm.stock_logged": {
+    "en": "Stock changes are logged in inventory history.",
+    "ar": "تُسجَّل تغييرات المخزون في سجل المخزون."
+  },
+  "bulk_upload.confirm.title": {
+    "en": "Import this workbook?",
+    "ar": "استيراد هذا الملف؟"
+  },
+  "bulk_upload.description": {
+    "en": "Create or update categories, brands, collections, products and their sizes from one Excel workbook. Validate first: nothing is written until the file has no errors.",
+    "ar": "أنشئ أو حدّث الفئات والعلامات التجارية والمجموعات والمنتجات وأحجامها من ملف Excel واحد. تحقّق أولًا: لن يُحفظ أي شيء حتى يخلو الملف من الأخطاء."
+  },
+  "bulk_upload.drop.aria": {
+    "en": "Choose an .xlsx workbook to upload",
+    "ar": "اختر ملف ‎.xlsx لرفعه"
+  },
+  "bulk_upload.drop.limits": {
+    "en": ".xlsx only · up to {max} MB",
+    "ar": "ملفات ‎.xlsx فقط · حتى {max} ميغابايت"
+  },
+  "bulk_upload.drop.only_xlsx": {
+    "en": "Only .xlsx workbooks are accepted.",
+    "ar": "لا تُقبل إلا ملفات ‎.xlsx."
+  },
+  "bulk_upload.drop.prompt": {
+    "en": "Drag your workbook here, or click to browse",
+    "ar": "اسحب ملفك إلى هنا، أو انقر للاستعراض"
+  },
+  "bulk_upload.drop.replace": {
+    "en": "Drop another file to replace it",
+    "ar": "أفلت ملفًا آخر لاستبداله"
+  },
+  "bulk_upload.drop.too_big": {
+    "en": "The file is {size}; the limit is {max} MB.",
+    "ar": "حجم الملف {size}؛ والحد الأقصى {max} ميغابايت."
+  },
+  "bulk_upload.guide.brands": {
+    "en": "Matched by slug (or the same name).",
+    "ar": "تُطابَق بالرابط المختصر (أو بالاسم نفسه)."
+  },
+  "bulk_upload.guide.categories": {
+    "en": "Parents by name, in this file or existing.",
+    "ar": "الفئات الأم بالاسم، من هذا الملف أو الموجودة مسبقًا."
+  },
+  "bulk_upload.guide.collections": {
+    "en": "Linked from Products by name.",
+    "ar": "تُربط من ورقة المنتجات بالاسم."
+  },
+  "bulk_upload.guide.key": {
+    "en": "key:",
+    "ar": "المفتاح:"
+  },
+  "bulk_upload.guide.products": {
+    "en": "Names link category, brand, collections (| separated).",
+    "ar": "تربط الأسماءُ الفئةَ والعلامة التجارية والمجموعات (مفصولة بـ |)."
+  },
+  "bulk_upload.guide.variants": {
+    "en": "Every product needs one; price and stock live here.",
+    "ar": "يحتاج كل منتج إلى حجم واحد على الأقل؛ السعر والمخزون هنا."
+  },
+  "bulk_upload.mode.create_only": {
+    "en": "Create only",
+    "ar": "إنشاء فقط"
+  },
+  "bulk_upload.mode.create_only_desc": {
+    "en": "Rows matching an existing record are skipped",
+    "ar": "تُتخطى الصفوف المطابقة لسجل موجود"
+  },
+  "bulk_upload.mode.label": {
+    "en": "Mode",
+    "ar": "الوضع"
+  },
+  "bulk_upload.mode.upsert": {
+    "en": "Create & update",
+    "ar": "إنشاء وتحديث"
+  },
+  "bulk_upload.mode.upsert_desc": {
+    "en": "New rows are created, matching records are updated",
+    "ar": "تُنشأ الصفوف الجديدة وتُحدَّث السجلات المطابقة"
+  },
+  "bulk_upload.network_error": {
+    "en": "Network error. Please try again.",
+    "ar": "خطأ في الشبكة. يُرجى المحاولة مرة أخرى."
+  },
+  "bulk_upload.no_access": {
+    "en": "No access",
+    "ar": "لا تملك صلاحية الوصول"
+  },
+  "bulk_upload.no_access_desc": {
+    "en": "You need the Bulk Upload permission to use this screen.",
+    "ar": "تحتاج إلى صلاحية «الرفع الجماعي» لاستخدام هذه الشاشة."
+  },
+  "bulk_upload.preview.all_sheets": {
+    "en": "All sheets",
+    "ar": "كل الأوراق"
+  },
+  "bulk_upload.preview.download_errors": {
+    "en": "Download error report",
+    "ar": "تنزيل تقرير الأخطاء"
+  },
+  "bulk_upload.preview.error_count": {
+    "en": "{count} errors",
+    "ar": "{count} أخطاء"
+  },
+  "bulk_upload.preview.errors_many": {
+    "en": "{count} errors to fix",
+    "ar": "{count} أخطاء يجب تصحيحها"
+  },
+  "bulk_upload.preview.errors_one": {
+    "en": "1 error to fix",
+    "ar": "خطأ واحد يجب تصحيحه"
+  },
+  "bulk_upload.preview.filter_sheet": {
+    "en": "Filter errors by sheet",
+    "ar": "تصفية الأخطاء حسب الورقة"
+  },
+  "bulk_upload.preview.first_shown": {
+    "en": "(first {count} shown)",
+    "ar": "(تُعرض أول {count})"
+  },
+  "bulk_upload.preview.new_count": {
+    "en": "{count} new",
+    "ar": "{count} جديد"
+  },
+  "bulk_upload.preview.no_rows": {
+    "en": "No data rows in this sheet.",
+    "ar": "لا توجد صفوف بيانات في هذه الورقة."
+  },
+  "bulk_upload.preview.rows": {
+    "en": "rows",
+    "ar": "صفوف"
+  },
+  "bulk_upload.preview.showing_first": {
+    "en": "Showing the first {shown} of {total} rows.",
+    "ar": "عرض أول {shown} من أصل {total} صفًا."
+  },
+  "bulk_upload.preview.skip_count": {
+    "en": "{count} skip",
+    "ar": "{count} تخطٍّ"
+  },
+  "bulk_upload.preview.summary": {
+    "en": "Summary per sheet",
+    "ar": "ملخص لكل ورقة"
+  },
+  "bulk_upload.preview.tabs": {
+    "en": "Preview sheet",
+    "ar": "معاينة الورقة"
+  },
+  "bulk_upload.preview.update_count": {
+    "en": "{count} update",
+    "ar": "{count} تحديث"
+  },
+  "bulk_upload.result.complete_many": {
+    "en": "Import complete. {count} stock movements recorded in inventory history; the storefront shows the changes now.",
+    "ar": "اكتمل الاستيراد. سُجّلت {count} حركات مخزون في سجل المخزون، والتغييرات ظاهرة الآن في المتجر."
+  },
+  "bulk_upload.result.complete_one": {
+    "en": "Import complete. 1 stock movement recorded in inventory history; the storefront shows the changes now.",
+    "ar": "اكتمل الاستيراد. سُجّلت حركة مخزون واحدة في سجل المخزون، والتغييرات ظاهرة الآن في المتجر."
+  },
+  "bulk_upload.result.upload_another": {
+    "en": "Upload another file",
+    "ar": "رفع ملف آخر"
+  },
+  "bulk_upload.result.view_brands": {
+    "en": "View brands",
+    "ar": "عرض العلامات التجارية"
+  },
+  "bulk_upload.result.view_categories": {
+    "en": "View categories",
+    "ar": "عرض الفئات"
+  },
+  "bulk_upload.result.view_products": {
+    "en": "View products",
+    "ar": "عرض المنتجات"
+  },
+  "bulk_upload.sheet.brands": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "bulk_upload.sheet.categories": {
+    "en": "Categories",
+    "ar": "الفئات"
+  },
+  "bulk_upload.sheet.collections": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "bulk_upload.sheet.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "bulk_upload.sheet.variants": {
+    "en": "Variants",
+    "ar": "الأحجام"
+  },
+  "bulk_upload.step1.description": {
+    "en": "One workbook, one sheet per type. Instructions and the names that already exist are inside.",
+    "ar": "ملف واحد بورقة لكل نوع. يتضمن التعليمات والأسماء الموجودة مسبقًا."
+  },
+  "bulk_upload.step1.download": {
+    "en": "Download template",
+    "ar": "تنزيل القالب"
+  },
+  "bulk_upload.step1.export": {
+    "en": "Export current catalog",
+    "ar": "تصدير الكتالوج الحالي"
+  },
+  "bulk_upload.step1.exporting": {
+    "en": "Exporting…",
+    "ar": "جارٍ التصدير…"
+  },
+  "bulk_upload.step1.preparing": {
+    "en": "Preparing…",
+    "ar": "جارٍ التجهيز…"
+  },
+  "bulk_upload.step1.rules": {
+    "en": "Columns marked * are required. Names are matched without regard to case, against rows in the file first and then existing records. Lists use “|”.",
+    "ar": "الأعمدة المميزة بـ * إلزامية. تُطابَق الأسماء دون مراعاة حالة الأحرف، مع صفوف الملف أولًا ثم مع السجلات الموجودة. تُفصل عناصر القوائم بالرمز «|»."
+  },
+  "bulk_upload.step1.title": {
+    "en": "Download the template",
+    "ar": "تنزيل القالب"
+  },
+  "bulk_upload.step2.title": {
+    "en": "Upload your workbook",
+    "ar": "ارفع ملفك"
+  },
+  "bulk_upload.step3.again": {
+    "en": "Validate again",
+    "ar": "التحقق مرة أخرى"
+  },
+  "bulk_upload.step3.checking": {
+    "en": "Checking every sheet",
+    "ar": "جارٍ فحص كل ورقة"
+  },
+  "bulk_upload.step3.choose_first": {
+    "en": "Choose a file first.",
+    "ar": "اختر ملفًا أولًا."
+  },
+  "bulk_upload.step3.description": {
+    "en": "A dry run: every sheet is checked and nothing is saved.",
+    "ar": "تشغيل تجريبي: تُفحص كل ورقة ولا يُحفظ أي شيء."
+  },
+  "bulk_upload.step3.hint": {
+    "en": "Run the check to see what will be created and updated.",
+    "ar": "شغّل الفحص لمعرفة ما سيُنشأ وما سيُحدَّث."
+  },
+  "bulk_upload.step3.title": {
+    "en": "Validate",
+    "ar": "التحقق"
+  },
+  "bulk_upload.step3.validate": {
+    "en": "Validate file",
+    "ar": "التحقق من الملف"
+  },
+  "bulk_upload.step3.validating": {
+    "en": "Validating…",
+    "ar": "جارٍ التحقق…"
+  },
+  "bulk_upload.step4.description": {
+    "en": "Everything is written in one go: if anything fails, nothing is saved.",
+    "ar": "يُكتب كل شيء دفعة واحدة: إذا فشل أي جزء، لا يُحفظ أي شيء."
+  },
+  "bulk_upload.step4.fix_errors": {
+    "en": "Fix the errors above and validate again to enable the import.",
+    "ar": "صحّح الأخطاء أعلاه ثم تحقّق مرة أخرى لتفعيل الاستيراد."
+  },
+  "bulk_upload.step4.importing": {
+    "en": "Importing your catalog",
+    "ar": "جارٍ استيراد الكتالوج"
+  },
+  "bulk_upload.step4.no_create": {
+    "en": "You can validate files, but importing needs the Bulk Upload create permission.",
+    "ar": "يمكنك التحقق من الملفات، لكن الاستيراد يتطلب صلاحية الإنشاء في «الرفع الجماعي»."
+  },
+  "bulk_upload.step4.nothing_imported": {
+    "en": "Nothing was imported.",
+    "ar": "لم يُستورد أي شيء."
+  },
+  "bulk_upload.step4.revalidate": {
+    "en": "Re-validate for the selected mode.",
+    "ar": "أعد التحقق للوضع المحدد."
+  },
+  "bulk_upload.step4.title": {
+    "en": "Import",
+    "ar": "استيراد"
+  },
+  "bulk_upload.step_sr": {
+    "en": "Step {step}:",
+    "ar": "الخطوة {step}:"
+  },
+  "bulk_upload.title": {
+    "en": "Bulk upload",
+    "ar": "الرفع الجماعي"
+  },
+  "categories.col.category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "categories.col.parent": {
+    "en": "Parent",
+    "ar": "الفئة الأم"
+  },
+  "categories.col.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "categories.create_button": {
+    "en": "Create category",
+    "ar": "إنشاء الفئة"
+  },
+  "categories.description": {
+    "en": "Women, Men, Unisex… Categories in use by products can't be deleted.",
+    "ar": "نسائي، رجالي، للجنسين… لا يمكن حذف الفئات المستخدمة في المنتجات."
+  },
+  "categories.error.image_url": {
+    "en": "Image must be an https:// URL or a site path like /images/…",
+    "ar": "يجب أن تكون الصورة رابط https:// أو مسارًا في الموقع مثل /images/…"
+  },
+  "categories.new_button": {
+    "en": "+ New category",
+    "ar": "+ فئة جديدة"
+  },
+  "categories.new_title": {
+    "en": "New category",
+    "ar": "فئة جديدة"
+  },
+  "categories.parent": {
+    "en": "Parent category",
+    "ar": "الفئة الرئيسية"
+  },
+  "categories.parent_none": {
+    "en": "None (top level)",
+    "ar": "لا يوجد (مستوى أعلى)"
+  },
+  "categories.title": {
+    "en": "Categories",
+    "ar": "الفئات"
+  },
+  "categories.top_level": {
+    "en": "Top level",
+    "ar": "المستوى الأعلى"
+  },
+  "collections.add_gallery_image": {
+    "en": "Add a gallery image",
+    "ar": "إضافة صورة إلى المعرض"
+  },
+  "collections.col.collection": {
+    "en": "Collection",
+    "ar": "المجموعة"
+  },
+  "collections.col.page": {
+    "en": "Page",
+    "ar": "الصفحة"
+  },
+  "collections.col.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "collections.count_label": {
+    "en": "Count label",
+    "ar": "نص العدد"
+  },
+  "collections.count_label_placeholder": {
+    "en": "120+ Products",
+    "ar": "أكثر من 120 منتجًا"
+  },
+  "collections.cover_image": {
+    "en": "Cover image",
+    "ar": "صورة الغلاف"
+  },
+  "collections.create_button": {
+    "en": "Create collection",
+    "ar": "إنشاء المجموعة"
+  },
+  "collections.description": {
+    "en": "Curated groups of products. Deleting a collection keeps its products.",
+    "ar": "مجموعات منتقاة من المنتجات. حذف المجموعة لا يحذف منتجاتها."
+  },
+  "collections.edit_title": {
+    "en": "Edit collection",
+    "ar": "تعديل المجموعة"
+  },
+  "collections.error.cover_url": {
+    "en": "Cover image must be an https:// URL or a site path like /images/…",
+    "ar": "يجب أن تكون صورة الغلاف رابط https:// أو مسارًا في الموقع مثل /images/…"
+  },
+  "collections.error.gallery_url": {
+    "en": "Gallery image “{url}” isn’t an https:// URL or site path.",
+    "ar": "صورة المعرض «{url}» ليست رابط https:// أو مسارًا في الموقع."
+  },
+  "collections.gallery_hint": {
+    "en": "One URL or site path per line. Uploads below are added to the list.",
+    "ar": "رابط واحد أو مسار واحد في كل سطر. تُضاف الصور المرفوعة أدناه إلى القائمة."
+  },
+  "collections.gallery_images": {
+    "en": "Gallery images",
+    "ar": "صور المعرض"
+  },
+  "collections.new_button": {
+    "en": "+ New collection",
+    "ar": "+ مجموعة جديدة"
+  },
+  "collections.new_title": {
+    "en": "New collection",
+    "ar": "مجموعة جديدة"
+  },
+  "collections.product_inactive": {
+    "en": "{model} · inactive",
+    "ar": "{model} · غير نشط"
+  },
+  "collections.products_in": {
+    "en": "Products in this collection",
+    "ar": "المنتجات في هذه المجموعة"
+  },
+  "collections.title": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "common.actions": {
+    "en": "Actions",
+    "ar": "الإجراءات"
+  },
+  "common.active": {
+    "en": "Active",
+    "ar": "نشط"
+  },
+  "common.active_toggle": {
+    "en": "Active: {name}",
+    "ar": "نشط: {name}"
+  },
+  "common.add": {
+    "en": "Add",
+    "ar": "إضافة"
+  },
+  "common.all": {
+    "en": "All",
+    "ar": "الكل"
+  },
+  "common.all_loaded": {
+    "en": "All {count} loaded",
+    "ar": "تم تحميل الكل ({count})"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "ar": "إلغاء"
+  },
+  "common.chips_placeholder": {
+    "en": "Type and press Enter",
+    "ar": "اكتب ثم اضغط Enter"
+  },
+  "common.clear": {
+    "en": "Clear",
+    "ar": "مسح"
+  },
+  "common.close": {
+    "en": "Close",
+    "ar": "إغلاق"
+  },
+  "common.code": {
+    "en": "Code",
+    "ar": "الرمز"
+  },
+  "common.confirm_delete": {
+    "en": "Confirm delete",
+    "ar": "تأكيد الحذف"
+  },
+  "common.date": {
+    "en": "Date",
+    "ar": "التاريخ"
+  },
+  "common.delete": {
+    "en": "Delete",
+    "ar": "حذف"
+  },
+  "common.description": {
+    "en": "Description",
+    "ar": "الوصف"
+  },
+  "common.display_order": {
+    "en": "Display order",
+    "ar": "ترتيب العرض"
+  },
+  "common.done": {
+    "en": "Done",
+    "ar": "تم"
+  },
+  "common.edit": {
+    "en": "Edit",
+    "ar": "تعديل"
+  },
+  "common.edit_name": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "common.email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "common.empty": {
+    "en": "Nothing here yet",
+    "ar": "لا يوجد شيء هنا بعد"
+  },
+  "common.filter_label": {
+    "en": "Filter {label}",
+    "ar": "تصفية {label}"
+  },
+  "common.filter_placeholder": {
+    "en": "Filter…",
+    "ar": "تصفية…"
+  },
+  "common.image": {
+    "en": "Image",
+    "ar": "الصورة"
+  },
+  "common.image_broken": {
+    "en": "Broken",
+    "ar": "معطلة"
+  },
+  "common.inactive": {
+    "en": "Inactive",
+    "ar": "غير نشط"
+  },
+  "common.load_more": {
+    "en": "Load more",
+    "ar": "تحميل المزيد"
+  },
+  "common.loading": {
+    "en": "Loading",
+    "ar": "جارٍ التحميل"
+  },
+  "common.loading_more": {
+    "en": "Loading more…",
+    "ar": "جارٍ تحميل المزيد…"
+  },
+  "common.name": {
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  "common.next_page": {
+    "en": "Next page",
+    "ar": "الصفحة التالية"
+  },
+  "common.no_image": {
+    "en": "No image",
+    "ar": "لا توجد صورة"
+  },
+  "common.none_selected": {
+    "en": "None selected",
+    "ar": "لم يتم اختيار شيء"
+  },
+  "common.nothing_to_choose": {
+    "en": "Nothing to choose from",
+    "ar": "لا توجد خيارات"
+  },
+  "common.order": {
+    "en": "Order",
+    "ar": "الترتيب"
+  },
+  "common.pages": {
+    "en": "Pages",
+    "ar": "الصفحات"
+  },
+  "common.previous_page": {
+    "en": "Previous page",
+    "ar": "الصفحة السابقة"
+  },
+  "common.remove": {
+    "en": "Remove",
+    "ar": "إزالة"
+  },
+  "common.remove_item": {
+    "en": "Remove {name}",
+    "ar": "إزالة {name}"
+  },
+  "common.save": {
+    "en": "Save",
+    "ar": "حفظ"
+  },
+  "common.save_changes": {
+    "en": "Save changes",
+    "ar": "حفظ التغييرات"
+  },
+  "common.saving": {
+    "en": "Saving…",
+    "ar": "جارٍ الحفظ…"
+  },
+  "common.search": {
+    "en": "Search",
+    "ar": "بحث"
+  },
+  "common.search_placeholder": {
+    "en": "Search…",
+    "ar": "بحث…"
+  },
+  "common.selected_count": {
+    "en": "{count} selected",
+    "ar": "تم اختيار {count}"
+  },
+  "common.showing": {
+    "en": "Showing {loaded}",
+    "ar": "عرض {loaded}"
+  },
+  "common.showing_of": {
+    "en": "Showing {loaded} of {total}",
+    "ar": "عرض {loaded} من {total}"
+  },
+  "common.slug": {
+    "en": "Slug",
+    "ar": "الرابط المختصر"
+  },
+  "common.status": {
+    "en": "Status",
+    "ar": "الحالة"
+  },
+  "common.title": {
+    "en": "Title",
+    "ar": "العنوان"
+  },
+  "common.total_count": {
+    "en": "{count} total",
+    "ar": "الإجمالي {count}"
+  },
+  "common.type": {
+    "en": "Type",
+    "ar": "النوع"
+  },
+  "common.updated": {
+    "en": "Updated",
+    "ar": "آخر تحديث"
+  },
+  "common.view": {
+    "en": "View",
+    "ar": "عرض"
+  },
+  "common.view_all": {
+    "en": "View all",
+    "ar": "عرض الكل"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "ar": "نعم"
+  },
+  "coupons.active_toggle": {
+    "en": "Active: {code}",
+    "ar": "نشط: {code}"
+  },
+  "coupons.any_category": {
+    "en": "Any category",
+    "ar": "أي فئة"
+  },
+  "coupons.any_product": {
+    "en": "Any product",
+    "ar": "أي منتج"
+  },
+  "coupons.assign_after_create": {
+    "en": "After creating the coupon you can assign it to specific customers.",
+    "ar": "بعد إنشاء القسيمة يمكنك تخصيصها لعملاء محددين."
+  },
+  "coupons.audience.customer_id": {
+    "en": "Customer #{id}",
+    "ar": "العميل رقم {id}"
+  },
+  "coupons.audience.customers": {
+    "en": "Customers",
+    "ar": "العملاء"
+  },
+  "coupons.audience.description": {
+    "en": "Assign customers to make the coupon private to them. No one assigned = anyone can use it.",
+    "ar": "خصّص عملاء لجعل القسيمة خاصة بهم. إذا لم يُخصَّص أحد يمكن لأي شخص استخدامها."
+  },
+  "coupons.audience.no_customers": {
+    "en": "No customers found",
+    "ar": "لم يتم العثور على عملاء"
+  },
+  "coupons.audience.private_to": {
+    "en": "Private to {count} customer(s).",
+    "ar": "خاصة بـ {count} من العملاء."
+  },
+  "coupons.audience.public_again": {
+    "en": "Coupon is public again.",
+    "ar": "أصبحت القسيمة عامة مرة أخرى."
+  },
+  "coupons.audience.save": {
+    "en": "Save audience",
+    "ar": "حفظ الفئة المستهدفة"
+  },
+  "coupons.audience.search": {
+    "en": "Search customers",
+    "ar": "البحث عن العملاء"
+  },
+  "coupons.audience.search_placeholder": {
+    "en": "Search customers by name or email…",
+    "ar": "ابحث عن العملاء بالاسم أو البريد الإلكتروني…"
+  },
+  "coupons.audience.title": {
+    "en": "Audience",
+    "ar": "الفئة المستهدفة"
+  },
+  "coupons.audience.used_on": {
+    "en": "{email} · used {date}",
+    "ar": "{email} · استُخدمت في {date}"
+  },
+  "coupons.categories": {
+    "en": "Categories",
+    "ar": "الفئات"
+  },
+  "coupons.col.customers_count": {
+    "en": "{count} customers",
+    "ar": "{count} من العملاء"
+  },
+  "coupons.col.discount": {
+    "en": "Discount",
+    "ar": "الخصم"
+  },
+  "coupons.col.everyone": {
+    "en": "Everyone",
+    "ar": "الجميع"
+  },
+  "coupons.col.min_order": {
+    "en": "Min. order",
+    "ar": "الحد الأدنى للطلب"
+  },
+  "coupons.col.used": {
+    "en": "Used",
+    "ar": "مرات الاستخدام"
+  },
+  "coupons.col.valid": {
+    "en": "Valid",
+    "ar": "الصلاحية"
+  },
+  "coupons.create": {
+    "en": "Create coupon",
+    "ar": "إنشاء القسيمة"
+  },
+  "coupons.description": {
+    "en": "Percentage or fixed discounts, optionally limited by date, uses, products or customers.",
+    "ar": "خصومات بنسبة مئوية أو بمبلغ ثابت، مع إمكانية تقييدها بالتاريخ أو عدد مرات الاستخدام أو المنتجات أو العملاء."
+  },
+  "coupons.description_hint": {
+    "en": "Internal note, or shown to customers in their coupon list.",
+    "ar": "ملاحظة داخلية، أو تُعرض للعملاء في قائمة قسائمهم."
+  },
+  "coupons.edit": {
+    "en": "Edit coupon",
+    "ar": "تعديل القسيمة"
+  },
+  "coupons.edit_title": {
+    "en": "Edit {code}",
+    "ar": "تعديل {code}"
+  },
+  "coupons.empty": {
+    "en": "No coupons yet",
+    "ar": "لا توجد قسائم بعد"
+  },
+  "coupons.error.code": {
+    "en": "Code may contain only letters, digits, dash and underscore.",
+    "ar": "يمكن أن يحتوي الرمز على أحرف وأرقام وشرطة وشرطة سفلية فقط."
+  },
+  "coupons.error.dates": {
+    "en": "The end date must be after the start date.",
+    "ar": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء."
+  },
+  "coupons.error.max_discount": {
+    "en": "Max discount must be a number.",
+    "ar": "يجب أن يكون الحد الأقصى للخصم رقمًا."
+  },
+  "coupons.error.max_uses": {
+    "en": "Max uses must be a whole number of 1 or more.",
+    "ar": "يجب أن يكون الحد الأقصى للاستخدام عددًا صحيحًا يساوي 1 أو أكثر."
+  },
+  "coupons.error.min_order": {
+    "en": "Minimum order must be a number.",
+    "ar": "يجب أن يكون الحد الأدنى للطلب رقمًا."
+  },
+  "coupons.error.percent_max": {
+    "en": "A percentage discount can't exceed 100.",
+    "ar": "لا يمكن أن يتجاوز الخصم بالنسبة المئوية 100."
+  },
+  "coupons.error.value": {
+    "en": "Discount value must be a number.",
+    "ar": "يجب أن تكون قيمة الخصم رقمًا."
+  },
+  "coupons.expires": {
+    "en": "Expires",
+    "ar": "ينتهي في"
+  },
+  "coupons.limits": {
+    "en": "Limits",
+    "ar": "الحدود"
+  },
+  "coupons.max_discount": {
+    "en": "Max discount (KWD)",
+    "ar": "الحد الأقصى للخصم (د.ك)"
+  },
+  "coupons.max_uses": {
+    "en": "Max uses",
+    "ar": "الحد الأقصى للاستخدام"
+  },
+  "coupons.min_order": {
+    "en": "Min. order (KWD)",
+    "ar": "الحد الأدنى للطلب (د.ك)"
+  },
+  "coupons.new": {
+    "en": "New coupon",
+    "ar": "قسيمة جديدة"
+  },
+  "coupons.new_button": {
+    "en": "+ New coupon",
+    "ar": "+ قسيمة جديدة"
+  },
+  "coupons.no_cap": {
+    "en": "No cap",
+    "ar": "بدون حد أقصى"
+  },
+  "coupons.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "coupons.restrict": {
+    "en": "Restrict to",
+    "ar": "تقييد على"
+  },
+  "coupons.restrict_hint": {
+    "en": "Leave both empty to apply to the whole cart.",
+    "ar": "اترك الحقلين فارغين لتطبيق القسيمة على السلة بأكملها."
+  },
+  "coupons.starts": {
+    "en": "Starts",
+    "ar": "يبدأ في"
+  },
+  "coupons.title": {
+    "en": "Coupons",
+    "ar": "القسائم"
+  },
+  "coupons.type.fixed": {
+    "en": "Fixed KWD off",
+    "ar": "خصم ثابت بالدينار الكويتي"
+  },
+  "coupons.type.percent": {
+    "en": "Percent off",
+    "ar": "خصم بنسبة مئوية"
+  },
+  "coupons.unlimited": {
+    "en": "Unlimited",
+    "ar": "غير محدود"
+  },
+  "coupons.used_times": {
+    "en": "Used {count} time(s)",
+    "ar": "استُخدمت {count} مرة"
+  },
+  "coupons.value_kwd": {
+    "en": "Value (KWD)",
+    "ar": "القيمة (د.ك)"
+  },
+  "coupons.value_percent": {
+    "en": "Value (%)",
+    "ar": "القيمة (%)"
+  },
+  "customers.col.customer": {
+    "en": "Customer",
+    "ar": "العميل"
+  },
+  "customers.col.joined": {
+    "en": "Joined",
+    "ar": "تاريخ الانضمام"
+  },
+  "customers.col.last_order": {
+    "en": "Last order",
+    "ar": "آخر طلب"
+  },
+  "customers.col.orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "customers.col.spent": {
+    "en": "Spent",
+    "ar": "إجمالي الإنفاق"
+  },
+  "customers.description": {
+    "en": "Shoppers with storefront accounts and what they've spent.",
+    "ar": "المتسوقون الذين لديهم حسابات في المتجر وما أنفقوه."
+  },
+  "customers.detail.addresses": {
+    "en": "Addresses ({count})",
+    "ar": "العناوين ({count})"
+  },
+  "customers.detail.all": {
+    "en": "All customers",
+    "ar": "جميع العملاء"
+  },
+  "customers.detail.all_orders": {
+    "en": "All orders",
+    "ar": "جميع الطلبات"
+  },
+  "customers.detail.default": {
+    "en": "Default",
+    "ar": "افتراضي"
+  },
+  "customers.detail.email_not_verified": {
+    "en": "Email not verified",
+    "ar": "البريد الإلكتروني غير موثّق"
+  },
+  "customers.detail.email_verified": {
+    "en": "Email verified",
+    "ar": "البريد الإلكتروني موثّق"
+  },
+  "customers.detail.in_cart": {
+    "en": "In cart",
+    "ar": "في السلة"
+  },
+  "customers.detail.last_sign_in": {
+    "en": "Last sign in",
+    "ar": "آخر تسجيل دخول"
+  },
+  "customers.detail.loading": {
+    "en": "Loading customer",
+    "ar": "جارٍ تحميل بيانات العميل"
+  },
+  "customers.detail.no_addresses": {
+    "en": "No saved addresses.",
+    "ar": "لا توجد عناوين محفوظة."
+  },
+  "customers.detail.no_orders": {
+    "en": "No orders yet.",
+    "ar": "لا توجد طلبات بعد."
+  },
+  "customers.detail.recent_orders": {
+    "en": "Recent orders",
+    "ar": "أحدث الطلبات"
+  },
+  "customers.detail.since": {
+    "en": "Customer since {date}",
+    "ar": "عميل منذ {date}"
+  },
+  "customers.detail.total_spent": {
+    "en": "Total spent",
+    "ar": "إجمالي الإنفاق"
+  },
+  "customers.detail.wishlist_items": {
+    "en": "Wishlist items",
+    "ar": "عناصر قائمة الأمنيات"
+  },
+  "customers.empty": {
+    "en": "No customers yet",
+    "ar": "لا يوجد عملاء بعد"
+  },
+  "customers.title": {
+    "en": "Customers",
+    "ar": "العملاء"
+  },
+  "dashboard.area_orders": {
+    "en": "{count} orders",
+    "ar": "{count} طلب"
+  },
+  "dashboard.avg_order": {
+    "en": "Avg order",
+    "ar": "متوسط الطلب"
+  },
+  "dashboard.awaiting_action": {
+    "en": "{count} awaiting action",
+    "ar": "{count} بانتظار الإجراء"
+  },
+  "dashboard.chart.one_order": {
+    "en": "1 order",
+    "ar": "طلب واحد"
+  },
+  "dashboard.chart.orders": {
+    "en": "{count} orders",
+    "ar": "{count} طلب"
+  },
+  "dashboard.chart.previous_period": {
+    "en": "Previous period",
+    "ar": "الفترة السابقة"
+  },
+  "dashboard.chart.previous_value": {
+    "en": "Previous: {value}",
+    "ar": "السابق: {value}"
+  },
+  "dashboard.chart.this_period": {
+    "en": "This period",
+    "ar": "هذه الفترة"
+  },
+  "dashboard.description": {
+    "en": "Revenue, orders and what needs your attention.",
+    "ar": "الإيرادات والطلبات وما يحتاج إلى متابعتك."
+  },
+  "dashboard.donut.orders": {
+    "en": "orders",
+    "ar": "طلب"
+  },
+  "dashboard.donut.sizes": {
+    "en": "sizes",
+    "ar": "حجم"
+  },
+  "dashboard.eyebrow": {
+    "en": "Overview · last {days} days",
+    "ar": "نظرة عامة · آخر {days} يومًا"
+  },
+  "dashboard.fulfilment.cancelled": {
+    "en": "Cancelled",
+    "ar": "ملغى"
+  },
+  "dashboard.fulfilment.delivered": {
+    "en": "Delivered",
+    "ar": "تم التوصيل"
+  },
+  "dashboard.fulfilment.packed": {
+    "en": "Packed",
+    "ar": "تم التغليف"
+  },
+  "dashboard.fulfilment.pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  "dashboard.fulfilment.processing": {
+    "en": "Confirmed / processing",
+    "ar": "مؤكد / قيد التجهيز"
+  },
+  "dashboard.fulfilment.shipped": {
+    "en": "Shipped",
+    "ar": "تم الشحن"
+  },
+  "dashboard.greeting.afternoon": {
+    "en": "Good afternoon",
+    "ar": "طاب يومك"
+  },
+  "dashboard.greeting.afternoon_name": {
+    "en": "Good afternoon, {name}",
+    "ar": "طاب يومك، {name}"
+  },
+  "dashboard.greeting.evening": {
+    "en": "Good evening",
+    "ar": "مساء الخير"
+  },
+  "dashboard.greeting.evening_name": {
+    "en": "Good evening, {name}",
+    "ar": "مساء الخير، {name}"
+  },
+  "dashboard.greeting.morning": {
+    "en": "Good morning",
+    "ar": "صباح الخير"
+  },
+  "dashboard.greeting.morning_name": {
+    "en": "Good morning, {name}",
+    "ar": "صباح الخير، {name}"
+  },
+  "dashboard.inventory_status": {
+    "en": "Inventory status",
+    "ar": "حالة المخزون"
+  },
+  "dashboard.items_sold": {
+    "en": "Items sold",
+    "ar": "القطع المباعة"
+  },
+  "dashboard.kpi.avg_delivery": {
+    "en": "Avg delivery time",
+    "ar": "متوسط مدة التوصيل"
+  },
+  "dashboard.kpi.customers": {
+    "en": "Customers",
+    "ar": "العملاء"
+  },
+  "dashboard.kpi.days": {
+    "en": "{count} days",
+    "ar": "{count} يوم"
+  },
+  "dashboard.kpi.new_customers": {
+    "en": "New customers",
+    "ar": "عملاء جدد"
+  },
+  "dashboard.kpi.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "dashboard.kpi.returning_customers": {
+    "en": "Returning customers",
+    "ar": "العملاء العائدون"
+  },
+  "dashboard.live_shipments": {
+    "en": "Live shipments",
+    "ar": "الشحنات الجارية"
+  },
+  "dashboard.low_sizes": {
+    "en": "{count} product sizes low",
+    "ar": "أحجام منخفضة المخزون: {count}"
+  },
+  "dashboard.low_sizes_one": {
+    "en": "1 product size low",
+    "ar": "حجم واحد منخفض المخزون"
+  },
+  "dashboard.low_stock_alerts": {
+    "en": "Low stock alerts",
+    "ar": "تنبيهات انخفاض المخزون"
+  },
+  "dashboard.no_earlier_data": {
+    "en": "No earlier data",
+    "ar": "لا توجد بيانات سابقة"
+  },
+  "dashboard.no_low_stock": {
+    "en": "Every size is above its alert level.",
+    "ar": "جميع الأحجام أعلى من حد التنبيه."
+  },
+  "dashboard.no_orders": {
+    "en": "No orders yet",
+    "ar": "لا توجد طلبات بعد"
+  },
+  "dashboard.no_orders_hint": {
+    "en": "Orders placed on the storefront appear here.",
+    "ar": "ستظهر هنا الطلبات المقدّمة عبر المتجر."
+  },
+  "dashboard.no_sales": {
+    "en": "No sales in this period.",
+    "ar": "لا توجد مبيعات في هذه الفترة."
+  },
+  "dashboard.no_shipments": {
+    "en": "Nothing on the road right now.",
+    "ar": "لا توجد شحنات في الطريق حاليًا."
+  },
+  "dashboard.no_tracking": {
+    "en": "No tracking yet",
+    "ar": "لا يوجد تتبع بعد"
+  },
+  "dashboard.order_fulfilment": {
+    "en": "Order fulfilment",
+    "ar": "تنفيذ الطلبات"
+  },
+  "dashboard.orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "dashboard.payment_methods": {
+    "en": "Payment methods",
+    "ar": "طرق الدفع"
+  },
+  "dashboard.recent.amount": {
+    "en": "Amount",
+    "ar": "المبلغ"
+  },
+  "dashboard.recent.customer": {
+    "en": "Customer",
+    "ar": "العميل"
+  },
+  "dashboard.recent.items": {
+    "en": "Items",
+    "ar": "القطع"
+  },
+  "dashboard.recent.order": {
+    "en": "Order",
+    "ar": "الطلب"
+  },
+  "dashboard.recent.payment": {
+    "en": "Payment",
+    "ar": "الدفع"
+  },
+  "dashboard.recent.placed": {
+    "en": "Placed",
+    "ar": "تاريخ الطلب"
+  },
+  "dashboard.recent_orders": {
+    "en": "Recent orders",
+    "ar": "أحدث الطلبات"
+  },
+  "dashboard.restock": {
+    "en": "Restock",
+    "ar": "إعادة التخزين"
+  },
+  "dashboard.revenue_trend": {
+    "en": "Revenue trend",
+    "ar": "اتجاه الإيرادات"
+  },
+  "dashboard.shipment.amount": {
+    "en": "Amount",
+    "ar": "المبلغ"
+  },
+  "dashboard.shipment.courier": {
+    "en": "Courier",
+    "ar": "شركة الشحن"
+  },
+  "dashboard.shipment.customer": {
+    "en": "Customer",
+    "ar": "العميل"
+  },
+  "dashboard.shipment.destination": {
+    "en": "Destination",
+    "ar": "الوجهة"
+  },
+  "dashboard.shipment.dispatched": {
+    "en": "Dispatched",
+    "ar": "تاريخ الإرسال"
+  },
+  "dashboard.shipment.last_update": {
+    "en": "Last update",
+    "ar": "آخر تحديث"
+  },
+  "dashboard.shipment.order": {
+    "en": "Order",
+    "ar": "الطلب"
+  },
+  "dashboard.shipment.title": {
+    "en": "Shipment · #{number}",
+    "ar": "الشحنة · #{number}"
+  },
+  "dashboard.shipment.track": {
+    "en": "Track",
+    "ar": "تتبع"
+  },
+  "dashboard.shipment.tracking": {
+    "en": "Tracking",
+    "ar": "التتبع"
+  },
+  "dashboard.stock.in": {
+    "en": "In stock",
+    "ar": "متوفر"
+  },
+  "dashboard.stock.left": {
+    "en": "{count} left",
+    "ar": "متبقٍ {count}"
+  },
+  "dashboard.stock.low": {
+    "en": "Low stock",
+    "ar": "مخزون منخفض"
+  },
+  "dashboard.stock.out": {
+    "en": "Out of stock",
+    "ar": "نفد من المخزون"
+  },
+  "dashboard.stock.out_short": {
+    "en": "Out",
+    "ar": "نفد"
+  },
+  "dashboard.this_period": {
+    "en": "{amount} this period",
+    "ar": "{amount} في هذه الفترة"
+  },
+  "dashboard.time.hours_ago": {
+    "en": "{count} h ago",
+    "ar": "منذ {count} ساعة"
+  },
+  "dashboard.time.just_now": {
+    "en": "just now",
+    "ar": "الآن"
+  },
+  "dashboard.time.minutes_ago": {
+    "en": "{count} min ago",
+    "ar": "منذ {count} دقيقة"
+  },
+  "dashboard.title": {
+    "en": "Dashboard",
+    "ar": "لوحة التحكم"
+  },
+  "dashboard.top_areas": {
+    "en": "Top areas",
+    "ar": "أبرز المناطق"
+  },
+  "dashboard.top_products": {
+    "en": "Top products",
+    "ar": "أفضل المنتجات"
+  },
+  "dashboard.total_sales": {
+    "en": "Total sales",
+    "ar": "إجمالي المبيعات"
+  },
+  "dashboard.units_in_stock": {
+    "en": "{count} units in stock",
+    "ar": "{count} وحدة في المخزون"
+  },
+  "dashboard.units_sold": {
+    "en": "{count} sold",
+    "ar": "تم بيع {count}"
+  },
+  "dashboard.vs_previous": {
+    "en": "vs previous period",
+    "ar": "مقارنة بالفترة السابقة"
+  },
+  "faqs.answer": {
+    "en": "Answer",
+    "ar": "الإجابة"
+  },
+  "faqs.category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "faqs.category_placeholder": {
+    "en": "Delivery",
+    "ar": "التوصيل"
+  },
+  "faqs.description": {
+    "en": "Questions shown on the storefront FAQ page.",
+    "ar": "الأسئلة المعروضة في صفحة الأسئلة الشائعة بالمتجر."
+  },
+  "faqs.empty": {
+    "en": "No FAQs yet",
+    "ar": "لا توجد أسئلة شائعة بعد"
+  },
+  "faqs.general": {
+    "en": "General",
+    "ar": "عام"
+  },
+  "faqs.question": {
+    "en": "Question",
+    "ar": "السؤال"
+  },
+  "faqs.shown": {
+    "en": "Shown",
+    "ar": "معروض"
+  },
+  "faqs.shown_label": {
+    "en": "Shown: {name}",
+    "ar": "معروض: {name}"
+  },
+  "faqs.title": {
+    "en": "FAQs",
+    "ar": "الأسئلة الشائعة"
+  },
+  "image_upload.choose_file": {
+    "en": "choose a file",
+    "ar": "اختر ملفًا"
+  },
+  "image_upload.choose_file_for": {
+    "en": "{label}: choose file",
+    "ar": "{label}: اختر ملفًا"
+  },
+  "image_upload.choose_image_file": {
+    "en": "Choose image file",
+    "ar": "اختر ملف صورة"
+  },
+  "image_upload.drop_or": {
+    "en": "Drop an image here or",
+    "ar": "أفلت صورة هنا أو"
+  },
+  "image_upload.failed": {
+    "en": "The upload failed. Please try again.",
+    "ar": "فشل الرفع. يُرجى المحاولة مرة أخرى."
+  },
+  "image_upload.limit": {
+    "en": "JPG, PNG, WebP or AVIF · up to {mb} MB",
+    "ar": "JPG أو PNG أو WebP أو AVIF · حتى {mb} ميغابايت"
+  },
+  "image_upload.or_drop": {
+    "en": "or drop a file · {limit}",
+    "ar": "أو أفلت ملفًا · {limit}"
+  },
+  "image_upload.paste_url": {
+    "en": "Or paste a URL: {example}",
+    "ar": "أو الصق رابطًا: {example}"
+  },
+  "image_upload.preparing": {
+    "en": "Preparing upload…",
+    "ar": "جارٍ تجهيز الرفع…"
+  },
+  "image_upload.progress": {
+    "en": "Upload progress",
+    "ar": "تقدّم الرفع"
+  },
+  "image_upload.remove": {
+    "en": "Remove image",
+    "ar": "إزالة الصورة"
+  },
+  "image_upload.replace": {
+    "en": "Replace image",
+    "ar": "استبدال الصورة"
+  },
+  "image_upload.upload": {
+    "en": "Upload image",
+    "ar": "رفع صورة"
+  },
+  "image_upload.uploading": {
+    "en": "Uploading… {progress}%",
+    "ar": "جارٍ الرفع… {progress}%"
+  },
+  "image_upload.url_placeholder": {
+    "en": "/images/… or https://…",
+    "ar": "/images/… أو https://…"
+  },
+  "inquiries.col.from": {
+    "en": "From",
+    "ar": "المرسل"
+  },
+  "inquiries.col.message": {
+    "en": "Message",
+    "ar": "الرسالة"
+  },
+  "inquiries.col.received": {
+    "en": "Received",
+    "ar": "تاريخ الاستلام"
+  },
+  "inquiries.description": {
+    "en": "Messages sent through the storefront contact form.",
+    "ar": "الرسائل المرسلة عبر نموذج التواصل في المتجر."
+  },
+  "inquiries.detail.all": {
+    "en": "All messages",
+    "ar": "جميع الرسائل"
+  },
+  "inquiries.detail.handling": {
+    "en": "Handling",
+    "ar": "المعالجة"
+  },
+  "inquiries.detail.internal_note": {
+    "en": "Internal note",
+    "ar": "ملاحظة داخلية"
+  },
+  "inquiries.detail.last_updated": {
+    "en": "Last updated {date}",
+    "ar": "آخر تحديث {date}"
+  },
+  "inquiries.detail.loading": {
+    "en": "Loading message",
+    "ar": "جارٍ تحميل الرسالة"
+  },
+  "inquiries.detail.note_hint": {
+    "en": "Only staff see this note.",
+    "ar": "هذه الملاحظة مرئية للموظفين فقط."
+  },
+  "inquiries.detail.note_saved": {
+    "en": "Note saved.",
+    "ar": "تم حفظ الملاحظة."
+  },
+  "inquiries.detail.phone": {
+    "en": "Phone",
+    "ar": "الهاتف"
+  },
+  "inquiries.detail.received": {
+    "en": "Received {date}",
+    "ar": "وردت في {date}"
+  },
+  "inquiries.detail.save_note": {
+    "en": "Save note",
+    "ar": "حفظ الملاحظة"
+  },
+  "inquiries.empty": {
+    "en": "No messages yet",
+    "ar": "لا توجد رسائل بعد"
+  },
+  "inquiries.open": {
+    "en": "Open",
+    "ar": "فتح"
+  },
+  "inquiries.status_for": {
+    "en": "Status for {subject}",
+    "ar": "حالة {subject}"
+  },
+  "inquiries.title": {
+    "en": "Contact inquiries",
+    "ar": "استفسارات التواصل"
+  },
+  "inventory.alert_at_label": {
+    "en": "Low-stock alert at",
+    "ar": "تنبيه انخفاض المخزون عند"
+  },
+  "inventory.apply": {
+    "en": "Apply",
+    "ar": "تطبيق"
+  },
+  "inventory.available": {
+    "en": "Available",
+    "ar": "متاح"
+  },
+  "inventory.change_stock_for": {
+    "en": "Change stock for {sku}",
+    "ar": "تغيير مخزون {sku}"
+  },
+  "inventory.col.adjust": {
+    "en": "Adjust",
+    "ar": "تعديل"
+  },
+  "inventory.col.alert_at": {
+    "en": "Alert at",
+    "ar": "التنبيه عند"
+  },
+  "inventory.col.change": {
+    "en": "Change",
+    "ar": "التغيير"
+  },
+  "inventory.col.history": {
+    "en": "History",
+    "ar": "السجل"
+  },
+  "inventory.col.note_by": {
+    "en": "Note / by",
+    "ar": "ملاحظة / بواسطة"
+  },
+  "inventory.col.size_sku": {
+    "en": "Size / SKU",
+    "ar": "الحجم / رمز المنتج"
+  },
+  "inventory.col.stock": {
+    "en": "Stock",
+    "ar": "المخزون"
+  },
+  "inventory.col.when": {
+    "en": "When",
+    "ar": "الوقت"
+  },
+  "inventory.description": {
+    "en": "Stock per size. Every change is recorded with who made it — open History to see it.",
+    "ar": "المخزون لكل حجم. يُسجَّل كل تغيير مع اسم من أجراه — افتح السجل لعرضه."
+  },
+  "inventory.history": {
+    "en": "Stock history",
+    "ar": "سجل المخزون"
+  },
+  "inventory.history_count": {
+    "en": "Stock history ({count})",
+    "ar": "سجل المخزون ({count})"
+  },
+  "inventory.history_eyebrow": {
+    "en": "Inventory · {sku}",
+    "ar": "المخزون · {sku}"
+  },
+  "inventory.load_older": {
+    "en": "Load older movements",
+    "ar": "تحميل الحركات الأقدم"
+  },
+  "inventory.loading": {
+    "en": "Loading…",
+    "ar": "جارٍ التحميل…"
+  },
+  "inventory.low_stock_only": {
+    "en": "Low stock only",
+    "ar": "المخزون المنخفض فقط"
+  },
+  "inventory.no_movements": {
+    "en": "No stock movements recorded yet.",
+    "ar": "لم تُسجَّل أي حركات مخزون بعد."
+  },
+  "inventory.on_hand": {
+    "en": "On hand",
+    "ar": "المتوفر فعليًا"
+  },
+  "inventory.product": {
+    "en": "Product",
+    "ar": "المنتج"
+  },
+  "inventory.reference.import": {
+    "en": "Import",
+    "ar": "استيراد"
+  },
+  "inventory.reference.manual": {
+    "en": "Manual",
+    "ar": "يدوي"
+  },
+  "inventory.reference.order": {
+    "en": "Order",
+    "ar": "طلب"
+  },
+  "inventory.reserved": {
+    "en": "Reserved",
+    "ar": "محجوز"
+  },
+  "inventory.save_alert": {
+    "en": "Save alert level",
+    "ar": "حفظ مستوى التنبيه"
+  },
+  "inventory.saved": {
+    "en": "Saved.",
+    "ar": "تم الحفظ."
+  },
+  "inventory.system": {
+    "en": "System",
+    "ar": "النظام"
+  },
+  "inventory.title": {
+    "en": "Inventory",
+    "ar": "المخزون"
+  },
+  "inventory.type.adjustment": {
+    "en": "Adjustment",
+    "ar": "تعديل"
+  },
+  "inventory.type.cancellation": {
+    "en": "Cancellation",
+    "ar": "إلغاء"
+  },
+  "inventory.type.restock": {
+    "en": "Restock",
+    "ar": "إعادة تخزين"
+  },
+  "inventory.type.return": {
+    "en": "Return",
+    "ar": "إرجاع"
+  },
+  "inventory.type.sale": {
+    "en": "Sale",
+    "ar": "بيع"
+  },
+  "login.description": {
+    "en": "Use your Scentub staff account. Access depends on your role.",
+    "ar": "استخدم حساب موظف Scentub الخاص بك. تعتمد الصلاحيات على دورك."
+  },
+  "login.eyebrow": {
+    "en": "Staff sign in",
+    "ar": "تسجيل دخول الموظفين"
+  },
+  "login.headline": {
+    "en": "Every bottle, order and customer,",
+    "ar": "كل زجاجة وطلب وعميل،"
+  },
+  "login.headline_accent": {
+    "en": "in one place.",
+    "ar": "في مكان واحد."
+  },
+  "login.hide_password": {
+    "en": "Hide password",
+    "ar": "إخفاء كلمة المرور"
+  },
+  "login.password": {
+    "en": "Password",
+    "ar": "كلمة المرور"
+  },
+  "login.show_password": {
+    "en": "Show password",
+    "ar": "إظهار كلمة المرور"
+  },
+  "login.sign_in": {
+    "en": "Sign in",
+    "ar": "تسجيل الدخول"
+  },
+  "login.signing_in": {
+    "en": "Signing in…",
+    "ar": "جارٍ تسجيل الدخول…"
+  },
+  "login.title": {
+    "en": "Welcome back",
+    "ar": "مرحبًا بعودتك"
+  },
+  "meta.title": {
+    "en": "Admin | Scentub",
+    "ar": "الإدارة | Scentub"
+  },
+  "nav.aria": {
+    "en": "Admin menu",
+    "ar": "قائمة الإدارة"
+  },
+  "nav.brand_dashboard": {
+    "en": "Scentub dashboard",
+    "ar": "لوحة تحكم Scentub"
+  },
+  "nav.collapse_sidebar": {
+    "en": "Collapse sidebar",
+    "ar": "طي الشريط الجانبي"
+  },
+  "nav.expand_sidebar": {
+    "en": "Expand sidebar",
+    "ar": "توسيع الشريط الجانبي"
+  },
+  "nav.tagline": {
+    "en": "Fragrance, in harmony",
+    "ar": "عطور في تناغم"
+  },
+  "nav.task.banners": {
+    "en": "Banners",
+    "ar": "اللافتات"
+  },
+  "nav.task.best_sellers": {
+    "en": "Best Sellers",
+    "ar": "الأكثر مبيعًا"
+  },
+  "nav.task.brands": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "nav.task.bulk_upload": {
+    "en": "Bulk Upload",
+    "ar": "الرفع الجماعي"
+  },
+  "nav.task.catalog": {
+    "en": "Catalog",
+    "ar": "الكتالوج"
+  },
+  "nav.task.categories": {
+    "en": "Categories",
+    "ar": "الفئات"
+  },
+  "nav.task.collections": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "nav.task.contact_inquiries": {
+    "en": "Contact Inquiries",
+    "ar": "استفسارات التواصل"
+  },
+  "nav.task.content": {
+    "en": "Content",
+    "ar": "المحتوى"
+  },
+  "nav.task.coupons": {
+    "en": "Coupons",
+    "ar": "القسائم"
+  },
+  "nav.task.customers": {
+    "en": "Customers",
+    "ar": "العملاء"
+  },
+  "nav.task.dashboard": {
+    "en": "Dashboard",
+    "ar": "لوحة التحكم"
+  },
+  "nav.task.engagement": {
+    "en": "Engagement",
+    "ar": "التفاعل"
+  },
+  "nav.task.faqs": {
+    "en": "FAQs",
+    "ar": "الأسئلة الشائعة"
+  },
+  "nav.task.inventory": {
+    "en": "Inventory",
+    "ar": "المخزون"
+  },
+  "nav.task.newsletter": {
+    "en": "Newsletter",
+    "ar": "النشرة البريدية"
+  },
+  "nav.task.orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "nav.task.page_builder": {
+    "en": "Page Builder",
+    "ar": "منشئ الصفحات"
+  },
+  "nav.task.pages": {
+    "en": "Pages",
+    "ar": "الصفحات"
+  },
+  "nav.task.permission_tasks": {
+    "en": "Permission Tasks",
+    "ar": "مهام الصلاحيات"
+  },
+  "nav.task.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "nav.task.reviews": {
+    "en": "Reviews",
+    "ar": "التقييمات"
+  },
+  "nav.task.roles": {
+    "en": "Roles",
+    "ar": "الأدوار"
+  },
+  "nav.task.sales": {
+    "en": "Sales",
+    "ar": "المبيعات"
+  },
+  "nav.task.site_settings": {
+    "en": "Site Settings",
+    "ar": "إعدادات الموقع"
+  },
+  "nav.task.translations": {
+    "en": "Languages & Translations",
+    "ar": "اللغات والترجمات"
+  },
+  "nav.task.user_management": {
+    "en": "User Management",
+    "ar": "إدارة المستخدمين"
+  },
+  "nav.task.users": {
+    "en": "Users",
+    "ar": "المستخدمون"
+  },
+  "nav.view_storefront": {
+    "en": "View storefront",
+    "ar": "عرض المتجر"
+  },
+  "newsletter.col.subscribed": {
+    "en": "Subscribed",
+    "ar": "تاريخ الاشتراك"
+  },
+  "newsletter.description": {
+    "en": "Sign-ups from the storefront footer.",
+    "ar": "الاشتراكات الواردة من تذييل المتجر."
+  },
+  "newsletter.empty": {
+    "en": "No subscribers yet",
+    "ar": "لا يوجد مشتركون بعد"
+  },
+  "newsletter.subscribed": {
+    "en": "Subscribed",
+    "ar": "مشترك"
+  },
+  "newsletter.title": {
+    "en": "Newsletter",
+    "ar": "النشرة البريدية"
+  },
+  "newsletter.unsubscribed": {
+    "en": "Unsubscribed",
+    "ar": "ألغى الاشتراك"
+  },
+  "orders.all_statuses": {
+    "en": "All statuses",
+    "ar": "جميع الحالات"
+  },
+  "orders.col.customer": {
+    "en": "Customer",
+    "ar": "العميل"
+  },
+  "orders.col.items": {
+    "en": "Items",
+    "ar": "العناصر"
+  },
+  "orders.col.order": {
+    "en": "Order",
+    "ar": "الطلب"
+  },
+  "orders.col.payment": {
+    "en": "Payment",
+    "ar": "الدفع"
+  },
+  "orders.col.placed": {
+    "en": "Placed",
+    "ar": "تاريخ الطلب"
+  },
+  "orders.col.total": {
+    "en": "Total",
+    "ar": "الإجمالي"
+  },
+  "orders.description": {
+    "en": "Cash-on-delivery orders from the storefront. Open one to move it along.",
+    "ar": "طلبات الدفع عند الاستلام من المتجر. افتح أي طلب لتحديث حالته."
+  },
+  "orders.detail.changed_by": {
+    "en": "by {name}",
+    "ar": "بواسطة {name}"
+  },
+  "orders.detail.choose_status": {
+    "en": "Choose a status…",
+    "ar": "اختر حالة…"
+  },
+  "orders.detail.customer_delivery": {
+    "en": "Customer & delivery",
+    "ar": "العميل والتوصيل"
+  },
+  "orders.detail.discount": {
+    "en": "Discount",
+    "ar": "الخصم"
+  },
+  "orders.detail.discount_code": {
+    "en": "Discount ({code})",
+    "ar": "الخصم ({code})"
+  },
+  "orders.detail.eyebrow": {
+    "en": "Order · placed {date}",
+    "ar": "طلب · تم في {date}"
+  },
+  "orders.detail.final_status": {
+    "en": "This order is {status}; no further changes.",
+    "ar": "حالة هذا الطلب: {status}؛ لا يمكن إجراء تغييرات أخرى."
+  },
+  "orders.detail.history": {
+    "en": "History",
+    "ar": "السجل"
+  },
+  "orders.detail.items": {
+    "en": "Items",
+    "ar": "العناصر"
+  },
+  "orders.detail.move_to": {
+    "en": "Move to",
+    "ar": "نقل إلى"
+  },
+  "orders.detail.note": {
+    "en": "Note to customer (optional)",
+    "ar": "ملاحظة للعميل (اختياري)"
+  },
+  "orders.detail.shipping": {
+    "en": "Shipping",
+    "ar": "الشحن"
+  },
+  "orders.detail.status_hint": {
+    "en": "Cancelling, rejecting or returning puts the items back in stock. Delivering marks the cash as collected.",
+    "ar": "الإلغاء أو الرفض أو الإرجاع يعيد العناصر إلى المخزون. أما التوصيل فيسجّل تحصيل المبلغ نقدًا."
+  },
+  "orders.detail.subtotal": {
+    "en": "Subtotal",
+    "ar": "المجموع الفرعي"
+  },
+  "orders.detail.update_status": {
+    "en": "Update status",
+    "ar": "تحديث الحالة"
+  },
+  "orders.empty": {
+    "en": "No orders yet",
+    "ar": "لا توجد طلبات بعد"
+  },
+  "orders.guest": {
+    "en": "Guest",
+    "ar": "زائر"
+  },
+  "orders.search_placeholder": {
+    "en": "Order no., name, email, phone…",
+    "ar": "رقم الطلب، الاسم، البريد الإلكتروني، الهاتف…"
+  },
+  "orders.title": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "orders.tracking.courier_name": {
+    "en": "Courier name",
+    "ar": "اسم شركة الشحن"
+  },
+  "orders.tracking.save": {
+    "en": "Save tracking",
+    "ar": "حفظ بيانات التتبع"
+  },
+  "orders.tracking.title": {
+    "en": "Courier tracking",
+    "ar": "تتبع الشحنة"
+  },
+  "orders.tracking.tracking_number": {
+    "en": "Tracking number",
+    "ar": "رقم التتبع"
+  },
+  "orders.tracking.tracking_url": {
+    "en": "Tracking URL",
+    "ar": "رابط التتبع"
+  },
+  "page_builder.by_name": {
+    "en": "by {name}",
+    "ar": "بواسطة {name}"
+  },
+  "page_builder.by_system": {
+    "en": "by the system",
+    "ar": "بواسطة النظام"
+  },
+  "page_builder.editor.all_pages": {
+    "en": "All pages",
+    "ar": "كل الصفحات"
+  },
+  "page_builder.editor.back_to_draft": {
+    "en": "Back to draft",
+    "ar": "العودة إلى المسودة"
+  },
+  "page_builder.editor.back_to_pages": {
+    "en": "Back to pages",
+    "ar": "العودة إلى الصفحات"
+  },
+  "page_builder.editor.discard": {
+    "en": "Discard draft",
+    "ar": "تجاهل المسودة"
+  },
+  "page_builder.editor.discard_confirm": {
+    "en": "Discard all draft changes?",
+    "ar": "تجاهل كل تغييرات المسودة؟"
+  },
+  "page_builder.editor.draft_saved": {
+    "en": "Draft saved {when}",
+    "ar": "حُفظت المسودة {when}"
+  },
+  "page_builder.editor.history": {
+    "en": "History",
+    "ar": "السجل"
+  },
+  "page_builder.editor.issues_many": {
+    "en": "{error} — {count} issues marked below.",
+    "ar": "{error} — توجد {count} مشكلات موضحة أدناه."
+  },
+  "page_builder.editor.issues_one": {
+    "en": "{error} — 1 issue marked below.",
+    "ar": "{error} — توجد مشكلة واحدة موضحة أدناه."
+  },
+  "page_builder.editor.not_saved": {
+    "en": "The page could not be saved",
+    "ar": "تعذّر حفظ الصفحة"
+  },
+  "page_builder.editor.opening": {
+    "en": "Opening the page builder",
+    "ar": "جارٍ فتح منشئ الصفحات"
+  },
+  "page_builder.editor.preview": {
+    "en": "Preview",
+    "ar": "المعاينة"
+  },
+  "page_builder.editor.previewing": {
+    "en": "Previewing",
+    "ar": "معاينة"
+  },
+  "page_builder.editor.publish": {
+    "en": "Publish",
+    "ar": "نشر"
+  },
+  "page_builder.editor.published_by": {
+    "en": "Published {when} by {name}",
+    "ar": "نُشرت {when} بواسطة {name}"
+  },
+  "page_builder.editor.publishing": {
+    "en": "Publishing…",
+    "ar": "جارٍ النشر…"
+  },
+  "page_builder.editor.read_only": {
+    "en": "Read-only. Restore it into the draft to edit it, or go back to your draft.",
+    "ar": "للقراءة فقط. استعده إلى المسودة لتعديله، أو عُد إلى مسودتك."
+  },
+  "page_builder.editor.reset_confirm": {
+    "en": "Replace the draft with the default layout?",
+    "ar": "استبدال المسودة بالتخطيط الافتراضي؟"
+  },
+  "page_builder.editor.reset_default": {
+    "en": "Reset to default",
+    "ar": "إعادة التعيين إلى الافتراضي"
+  },
+  "page_builder.editor.restore_confirm": {
+    "en": "You have unsaved changes on this page. Restore version {version} without saving?",
+    "ar": "لديك تغييرات غير محفوظة في هذه الصفحة. هل تريد استعادة الإصدار {version} دون حفظها؟"
+  },
+  "page_builder.editor.restore_into_draft": {
+    "en": "Restore into draft",
+    "ar": "استعادة إلى المسودة"
+  },
+  "page_builder.editor.save_draft": {
+    "en": "Save draft",
+    "ar": "حفظ المسودة"
+  },
+  "page_builder.editor.saved": {
+    "en": "Saved",
+    "ar": "محفوظة"
+  },
+  "page_builder.editor.sections": {
+    "en": "Sections",
+    "ar": "الأقسام"
+  },
+  "page_builder.editor.settings": {
+    "en": "Settings",
+    "ar": "الإعدادات"
+  },
+  "page_builder.editor.version": {
+    "en": "Version {version}",
+    "ar": "الإصدار {version}"
+  },
+  "page_builder.editor.version_lower": {
+    "en": "version {version}",
+    "ar": "الإصدار {version}"
+  },
+  "page_builder.editor.view_live": {
+    "en": "View live",
+    "ar": "عرض النسخة المنشورة"
+  },
+  "page_builder.editor.view_only": {
+    "en": "View only",
+    "ar": "عرض فقط"
+  },
+  "page_builder.field.add_link": {
+    "en": "Add link",
+    "ar": "إضافة رابط"
+  },
+  "page_builder.field.add_named": {
+    "en": "Add {name}",
+    "ar": "إضافة {name}"
+  },
+  "page_builder.field.choose": {
+    "en": "Choose…",
+    "ar": "اختر…"
+  },
+  "page_builder.field.color_picker": {
+    "en": "{label} picker",
+    "ar": "منتقي لون {label}"
+  },
+  "page_builder.field.how_many": {
+    "en": "How many",
+    "ar": "العدد"
+  },
+  "page_builder.field.image_hint": {
+    "en": "Upload an image, or paste a URL or a site path like /images/Perfume/12.webp.",
+    "ar": "ارفع صورة، أو الصق رابطًا أو مسارًا داخل الموقع مثل ‎/images/Perfume/12.webp."
+  },
+  "page_builder.field.item": {
+    "en": "Item",
+    "ar": "عنصر"
+  },
+  "page_builder.field.link_empty_hint": {
+    "en": "Leave both empty to hide it.",
+    "ar": "اترك الحقلين فارغين لإخفائه."
+  },
+  "page_builder.field.link_href": {
+    "en": "Link",
+    "ar": "الرابط"
+  },
+  "page_builder.field.link_href_placeholder": {
+    "en": "/shop or https://…",
+    "ar": "‎/shop أو https://…"
+  },
+  "page_builder.field.link_label": {
+    "en": "Label",
+    "ar": "النص"
+  },
+  "page_builder.field.markdown_hint": {
+    "en": "Markdown: **bold**, *italic*, - lists, ## headings, [link](/shop). Simple HTML also works.",
+    "ar": "تنسيق Markdown: ‏**عريض**، ‏*مائل*، ‏- قوائم، ‏## عناوين، ‏[رابط](/shop). يمكن أيضًا استخدام HTML بسيط."
+  },
+  "page_builder.field.remove_item": {
+    "en": "Remove item",
+    "ar": "إزالة العنصر"
+  },
+  "page_builder.field.remove_link": {
+    "en": "Remove link",
+    "ar": "إزالة الرابط"
+  },
+  "page_builder.field.source": {
+    "en": "Source",
+    "ar": "المصدر"
+  },
+  "page_builder.field.unsupported": {
+    "en": "Unsupported field “{kind}”.",
+    "ar": "نوع حقل غير مدعوم «{kind}»."
+  },
+  "page_builder.field.url_placeholder": {
+    "en": "/shop, #faq, https://…",
+    "ar": "‎/shop أو #faq أو https://…"
+  },
+  "page_builder.group.account": {
+    "en": "Bag & account",
+    "ar": "الحقيبة والحساب"
+  },
+  "page_builder.group.account_desc": {
+    "en": "Labels on the purchase and customer pages.",
+    "ar": "النصوص في صفحات الشراء وصفحات العملاء."
+  },
+  "page_builder.group.content": {
+    "en": "Content",
+    "ar": "المحتوى"
+  },
+  "page_builder.group.content_desc": {
+    "en": "Editorial, help and legal pages.",
+    "ar": "الصفحات التحريرية وصفحات المساعدة والصفحات القانونية."
+  },
+  "page_builder.group.everywhere": {
+    "en": "Everywhere",
+    "ar": "في كل مكان"
+  },
+  "page_builder.group.everywhere_desc": {
+    "en": "Shared by every storefront page.",
+    "ar": "مشترك بين جميع صفحات المتجر."
+  },
+  "page_builder.group.more": {
+    "en": "More pages",
+    "ar": "صفحات أخرى"
+  },
+  "page_builder.group.shopping": {
+    "en": "Shopping",
+    "ar": "التسوق"
+  },
+  "page_builder.group.shopping_desc": {
+    "en": "The landing page, listings and the product page.",
+    "ar": "الصفحة الرئيسية وصفحات القوائم وصفحة المنتج."
+  },
+  "page_builder.history.empty": {
+    "en": "No published versions yet.",
+    "ar": "لا توجد إصدارات منشورة بعد."
+  },
+  "page_builder.history.intro": {
+    "en": "Every publish is kept. Preview a version on the canvas, or restore it into the draft and publish it again.",
+    "ar": "يُحفظ كل نشر. استعرض أي إصدار على مساحة المعاينة، أو استعده إلى المسودة ثم انشره من جديد."
+  },
+  "page_builder.history.loading": {
+    "en": "Loading versions",
+    "ar": "جارٍ تحميل الإصدارات"
+  },
+  "page_builder.history.loading_short": {
+    "en": "Loading…",
+    "ar": "جارٍ التحميل…"
+  },
+  "page_builder.history.older": {
+    "en": "Older versions",
+    "ar": "إصدارات أقدم"
+  },
+  "page_builder.history.page": {
+    "en": "Page",
+    "ar": "الصفحة"
+  },
+  "page_builder.history.preview": {
+    "en": "Preview",
+    "ar": "معاينة"
+  },
+  "page_builder.history.previewing": {
+    "en": "Previewing",
+    "ar": "قيد المعاينة"
+  },
+  "page_builder.history.restore": {
+    "en": "Restore",
+    "ar": "استعادة"
+  },
+  "page_builder.history.title": {
+    "en": "Version history",
+    "ar": "سجل الإصدارات"
+  },
+  "page_builder.labels_only": {
+    "en": "Labels",
+    "ar": "النصوص"
+  },
+  "page_builder.list.description": {
+    "en": "Edit storefront pages visually: sections, texts, order and visibility. Save drafts, preview them on desktop, tablet and mobile, and publish without a redeploy.",
+    "ar": "حرّر صفحات المتجر بصريًا: الأقسام والنصوص والترتيب وإظهارها أو إخفاؤها. احفظ المسودات، واستعرضها على سطح المكتب والجهاز اللوحي والجوال، ثم انشرها دون الحاجة إلى إعادة النشر البرمجي."
+  },
+  "page_builder.list.empty": {
+    "en": "No pages yet",
+    "ar": "لا توجد صفحات بعد"
+  },
+  "page_builder.list.empty_desc": {
+    "en": "Run the page-layout seed on the API (npm run seed:page-layouts) to create the storefront pages.",
+    "ar": "شغّل بيانات تخطيط الصفحات الأولية على الواجهة البرمجية (npm run seed:page-layouts) لإنشاء صفحات المتجر."
+  },
+  "page_builder.list.loading": {
+    "en": "Loading pages",
+    "ar": "جارٍ تحميل الصفحات"
+  },
+  "page_builder.list.pending_many": {
+    "en": "{count} pages have unpublished changes.",
+    "ar": "توجد {count} صفحات بها تغييرات غير منشورة."
+  },
+  "page_builder.list.pending_one": {
+    "en": "1 page has unpublished changes.",
+    "ar": "توجد صفحة واحدة بها تغييرات غير منشورة."
+  },
+  "page_builder.not_published": {
+    "en": "Not published yet",
+    "ar": "لم تُنشر بعد"
+  },
+  "page_builder.preview.desktop": {
+    "en": "Desktop",
+    "ar": "سطح المكتب"
+  },
+  "page_builder.preview.frame_title": {
+    "en": "Page preview",
+    "ar": "معاينة الصفحة"
+  },
+  "page_builder.preview.mobile": {
+    "en": "Mobile",
+    "ar": "الجوال"
+  },
+  "page_builder.preview.tablet": {
+    "en": "Tablet",
+    "ar": "جهاز لوحي"
+  },
+  "page_builder.preview.title": {
+    "en": "Live preview",
+    "ar": "معاينة مباشرة"
+  },
+  "page_builder.preview.width": {
+    "en": "Preview width",
+    "ar": "عرض المعاينة"
+  },
+  "page_builder.publish.goes_live_on": {
+    "en": "The draft goes live on",
+    "ar": "تُنشر المسودة على"
+  },
+  "page_builder.publish.kept_as_version": {
+    "en": "straight away and is kept as a new version in the history.",
+    "ar": "فورًا، وتُحفظ كإصدار جديد في السجل."
+  },
+  "page_builder.publish.note": {
+    "en": "Note (optional)",
+    "ar": "ملاحظة (اختيارية)"
+  },
+  "page_builder.publish.note_hint": {
+    "en": "Shown in the version history · up to {max} characters",
+    "ar": "تظهر في سجل الإصدارات · حتى {max} حرفًا"
+  },
+  "page_builder.publish.note_placeholder": {
+    "en": "e.g. Summer hero and new best sellers row",
+    "ar": "مثال: واجهة الصيف وصف جديد للأكثر مبيعًا"
+  },
+  "page_builder.publish.save_and_publish": {
+    "en": "Save & publish",
+    "ar": "حفظ ونشر"
+  },
+  "page_builder.publish.title": {
+    "en": "Publish {name}",
+    "ar": "نشر {name}"
+  },
+  "page_builder.publish.unsaved_first": {
+    "en": "Your unsaved edits are saved first.",
+    "ar": "ستُحفظ تعديلاتك غير المحفوظة أولًا."
+  },
+  "page_builder.published_when": {
+    "en": "Published {when}",
+    "ar": "نُشرت {when}"
+  },
+  "page_builder.sections.add": {
+    "en": "Add section",
+    "ar": "إضافة قسم"
+  },
+  "page_builder.sections.add_title": {
+    "en": "Add a section",
+    "ar": "إضافة قسم"
+  },
+  "page_builder.sections.aria": {
+    "en": "Page sections",
+    "ar": "أقسام الصفحة"
+  },
+  "page_builder.sections.at_limit": {
+    "en": "Every section this page allows is already at its limit.",
+    "ar": "وصلت جميع الأقسام المسموح بها في هذه الصفحة إلى حدها الأقصى."
+  },
+  "page_builder.sections.empty": {
+    "en": "No sections yet.",
+    "ar": "لا توجد أقسام بعد."
+  },
+  "page_builder.sections.fixed": {
+    "en": "Fixed section",
+    "ar": "قسم ثابت"
+  },
+  "page_builder.sections.hidden": {
+    "en": "Hidden",
+    "ar": "مخفي"
+  },
+  "page_builder.sections.hide": {
+    "en": "Hide section",
+    "ar": "إخفاء القسم"
+  },
+  "page_builder.sections.labels_only": {
+    "en": "This page has labels only.",
+    "ar": "تحتوي هذه الصفحة على نصوص فقط."
+  },
+  "page_builder.sections.move_down": {
+    "en": "Move down",
+    "ar": "نقل للأسفل"
+  },
+  "page_builder.sections.move_up": {
+    "en": "Move up",
+    "ar": "نقل للأعلى"
+  },
+  "page_builder.sections.remove": {
+    "en": "Remove section",
+    "ar": "إزالة القسم"
+  },
+  "page_builder.sections.show": {
+    "en": "Show section",
+    "ar": "إظهار القسم"
+  },
+  "page_builder.sections_many": {
+    "en": "{count} sections",
+    "ar": "{count} أقسام"
+  },
+  "page_builder.sections_one": {
+    "en": "1 section",
+    "ar": "قسم واحد"
+  },
+  "page_builder.settings.hidden_section": {
+    "en": "Hidden section",
+    "ar": "قسم مخفي"
+  },
+  "page_builder.settings.section": {
+    "en": "Section",
+    "ar": "قسم"
+  },
+  "page_builder.settings.select": {
+    "en": "Select a section",
+    "ar": "اختر قسمًا"
+  },
+  "page_builder.settings.select_hint": {
+    "en": "Choose a section on the left to edit its content.",
+    "ar": "اختر قسمًا من قائمة الأقسام لتعديل محتواه."
+  },
+  "page_builder.settings.select_hint_texts": {
+    "en": "Choose a section on the left to edit its content, or open Page texts for the labels.",
+    "ar": "اختر قسمًا من قائمة الأقسام لتعديل محتواه، أو افتح «نصوص الصفحة» لتعديل النصوص."
+  },
+  "page_builder.settings.unknown_type": {
+    "en": "This section type is not in the catalog any more; it is not shown on the storefront.",
+    "ar": "نوع هذا القسم لم يعد موجودًا في الكتالوج، ولذلك لا يظهر في المتجر."
+  },
+  "page_builder.source.best_sellers": {
+    "en": "Best sellers",
+    "ar": "الأكثر مبيعًا"
+  },
+  "page_builder.source.brand": {
+    "en": "A brand",
+    "ar": "علامة تجارية محددة"
+  },
+  "page_builder.source.category": {
+    "en": "A category",
+    "ar": "فئة محددة"
+  },
+  "page_builder.source.collection": {
+    "en": "A collection",
+    "ar": "مجموعة محددة"
+  },
+  "page_builder.source.featured": {
+    "en": "Featured products",
+    "ar": "المنتجات المميزة"
+  },
+  "page_builder.source.newest": {
+    "en": "Newest arrivals",
+    "ar": "أحدث المنتجات"
+  },
+  "page_builder.source.pick_brand": {
+    "en": "Brand",
+    "ar": "العلامة التجارية"
+  },
+  "page_builder.source.pick_category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "page_builder.source.pick_collection": {
+    "en": "Collection",
+    "ar": "المجموعة"
+  },
+  "page_builder.source.related": {
+    "en": "Related to the product being viewed",
+    "ar": "منتجات ذات صلة بالمنتج المعروض"
+  },
+  "page_builder.status.live": {
+    "en": "Live",
+    "ar": "منشورة"
+  },
+  "page_builder.status.never_published": {
+    "en": "Draft · never published",
+    "ar": "مسودة · لم تُنشر قط"
+  },
+  "page_builder.status.unpublished": {
+    "en": "Unpublished changes",
+    "ar": "تغييرات غير منشورة"
+  },
+  "page_builder.status.unsaved": {
+    "en": "Unsaved edits",
+    "ar": "تعديلات غير محفوظة"
+  },
+  "page_builder.texts.count": {
+    "en": "{count} labels",
+    "ar": "{count} نصوص"
+  },
+  "page_builder.texts.find": {
+    "en": "Find a label",
+    "ar": "البحث عن نص"
+  },
+  "page_builder.texts.find_placeholder": {
+    "en": "Find a label…",
+    "ar": "ابحث عن نص…"
+  },
+  "page_builder.texts.intro": {
+    "en": "Buttons, headings and messages on this page, exactly as the storefront shows them.",
+    "ar": "الأزرار والعناوين والرسائل في هذه الصفحة كما يعرضها المتجر تمامًا."
+  },
+  "page_builder.texts.no_match": {
+    "en": "No label matches “{query}”.",
+    "ar": "لا يوجد نص يطابق «{query}»."
+  },
+  "page_builder.texts.reset_to": {
+    "en": "Reset to “{value}”",
+    "ar": "إعادة التعيين إلى «{value}»"
+  },
+  "page_builder.texts.title": {
+    "en": "Page texts",
+    "ar": "نصوص الصفحة"
+  },
+  "page_builder.unsaved.leave": {
+    "en": "You have unsaved changes on this page. Leave without saving?",
+    "ar": "لديك تغييرات غير محفوظة في هذه الصفحة. هل تريد المغادرة دون حفظ؟"
+  },
+  "page_builder.view_on_site": {
+    "en": "View {name} on the site",
+    "ar": "عرض {name} على الموقع"
+  },
+  "pages.add": {
+    "en": "+ New page",
+    "ar": "+ صفحة جديدة"
+  },
+  "pages.chars_recommended": {
+    "en": "{count}/{max} recommended",
+    "ar": "{count}/{max} موصى به"
+  },
+  "pages.content": {
+    "en": "Content",
+    "ar": "المحتوى"
+  },
+  "pages.content_hint": {
+    "en": "Plain text or HTML, as rendered by the storefront page.",
+    "ar": "نص عادي أو HTML، كما تعرضه صفحة المتجر."
+  },
+  "pages.create": {
+    "en": "Create page",
+    "ar": "إنشاء الصفحة"
+  },
+  "pages.description": {
+    "en": "About, privacy, terms and other content pages.",
+    "ar": "صفحات من نحن والخصوصية والشروط وغيرها من صفحات المحتوى."
+  },
+  "pages.draft": {
+    "en": "Draft",
+    "ar": "مسودة"
+  },
+  "pages.edit": {
+    "en": "Edit page",
+    "ar": "تعديل الصفحة"
+  },
+  "pages.edit_named": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "pages.empty": {
+    "en": "No pages yet",
+    "ar": "لا توجد صفحات بعد"
+  },
+  "pages.new": {
+    "en": "New page",
+    "ar": "صفحة جديدة"
+  },
+  "pages.page": {
+    "en": "Page",
+    "ar": "الصفحة"
+  },
+  "pages.published": {
+    "en": "Published",
+    "ar": "منشورة"
+  },
+  "pages.published_hint": {
+    "en": "Unpublished pages return 404 on the storefront.",
+    "ar": "الصفحات غير المنشورة تُرجع الخطأ 404 في المتجر."
+  },
+  "pages.published_label": {
+    "en": "Published: {name}",
+    "ar": "منشورة: {name}"
+  },
+  "pages.published_on": {
+    "en": "Published {date}",
+    "ar": "نُشرت في {date}"
+  },
+  "pages.seo": {
+    "en": "Search engines",
+    "ar": "محركات البحث"
+  },
+  "pages.seo_description": {
+    "en": "SEO description",
+    "ar": "وصف SEO"
+  },
+  "pages.seo_title": {
+    "en": "SEO title",
+    "ar": "عنوان SEO"
+  },
+  "pages.slug_hint": {
+    "en": "Storefront: /{slug}",
+    "ar": "المتجر: /{slug}"
+  },
+  "pages.title": {
+    "en": "Pages",
+    "ar": "الصفحات"
+  },
+  "password.confirm": {
+    "en": "Confirm new password",
+    "ar": "تأكيد كلمة المرور الجديدة"
+  },
+  "password.current": {
+    "en": "Current password",
+    "ar": "كلمة المرور الحالية"
+  },
+  "password.error.min_length": {
+    "en": "The new password needs at least {count} characters.",
+    "ar": "يجب ألا تقل كلمة المرور الجديدة عن {count} أحرف."
+  },
+  "password.error.mismatch": {
+    "en": "The new passwords don't match.",
+    "ar": "كلمتا المرور الجديدتان غير متطابقتين."
+  },
+  "password.error.same": {
+    "en": "Choose a password different from the current one.",
+    "ar": "اختر كلمة مرور مختلفة عن الحالية."
+  },
+  "password.min_hint": {
+    "en": "At least {count} characters.",
+    "ar": "{count} أحرف على الأقل."
+  },
+  "password.new": {
+    "en": "New password",
+    "ar": "كلمة المرور الجديدة"
+  },
+  "password.sessions_note": {
+    "en": "Your other signed-in sessions will be signed out. This one stays signed in.",
+    "ar": "سيتم تسجيل خروج جلساتك الأخرى، وتبقى هذه الجلسة مسجّلة."
+  },
+  "permission_tasks.active_toggle": {
+    "en": "Active: {name}",
+    "ar": "نشط: {name}"
+  },
+  "permission_tasks.code_hint": {
+    "en": "Used by the API and by buttons to check access.",
+    "ar": "يستخدمه الـ API والأزرار للتحقق من الصلاحيات."
+  },
+  "permission_tasks.col.group": {
+    "en": "Group",
+    "ar": "المجموعة"
+  },
+  "permission_tasks.col.menu": {
+    "en": "Menu",
+    "ar": "القائمة"
+  },
+  "permission_tasks.col.task": {
+    "en": "Task",
+    "ar": "المهمة"
+  },
+  "permission_tasks.create": {
+    "en": "Create task",
+    "ar": "إنشاء المهمة"
+  },
+  "permission_tasks.description": {
+    "en": "The screens and menu entries that permissions are granted on. Built-in tasks are protected.",
+    "ar": "الشاشات وعناصر القائمة التي تُمنح عليها الصلاحيات. المهام المدمجة محمية."
+  },
+  "permission_tasks.edit_title": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "permission_tasks.error.code": {
+    "en": "Code must be UPPER_SNAKE_CASE, e.g. GIFT_CARDS.",
+    "ar": "يجب أن يكون الرمز بأحرف كبيرة وشرطات سفلية، مثل GIFT_CARDS."
+  },
+  "permission_tasks.error.path": {
+    "en": "Path must start with \"/\", e.g. /gift-cards.",
+    "ar": "يجب أن يبدأ المسار بـ \"/\"، مثل /gift-cards."
+  },
+  "permission_tasks.icon": {
+    "en": "Icon",
+    "ar": "الأيقونة"
+  },
+  "permission_tasks.menu_group": {
+    "en": "Menu group",
+    "ar": "مجموعة قائمة"
+  },
+  "permission_tasks.name_hint": {
+    "en": "Shown in the sidebar and the role permission matrix.",
+    "ar": "يظهر في الشريط الجانبي وفي مصفوفة صلاحيات الأدوار."
+  },
+  "permission_tasks.new": {
+    "en": "New permission task",
+    "ar": "مهمة صلاحية جديدة"
+  },
+  "permission_tasks.new_button": {
+    "en": "+ New task",
+    "ar": "+ مهمة جديدة"
+  },
+  "permission_tasks.opens": {
+    "en": "Opens {url}",
+    "ar": "يفتح {url}"
+  },
+  "permission_tasks.parent": {
+    "en": "Parent group",
+    "ar": "المجموعة الأم"
+  },
+  "permission_tasks.parent_none": {
+    "en": "None (top-level group)",
+    "ar": "لا شيء (مجموعة رئيسية)"
+  },
+  "permission_tasks.path": {
+    "en": "Path",
+    "ar": "المسار"
+  },
+  "permission_tasks.path_hint": {
+    "en": "Leave empty for a menu group.",
+    "ar": "اتركه فارغًا لمجموعة قائمة."
+  },
+  "permission_tasks.show_in_menu": {
+    "en": "Show in menu",
+    "ar": "إظهار في القائمة"
+  },
+  "permission_tasks.show_in_menu_hint": {
+    "en": "Untick for permission-only tasks that have no sidebar entry.",
+    "ar": "ألغِ التحديد للمهام الخاصة بالصلاحيات فقط والتي لا تظهر في الشريط الجانبي."
+  },
+  "permission_tasks.title": {
+    "en": "Permission tasks",
+    "ar": "مهام الصلاحيات"
+  },
+  "products.active_hint": {
+    "en": "Visible and purchasable on the storefront.",
+    "ar": "ظاهر ومتاح للشراء في المتجر."
+  },
+  "products.add_by_url": {
+    "en": "+ Add by URL",
+    "ar": "+ إضافة عبر رابط"
+  },
+  "products.add_size": {
+    "en": "+ Add size",
+    "ar": "+ إضافة حجم"
+  },
+  "products.all_products": {
+    "en": "All products",
+    "ar": "كل المنتجات"
+  },
+  "products.alt_text_n": {
+    "en": "Alt text {n}",
+    "ar": "النص البديل {n}"
+  },
+  "products.alt_text_placeholder": {
+    "en": "Alt text (describe the image)",
+    "ar": "النص البديل (صف الصورة)"
+  },
+  "products.best_seller_hint": {
+    "en": "Shown in the Best Sellers section.",
+    "ar": "يظهر في قسم الأكثر مبيعًا."
+  },
+  "products.best_seller_toggle": {
+    "en": "Best seller: {name}",
+    "ar": "الأكثر مبيعًا: {name}"
+  },
+  "products.brand": {
+    "en": "Brand",
+    "ar": "العلامة التجارية"
+  },
+  "products.card.details": {
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "products.card.images": {
+    "en": "Images ({count})",
+    "ar": "الصور ({count})"
+  },
+  "products.card.publish": {
+    "en": "Publish",
+    "ar": "النشر"
+  },
+  "products.card.seo": {
+    "en": "Search engines",
+    "ar": "محركات البحث"
+  },
+  "products.card.sizes": {
+    "en": "Sizes & prices ({count} active)",
+    "ar": "الأحجام والأسعار ({count} نشط)"
+  },
+  "products.category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "products.chars_recommended": {
+    "en": "{count}/{max} recommended",
+    "ar": "{count}/{max} الموصى به"
+  },
+  "products.choose_brand": {
+    "en": "Choose a brand…",
+    "ar": "اختر علامة تجارية…"
+  },
+  "products.choose_category": {
+    "en": "Choose a category…",
+    "ar": "اختر فئة…"
+  },
+  "products.col.best_seller": {
+    "en": "Best seller",
+    "ar": "الأكثر مبيعًا"
+  },
+  "products.col.brand_category": {
+    "en": "Brand / category",
+    "ar": "العلامة التجارية / الفئة"
+  },
+  "products.col.price": {
+    "en": "Price",
+    "ar": "السعر"
+  },
+  "products.col.product": {
+    "en": "Product",
+    "ar": "المنتج"
+  },
+  "products.col.stock": {
+    "en": "Stock",
+    "ar": "المخزون"
+  },
+  "products.col.tag": {
+    "en": "Tag",
+    "ar": "الوسم"
+  },
+  "products.collections": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "products.create_button": {
+    "en": "Create product",
+    "ar": "إنشاء المنتج"
+  },
+  "products.creating": {
+    "en": "Creating…",
+    "ar": "جارٍ الإنشاء…"
+  },
+  "products.delete_note": {
+    "en": "Products with orders or reviews can be deactivated but not deleted.",
+    "ar": "يمكن إلغاء تفعيل المنتجات التي لها طلبات أو تقييمات، لكن لا يمكن حذفها."
+  },
+  "products.description": {
+    "en": "Every fragrance, its price, stock and visibility on the storefront.",
+    "ar": "كل عطر وسعره ومخزونه وظهوره في المتجر."
+  },
+  "products.detail_html": {
+    "en": "Product detail HTML (optional)",
+    "ar": "تفاصيل المنتج بصيغة HTML (اختياري)"
+  },
+  "products.detailed_description": {
+    "en": "Detailed description",
+    "ar": "وصف تفصيلي"
+  },
+  "products.empty": {
+    "en": "No products found",
+    "ar": "لم يتم العثور على منتجات"
+  },
+  "products.error.brand_category": {
+    "en": "Choose a brand and a category.",
+    "ar": "اختر علامة تجارية وفئة."
+  },
+  "products.error.required": {
+    "en": "Model no, name and short description are required.",
+    "ar": "رقم الموديل والاسم والوصف المختصر حقول مطلوبة."
+  },
+  "products.error.slug": {
+    "en": "Slug may contain only lowercase letters, digits and dashes.",
+    "ar": "يجب أن يحتوي الرابط المختصر على أحرف لاتينية صغيرة وأرقام وشرطات فقط."
+  },
+  "products.eyebrow_edit": {
+    "en": "Catalog · {model}",
+    "ar": "الكتالوج · {model}"
+  },
+  "products.eyebrow_new": {
+    "en": "Catalog · new product",
+    "ar": "الكتالوج · منتج جديد"
+  },
+  "products.featured": {
+    "en": "Featured",
+    "ar": "مميز"
+  },
+  "products.featured_hint": {
+    "en": "Eligible for featured placements.",
+    "ar": "مؤهل للظهور في المواضع المميزة."
+  },
+  "products.google_shopping": {
+    "en": "Google Shopping description",
+    "ar": "وصف Google Shopping"
+  },
+  "products.image_error.url": {
+    "en": "Image {n}: enter an https:// URL or a site path such as /images/Perfume/1.webp",
+    "ar": "الصورة {n}: أدخل رابط https:// أو مسارًا في الموقع مثل /images/Perfume/1.webp"
+  },
+  "products.image_url_placeholder": {
+    "en": "/images/Perfume/1.webp or https://…",
+    "ar": "/images/Perfume/1.webp أو https://…"
+  },
+  "products.loading_product": {
+    "en": "Loading product",
+    "ar": "جارٍ تحميل المنتج"
+  },
+  "products.model_no": {
+    "en": "Model no",
+    "ar": "رقم الموديل"
+  },
+  "products.move_image_down": {
+    "en": "Move image {n} down",
+    "ar": "نقل الصورة {n} لأسفل"
+  },
+  "products.move_image_up": {
+    "en": "Move image {n} up",
+    "ar": "نقل الصورة {n} لأعلى"
+  },
+  "products.new_button": {
+    "en": "+ New product",
+    "ar": "+ منتج جديد"
+  },
+  "products.new_description": {
+    "en": "Add the details, at least one size with a price, and images. You can edit everything later.",
+    "ar": "أضف التفاصيل وحجمًا واحدًا على الأقل مع سعره والصور. يمكنك تعديل كل شيء لاحقًا."
+  },
+  "products.new_title": {
+    "en": "New product",
+    "ar": "منتج جديد"
+  },
+  "products.no_collection": {
+    "en": "Not in any collection",
+    "ar": "ليس ضمن أي مجموعة"
+  },
+  "products.no_create_permission": {
+    "en": "You don’t have permission to create products.",
+    "ar": "ليست لديك صلاحية إنشاء المنتجات."
+  },
+  "products.no_images": {
+    "en": "No images yet. The first image is used on product cards unless another is marked primary.",
+    "ar": "لا توجد صور بعد. تُستخدم الصورة الأولى في بطاقات المنتج ما لم تُحدَّد صورة أخرى كصورة رئيسية."
+  },
+  "products.notes": {
+    "en": "Notes",
+    "ar": "النفحات"
+  },
+  "products.notes_hint": {
+    "en": "Press Enter or comma after each note.",
+    "ar": "اضغط Enter أو فاصلة بعد كل نفحة."
+  },
+  "products.notes_placeholder": {
+    "en": "Oud, Bergamot…",
+    "ar": "عود، برغموت…"
+  },
+  "products.parent_hint": {
+    "en": "Set when this is a scent variation of another product.",
+    "ar": "حدّده عندما يكون هذا المنتج تنويعًا عطريًا لمنتج آخر."
+  },
+  "products.parent_none": {
+    "en": "None (standalone product)",
+    "ar": "لا يوجد (منتج مستقل)"
+  },
+  "products.parent_product": {
+    "en": "Parent product",
+    "ar": "المنتج الأصلي"
+  },
+  "products.primary_image": {
+    "en": "Primary image",
+    "ar": "الصورة الرئيسية"
+  },
+  "products.save_details": {
+    "en": "Save details",
+    "ar": "حفظ التفاصيل"
+  },
+  "products.save_images": {
+    "en": "Save images",
+    "ar": "حفظ الصور"
+  },
+  "products.save_sizes": {
+    "en": "Save sizes",
+    "ar": "حفظ الأحجام"
+  },
+  "products.saved_details": {
+    "en": "Details saved.",
+    "ar": "تم حفظ التفاصيل."
+  },
+  "products.saved_images": {
+    "en": "Images saved.",
+    "ar": "تم حفظ الصور."
+  },
+  "products.saved_separately": {
+    "en": "Details, sizes and images are saved separately.",
+    "ar": "تُحفظ التفاصيل والأحجام والصور كلٌّ على حدة."
+  },
+  "products.saved_sizes": {
+    "en": "Sizes & prices saved.",
+    "ar": "تم حفظ الأحجام والأسعار."
+  },
+  "products.scent_options": {
+    "en": "Scent options",
+    "ar": "خيارات الرائحة"
+  },
+  "products.scent_options_placeholder": {
+    "en": "Intense, Fresh…",
+    "ar": "مركّز، منعش…"
+  },
+  "products.scent_variation": {
+    "en": "scent variation",
+    "ar": "تنويع عطري"
+  },
+  "products.search_placeholder": {
+    "en": "Search name, model no…",
+    "ar": "ابحث بالاسم أو رقم الموديل…"
+  },
+  "products.seo_description": {
+    "en": "SEO description",
+    "ar": "وصف SEO"
+  },
+  "products.seo_keywords": {
+    "en": "SEO keywords",
+    "ar": "الكلمات المفتاحية لـ SEO"
+  },
+  "products.seo_title": {
+    "en": "SEO title",
+    "ar": "عنوان SEO"
+  },
+  "products.seo_url": {
+    "en": "SEO URL",
+    "ar": "رابط SEO"
+  },
+  "products.short_description": {
+    "en": "Short description",
+    "ar": "وصف مختصر"
+  },
+  "products.short_description_hint": {
+    "en": "Shown on product cards and under the product name.",
+    "ar": "يظهر في بطاقات المنتج وأسفل اسم المنتج."
+  },
+  "products.sizes_note": {
+    "en": "Saved sizes can’t be removed (orders reference them) — untick Active to hide one. Editing stock here overwrites the count; use Inventory to record restocks.",
+    "ar": "لا يمكن إزالة الأحجام المحفوظة (لارتباطها بالطلبات) — ألغِ تحديد «نشط» لإخفاء أحدها. تعديل المخزون هنا يستبدل الكمية؛ استخدم صفحة المخزون لتسجيل إعادة التخزين."
+  },
+  "products.slug_hint": {
+    "en": "Storefront URL: {url}",
+    "ar": "رابط المتجر: {url}"
+  },
+  "products.tag_placeholder": {
+    "en": "NEW, HOT, LIMITED…",
+    "ar": "NEW، HOT، LIMITED…"
+  },
+  "products.title": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "products.variant.alert_at": {
+    "en": "Alert at",
+    "ar": "التنبيه عند"
+  },
+  "products.variant.aria_active": {
+    "en": "Active {n}",
+    "ar": "نشط {n}"
+  },
+  "products.variant.aria_alert": {
+    "en": "Low-stock alert {n}",
+    "ar": "تنبيه انخفاض المخزون {n}"
+  },
+  "products.variant.aria_compare": {
+    "en": "Compare-at price {n}",
+    "ar": "سعر المقارنة {n}"
+  },
+  "products.variant.aria_name": {
+    "en": "Name {n}",
+    "ar": "الاسم {n}"
+  },
+  "products.variant.aria_price": {
+    "en": "Price {n}",
+    "ar": "السعر {n}"
+  },
+  "products.variant.aria_purchase": {
+    "en": "Purchase price {n}",
+    "ar": "سعر الشراء {n}"
+  },
+  "products.variant.aria_size": {
+    "en": "Size {n}",
+    "ar": "الحجم {n}"
+  },
+  "products.variant.aria_sku": {
+    "en": "SKU {n}",
+    "ar": "رمز المنتج {n}"
+  },
+  "products.variant.aria_stock": {
+    "en": "Stock {n}",
+    "ar": "المخزون {n}"
+  },
+  "products.variant.aria_unit": {
+    "en": "Unit {n}",
+    "ar": "الوحدة {n}"
+  },
+  "products.variant.compare_at": {
+    "en": "Compare at",
+    "ar": "سعر المقارنة"
+  },
+  "products.variant.cost": {
+    "en": "Cost",
+    "ar": "التكلفة"
+  },
+  "products.variant.size": {
+    "en": "Size",
+    "ar": "الحجم"
+  },
+  "products.variant.sku": {
+    "en": "SKU",
+    "ar": "رمز المنتج"
+  },
+  "products.variant.unit": {
+    "en": "Unit",
+    "ar": "الوحدة"
+  },
+  "products.variant_error.alert_whole": {
+    "en": "Size {n}: low-stock alert must be a whole number",
+    "ar": "الحجم {n}: يجب أن يكون تنبيه انخفاض المخزون عددًا صحيحًا"
+  },
+  "products.variant_error.compare_number": {
+    "en": "Size {n}: compare-at price must be a number",
+    "ar": "الحجم {n}: يجب أن يكون سعر المقارنة رقمًا"
+  },
+  "products.variant_error.name_required": {
+    "en": "Size {n}: name is required",
+    "ar": "الحجم {n}: الاسم مطلوب"
+  },
+  "products.variant_error.price_number": {
+    "en": "Size {n}: price must be a number like 120 or 120.50",
+    "ar": "الحجم {n}: يجب أن يكون السعر رقمًا مثل 120 أو 120.50"
+  },
+  "products.variant_error.purchase_number": {
+    "en": "Size {n}: purchase price must be a number",
+    "ar": "الحجم {n}: يجب أن يكون سعر الشراء رقمًا"
+  },
+  "products.variant_error.size_number": {
+    "en": "Size {n}: size must be a number",
+    "ar": "الحجم {n}: يجب أن يكون الحجم رقمًا"
+  },
+  "products.variant_error.sku_required": {
+    "en": "Size {n}: SKU is required",
+    "ar": "الحجم {n}: رمز المنتج (SKU) مطلوب"
+  },
+  "products.variant_error.sku_twice": {
+    "en": "Size {n}: SKU {sku} is used twice",
+    "ar": "الحجم {n}: رمز المنتج {sku} مستخدم مرتين"
+  },
+  "products.variant_error.stock_whole": {
+    "en": "Size {n}: stock must be a whole number",
+    "ar": "الحجم {n}: يجب أن يكون المخزون عددًا صحيحًا"
+  },
+  "products.view_only": {
+    "en": "You can view this product but not change it.",
+    "ar": "يمكنك عرض هذا المنتج دون تعديله."
+  },
+  "products.view_storefront": {
+    "en": "View on storefront",
+    "ar": "عرض في المتجر"
+  },
+  "profile.customise": {
+    "en": "Customise",
+    "ar": "تخصيص"
+  },
+  "profile.description": {
+    "en": "How you appear to the rest of the team, and how you sign in.",
+    "ar": "كيف تظهر لبقية الفريق، وكيف تسجّل الدخول."
+  },
+  "profile.email_hint": {
+    "en": "Ask a Super Admin to change your sign-in email.",
+    "ar": "اطلب من المسؤول الأعلى تغيير بريد تسجيل الدخول."
+  },
+  "profile.full_name": {
+    "en": "Full name",
+    "ar": "الاسم الكامل"
+  },
+  "profile.last_sign_in": {
+    "en": "Last sign in",
+    "ar": "آخر تسجيل دخول"
+  },
+  "profile.member_since": {
+    "en": "Member since",
+    "ar": "عضو منذ"
+  },
+  "profile.password": {
+    "en": "Password",
+    "ar": "كلمة المرور"
+  },
+  "profile.password_hint": {
+    "en": "Changing it signs you out on your other devices.",
+    "ar": "تغييرها يسجّل خروجك من أجهزتك الأخرى."
+  },
+  "profile.personal_appearance": {
+    "en": "Personal appearance",
+    "ar": "المظهر الشخصي"
+  },
+  "profile.personal_info": {
+    "en": "Personal information",
+    "ar": "المعلومات الشخصية"
+  },
+  "profile.saved": {
+    "en": "Profile saved.",
+    "ar": "تم حفظ الملف الشخصي."
+  },
+  "profile.security": {
+    "en": "Security",
+    "ar": "الأمان"
+  },
+  "profile.summary.accent": {
+    "en": "{value} accent",
+    "ar": "لون مميز {value}"
+  },
+  "profile.summary.glass": {
+    "en": "{value} surfaces",
+    "ar": "أسطح {value}"
+  },
+  "profile.summary.theme": {
+    "en": "{value} theme",
+    "ar": "سمة {value}"
+  },
+  "profile.title": {
+    "en": "My profile",
+    "ar": "ملفي الشخصي"
+  },
+  "reviews.col.author": {
+    "en": "Author",
+    "ar": "الكاتب"
+  },
+  "reviews.col.product": {
+    "en": "Product",
+    "ar": "المنتج"
+  },
+  "reviews.col.rating": {
+    "en": "Rating",
+    "ar": "التقييم"
+  },
+  "reviews.col.review": {
+    "en": "Review",
+    "ar": "المراجعة"
+  },
+  "reviews.col.shown": {
+    "en": "Shown",
+    "ar": "معروض"
+  },
+  "reviews.description": {
+    "en": "Turn a review off to hide it from the storefront.",
+    "ar": "أوقف عرض أي تقييم لإخفائه من المتجر."
+  },
+  "reviews.empty": {
+    "en": "No reviews yet",
+    "ar": "لا توجد تقييمات بعد"
+  },
+  "reviews.hidden_only": {
+    "en": "Hidden only",
+    "ar": "المخفية فقط"
+  },
+  "reviews.rating_aria": {
+    "en": "{rating} out of 5",
+    "ar": "{rating} من 5"
+  },
+  "reviews.show_toggle": {
+    "en": "Show review {id}",
+    "ar": "عرض التقييم {id}"
+  },
+  "reviews.title": {
+    "en": "Reviews",
+    "ar": "التقييمات"
+  },
+  "reviews.verified": {
+    "en": "Verified",
+    "ar": "موثّق"
+  },
+  "roles.active_hint": {
+    "en": "Inactive roles grant no permissions.",
+    "ar": "الأدوار غير النشطة لا تمنح أي صلاحيات."
+  },
+  "roles.badge.cms": {
+    "en": "CMS",
+    "ar": "لوحة الإدارة"
+  },
+  "roles.badge.storefront": {
+    "en": "Storefront",
+    "ar": "المتجر"
+  },
+  "roles.badge.system": {
+    "en": "System",
+    "ar": "نظام"
+  },
+  "roles.col.task": {
+    "en": "Permission task",
+    "ar": "مهمة الصلاحية"
+  },
+  "roles.description": {
+    "en": "Choose a role, tick what it may view, create, update or delete, then save. Changes apply immediately.",
+    "ar": "اختر دورًا، وحدّد ما يمكنه عرضه أو إنشاؤه أو تحديثه أو حذفه، ثم احفظ. تُطبَّق التغييرات فورًا."
+  },
+  "roles.discard": {
+    "en": "Discard",
+    "ar": "تجاهل"
+  },
+  "roles.edit_title": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "roles.flag.create": {
+    "en": "Create",
+    "ar": "إنشاء"
+  },
+  "roles.flag.delete": {
+    "en": "Delete",
+    "ar": "حذف"
+  },
+  "roles.flag.update": {
+    "en": "Update",
+    "ar": "تحديث"
+  },
+  "roles.flag.view": {
+    "en": "View",
+    "ar": "عرض"
+  },
+  "roles.flag_aria": {
+    "en": "{action} {task}",
+    "ar": "{action} {task}"
+  },
+  "roles.list_title": {
+    "en": "Roles",
+    "ar": "الأدوار"
+  },
+  "roles.load_more": {
+    "en": "Load more roles",
+    "ar": "تحميل المزيد من الأدوار"
+  },
+  "roles.loading": {
+    "en": "Loading…",
+    "ar": "جارٍ التحميل…"
+  },
+  "roles.new_name": {
+    "en": "New role name",
+    "ar": "اسم الدور الجديد"
+  },
+  "roles.new_placeholder": {
+    "en": "New role, e.g. Catalog Manager",
+    "ar": "دور جديد، مثل مدير الكتالوج"
+  },
+  "roles.permissions_title": {
+    "en": "{role} · permissions",
+    "ar": "{role} · الصلاحيات"
+  },
+  "roles.save": {
+    "en": "Save role",
+    "ar": "حفظ الدور"
+  },
+  "roles.save_permissions": {
+    "en": "Save permissions",
+    "ar": "حفظ الصلاحيات"
+  },
+  "roles.storefront_hint": {
+    "en": "For shopper accounts (storefront permissions) rather than CMS staff.",
+    "ar": "لحسابات المتسوقين (صلاحيات المتجر) بدلًا من موظفي لوحة الإدارة."
+  },
+  "roles.storefront_role": {
+    "en": "Storefront role",
+    "ar": "دور المتجر"
+  },
+  "roles.super_admin_locked": {
+    "en": "Super Admin is a protected system role: only its description can change.",
+    "ar": "المدير العام دور نظام محمي: يمكن تغيير وصفه فقط."
+  },
+  "roles.system_full_access": {
+    "en": "System role · always full access",
+    "ar": "دور نظام · وصول كامل دائمًا"
+  },
+  "roles.title": {
+    "en": "Roles & permissions",
+    "ar": "الأدوار والصلاحيات"
+  },
+  "shell.admin_console": {
+    "en": "Admin console",
+    "ar": "لوحة الإدارة"
+  },
+  "shell.close_menu": {
+    "en": "Close menu",
+    "ar": "إغلاق القائمة"
+  },
+  "shell.preparing": {
+    "en": "Preparing your console",
+    "ar": "جارٍ تجهيز لوحة التحكم"
+  },
+  "shell.redirect_sign_in": {
+    "en": "Taking you to sign in",
+    "ar": "جارٍ تحويلك إلى تسجيل الدخول"
+  },
+  "site_settings.description": {
+    "en": "Promo text, contact details, social links and delivery charges.",
+    "ar": "النص الترويجي وبيانات التواصل وروابط التواصل الاجتماعي ورسوم التوصيل."
+  },
+  "site_settings.hint.free_shipping_threshold": {
+    "en": "Orders at or above this amount ship free. Leave empty for none.",
+    "ar": "الطلبات بهذا المبلغ أو أكثر تُشحن مجانًا. اتركه فارغًا لعدم التطبيق."
+  },
+  "site_settings.hint.home2_promo_slides": {
+    "en": "JSON list of hero slides.",
+    "ar": "قائمة JSON بشرائح الواجهة."
+  },
+  "site_settings.hint.promo_banner_text": {
+    "en": "The thin line above the storefront header.",
+    "ar": "السطر الرفيع أعلى ترويسة المتجر."
+  },
+  "site_settings.hint.shipping_fee": {
+    "en": "KWD charged per order. 0 = free delivery.",
+    "ar": "المبلغ بالدينار الكويتي لكل طلب. 0 = توصيل مجاني."
+  },
+  "site_settings.key.contact_email": {
+    "en": "Contact email",
+    "ar": "بريد التواصل"
+  },
+  "site_settings.key.contact_phone": {
+    "en": "Contact phone",
+    "ar": "هاتف التواصل"
+  },
+  "site_settings.key.facebook_url": {
+    "en": "Facebook url",
+    "ar": "رابط فيسبوك"
+  },
+  "site_settings.key.free_shipping_threshold": {
+    "en": "Free shipping threshold",
+    "ar": "حد الشحن المجاني"
+  },
+  "site_settings.key.home2_promo_slides": {
+    "en": "Home2 promo slides",
+    "ar": "شرائح العروض للصفحة الرئيسية 2"
+  },
+  "site_settings.key.instagram_url": {
+    "en": "Instagram url",
+    "ar": "رابط إنستغرام"
+  },
+  "site_settings.key.promo_banner_text": {
+    "en": "Promo banner text",
+    "ar": "نص الشريط الترويجي"
+  },
+  "site_settings.key.shipping_fee": {
+    "en": "Shipping fee",
+    "ar": "رسوم الشحن"
+  },
+  "site_settings.key.whatsapp_number": {
+    "en": "Whatsapp number",
+    "ar": "رقم واتساب"
+  },
+  "site_settings.key.x_url": {
+    "en": "X url",
+    "ar": "رابط X"
+  },
+  "site_settings.key.youtube_url": {
+    "en": "Youtube url",
+    "ar": "رابط يوتيوب"
+  },
+  "site_settings.save": {
+    "en": "Save settings",
+    "ar": "حفظ الإعدادات"
+  },
+  "site_settings.title": {
+    "en": "Site settings",
+    "ar": "إعدادات الموقع"
+  },
+  "status.accepted": {
+    "en": "Accepted",
+    "ar": "مقبول"
+  },
+  "status.active": {
+    "en": "Active",
+    "ar": "نشط"
+  },
+  "status.approved": {
+    "en": "Approved",
+    "ar": "معتمد"
+  },
+  "status.cancelled": {
+    "en": "Cancelled",
+    "ar": "ملغى"
+  },
+  "status.delivered": {
+    "en": "Delivered",
+    "ar": "تم التوصيل"
+  },
+  "status.dispatched": {
+    "en": "Dispatched",
+    "ar": "تم الإرسال"
+  },
+  "status.failed": {
+    "en": "Failed",
+    "ar": "فشل"
+  },
+  "status.in_progress": {
+    "en": "In progress",
+    "ar": "قيد المعالجة"
+  },
+  "status.in_transit": {
+    "en": "In transit",
+    "ar": "في الطريق"
+  },
+  "status.new": {
+    "en": "New",
+    "ar": "جديد"
+  },
+  "status.out_for_delivery": {
+    "en": "Out for delivery",
+    "ar": "خرج للتوصيل"
+  },
+  "status.paid": {
+    "en": "Paid",
+    "ar": "مدفوع"
+  },
+  "status.pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  "status.processing": {
+    "en": "Processing",
+    "ar": "قيد التجهيز"
+  },
+  "status.refunded": {
+    "en": "Refunded",
+    "ar": "مسترد"
+  },
+  "status.rejected": {
+    "en": "Rejected",
+    "ar": "مرفوض"
+  },
+  "status.resolved": {
+    "en": "Resolved",
+    "ar": "تم الحل"
+  },
+  "status.return_requested": {
+    "en": "Return requested",
+    "ar": "طُلب الإرجاع"
+  },
+  "status.returned": {
+    "en": "Returned",
+    "ar": "مُرتجع"
+  },
+  "status.shipped": {
+    "en": "Shipped",
+    "ar": "تم الشحن"
+  },
+  "status.spam": {
+    "en": "Spam",
+    "ar": "رسائل مزعجة"
+  },
+  "topbar.alerts.aria": {
+    "en": "Alerts",
+    "ar": "التنبيهات"
+  },
+  "topbar.alerts.aria_count": {
+    "en": "Alerts ({count})",
+    "ar": "التنبيهات ({count})"
+  },
+  "topbar.alerts.empty": {
+    "en": "No alerts available.",
+    "ar": "لا توجد تنبيهات."
+  },
+  "topbar.alerts.low_stock": {
+    "en": "Sizes low on stock",
+    "ar": "أحجام منخفضة المخزون"
+  },
+  "topbar.alerts.new_inquiries": {
+    "en": "New inquiries",
+    "ar": "استفسارات جديدة"
+  },
+  "topbar.alerts.pending_orders": {
+    "en": "Orders awaiting action",
+    "ar": "طلبات بانتظار الإجراء"
+  },
+  "topbar.alerts.pending_reviews": {
+    "en": "Reviews to moderate",
+    "ar": "تقييمات بانتظار المراجعة"
+  },
+  "topbar.alerts.title": {
+    "en": "Needs attention",
+    "ar": "تحتاج إلى متابعة"
+  },
+  "topbar.language": {
+    "en": "Language",
+    "ar": "اللغة"
+  },
+  "topbar.language_current": {
+    "en": "Language: {name}",
+    "ar": "اللغة: {name}"
+  },
+  "topbar.last_days": {
+    "en": "Last {days} days",
+    "ar": "آخر {days} يومًا"
+  },
+  "topbar.menu": {
+    "en": "Menu",
+    "ar": "القائمة"
+  },
+  "topbar.period": {
+    "en": "Dashboard period",
+    "ar": "فترة لوحة التحكم"
+  },
+  "topbar.search.customers": {
+    "en": "Customers",
+    "ar": "العملاء"
+  },
+  "topbar.search.label": {
+    "en": "Search orders, products, customers",
+    "ar": "ابحث في الطلبات والمنتجات والعملاء"
+  },
+  "topbar.search.no_results": {
+    "en": "Nothing matches “{query}”.",
+    "ar": "لا توجد نتائج مطابقة لـ «{query}»."
+  },
+  "topbar.search.orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "topbar.search.placeholder": {
+    "en": "Search orders, products, customers…",
+    "ar": "ابحث في الطلبات والمنتجات والعملاء…"
+  },
+  "topbar.search.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "topbar.search.searching": {
+    "en": "Searching…",
+    "ar": "جارٍ البحث…"
+  },
+  "topbar.search.sku": {
+    "en": "SKU {sku}",
+    "ar": "رمز المنتج {sku}"
+  },
+  "topbar.stat.low_stock": {
+    "en": "Low stock",
+    "ar": "مخزون منخفض"
+  },
+  "topbar.stat.orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "topbar.stat.pending": {
+    "en": "Pending",
+    "ar": "قيد الانتظار"
+  },
+  "topbar.user.appearance": {
+    "en": "Appearance",
+    "ar": "المظهر"
+  },
+  "topbar.user.change_password": {
+    "en": "Change password",
+    "ar": "تغيير كلمة المرور"
+  },
+  "topbar.user.no_role": {
+    "en": "No role",
+    "ar": "بدون دور"
+  },
+  "topbar.user.profile": {
+    "en": "My profile",
+    "ar": "ملفي الشخصي"
+  },
+  "topbar.user.sign_out": {
+    "en": "Sign out",
+    "ar": "تسجيل الخروج"
+  },
+  "topbar.user.staff": {
+    "en": "Staff",
+    "ar": "موظف"
+  },
+  "topbar.user.storefront": {
+    "en": "Storefront",
+    "ar": "المتجر"
+  },
+  "translations.all_groups": {
+    "en": "All groups",
+    "ar": "كل المجموعات"
+  },
+  "translations.col.default": {
+    "en": "Default",
+    "ar": "الافتراضية"
+  },
+  "translations.col.direction": {
+    "en": "Direction",
+    "ar": "الاتجاه"
+  },
+  "translations.col.key": {
+    "en": "Key",
+    "ar": "المفتاح"
+  },
+  "translations.col.language": {
+    "en": "Language",
+    "ar": "اللغة"
+  },
+  "translations.col.progress": {
+    "en": "Translated",
+    "ar": "نسبة الترجمة"
+  },
+  "translations.col.source": {
+    "en": "Source",
+    "ar": "النص المصدر"
+  },
+  "translations.col.source_in": {
+    "en": "Source ({language})",
+    "ar": "النص المصدر ({language})"
+  },
+  "translations.col.translation_in": {
+    "en": "Translation ({language})",
+    "ar": "الترجمة ({language})"
+  },
+  "translations.copy_source": {
+    "en": "Copy source",
+    "ar": "نسخ النص المصدر"
+  },
+  "translations.default_badge": {
+    "en": "Default",
+    "ar": "افتراضية"
+  },
+  "translations.default_hint": {
+    "en": "You are editing the default language: it is the source text for every other language.",
+    "ar": "أنت تعدّل اللغة الافتراضية: فهي النص المصدر لكل اللغات الأخرى."
+  },
+  "translations.description": {
+    "en": "Choose the languages of the shop and translate the storefront, the admin panel, your catalogue and your pages.",
+    "ar": "اختر لغات المتجر وترجم واجهة المتجر ولوحة الإدارة والكتالوج والصفحات."
+  },
+  "translations.direction.ltr": {
+    "en": "Left to right (LTR)",
+    "ar": "من اليسار إلى اليمين (LTR)"
+  },
+  "translations.direction.ltr_short": {
+    "en": "LTR",
+    "ar": "LTR"
+  },
+  "translations.direction.rtl": {
+    "en": "Right to left (RTL)",
+    "ar": "من اليمين إلى اليسار (RTL)"
+  },
+  "translations.direction.rtl_short": {
+    "en": "RTL",
+    "ar": "RTL"
+  },
+  "translations.discard_confirm": {
+    "en": "Discard {count} unsaved changes?",
+    "ar": "هل تريد تجاهل {count} من التغييرات غير المحفوظة؟"
+  },
+  "translations.empty": {
+    "en": "No keys match",
+    "ar": "لا توجد مفاتيح مطابقة"
+  },
+  "translations.empty_missing": {
+    "en": "Everything is translated",
+    "ar": "تمت ترجمة كل شيء"
+  },
+  "translations.export_button": {
+    "en": "Export JSON",
+    "ar": "تصدير JSON"
+  },
+  "translations.export_failed": {
+    "en": "The export failed.",
+    "ar": "تعذّر التصدير."
+  },
+  "translations.exporting": {
+    "en": "Exporting…",
+    "ar": "جارٍ التصدير…"
+  },
+  "translations.generated_hint": {
+    "en": "These keys come from your catalogue and pages; the source text is edited on the record itself.",
+    "ar": "هذه المفاتيح مأخوذة من الكتالوج والصفحات؛ ويُعدَّل النص المصدر من السجل نفسه."
+  },
+  "translations.group": {
+    "en": "Group",
+    "ar": "المجموعة"
+  },
+  "translations.import.empty": {
+    "en": "No text values were found in this file for {language}.",
+    "ar": "لم يتم العثور على نصوص في هذا الملف للغة {language}."
+  },
+  "translations.import.failed": {
+    "en": "The import failed.",
+    "ar": "تعذّر الاستيراد."
+  },
+  "translations.import.file": {
+    "en": "JSON file",
+    "ar": "ملف JSON"
+  },
+  "translations.import.formats": {
+    "en": "A flat { \"key\": \"value\" } file (as exported), nested objects, or the key catalogue { \"key\": { \"en\": …, \"ar\": … } }.",
+    "ar": "ملف مسطّح بالشكل { \"key\": \"value\" } (كما في التصدير)، أو كائنات متداخلة، أو كتالوج المفاتيح { \"key\": { \"en\": …, \"ar\": … } }."
+  },
+  "translations.import.invalid": {
+    "en": "This is not a valid JSON object of keys and values.",
+    "ar": "هذا ليس كائن JSON صالحًا من المفاتيح والقيم."
+  },
+  "translations.import.overwrite": {
+    "en": "Overwrite existing translations",
+    "ar": "استبدال الترجمات الحالية"
+  },
+  "translations.import.overwrite_hint": {
+    "en": "Off: only missing keys are filled and existing values are kept.",
+    "ar": "عند الإيقاف: تُملأ المفاتيح الناقصة فقط وتُحفظ القيم الحالية."
+  },
+  "translations.import.ready": {
+    "en": "{file}: {count} keys ready to import.",
+    "ar": "{file}: {count} مفتاحًا جاهزًا للاستيراد."
+  },
+  "translations.import.result": {
+    "en": "Import finished: {created} added, {updated} updated, {skipped} skipped.",
+    "ar": "اكتمل الاستيراد: أُضيف {created}، وحُدّث {updated}، وتم تخطي {skipped}."
+  },
+  "translations.import.submit": {
+    "en": "Import {count} keys",
+    "ar": "استيراد {count} مفتاحًا"
+  },
+  "translations.import.title": {
+    "en": "Import translations",
+    "ar": "استيراد الترجمات"
+  },
+  "translations.import.too_many": {
+    "en": "The file has {count} keys; import at most {max} at a time.",
+    "ar": "يحتوي الملف على {count} مفتاحًا؛ يمكنك استيراد {max} كحد أقصى في كل مرة."
+  },
+  "translations.import_button": {
+    "en": "Import JSON",
+    "ar": "استيراد JSON"
+  },
+  "translations.keys_count": {
+    "en": "{count} keys",
+    "ar": "{count} مفتاحًا"
+  },
+  "translations.language.active_hint": {
+    "en": "Visitors can choose it.",
+    "ar": "يمكن للزوار اختيارها."
+  },
+  "translations.language.add": {
+    "en": "+ Add language",
+    "ar": "+ إضافة لغة"
+  },
+  "translations.language.code_hint": {
+    "en": "ISO code such as en, ar or pt-BR. It can't be changed later.",
+    "ar": "رمز ISO مثل en أو ar أو pt-BR. لا يمكن تغييره لاحقًا."
+  },
+  "translations.language.code_invalid": {
+    "en": "Use a language code like en, ar, fr or pt-BR.",
+    "ar": "استخدم رمز لغة مثل en أو ar أو fr أو pt-BR."
+  },
+  "translations.language.code_locked": {
+    "en": "The code can't be changed after the language is created.",
+    "ar": "لا يمكن تغيير الرمز بعد إنشاء اللغة."
+  },
+  "translations.language.confirm_delete": {
+    "en": "Delete with its translations",
+    "ar": "الحذف مع ترجماتها"
+  },
+  "translations.language.create": {
+    "en": "Add language",
+    "ar": "إضافة اللغة"
+  },
+  "translations.language.default": {
+    "en": "Default language",
+    "ar": "اللغة الافتراضية"
+  },
+  "translations.language.default_active": {
+    "en": "The default language must be active.",
+    "ar": "يجب أن تكون اللغة الافتراضية نشطة."
+  },
+  "translations.language.default_hint": {
+    "en": "Source text for every other language. Only one can be default.",
+    "ar": "النص المصدر لكل اللغات الأخرى. يمكن أن تكون لغة واحدة فقط افتراضية."
+  },
+  "translations.language.default_no_delete": {
+    "en": "The default language can't be deleted.",
+    "ar": "لا يمكن حذف اللغة الافتراضية."
+  },
+  "translations.language.direction": {
+    "en": "Text direction",
+    "ar": "اتجاه النص"
+  },
+  "translations.language.display_order": {
+    "en": "Display order",
+    "ar": "ترتيب العرض"
+  },
+  "translations.language.name": {
+    "en": "Name (in English)",
+    "ar": "الاسم (بالإنجليزية)"
+  },
+  "translations.language.native_hint": {
+    "en": "Shown in the language menus.",
+    "ar": "يظهر في قوائم اللغات."
+  },
+  "translations.language.native_name": {
+    "en": "Native name",
+    "ar": "الاسم باللغة نفسها"
+  },
+  "translations.language.new": {
+    "en": "New language",
+    "ar": "لغة جديدة"
+  },
+  "translations.language_select": {
+    "en": "Language",
+    "ar": "اللغة"
+  },
+  "translations.languages_empty": {
+    "en": "No languages yet",
+    "ar": "لا توجد لغات بعد"
+  },
+  "translations.languages_note": {
+    "en": "Visitors see active languages in the language menu. Deleting a language also deletes its translations.",
+    "ar": "يرى الزوار اللغات النشطة في قائمة اللغات. حذف لغة يحذف ترجماتها أيضًا."
+  },
+  "translations.languages_tab": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "translations.languages_title": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "translations.missing_badge": {
+    "en": "Missing",
+    "ar": "ناقصة"
+  },
+  "translations.missing_placeholder": {
+    "en": "Missing — type the translation",
+    "ar": "ناقصة — اكتب الترجمة"
+  },
+  "translations.namespace_select": {
+    "en": "Area",
+    "ar": "القسم"
+  },
+  "translations.no_access": {
+    "en": "No access",
+    "ar": "لا تملك صلاحية الوصول"
+  },
+  "translations.no_access_desc": {
+    "en": "You need the Languages & Translations permission to use this screen.",
+    "ar": "تحتاج إلى صلاحية اللغات والترجمات لاستخدام هذه الشاشة."
+  },
+  "translations.no_languages": {
+    "en": "Add a second language to start translating.",
+    "ar": "أضف لغة ثانية لبدء الترجمة."
+  },
+  "translations.pick": {
+    "en": "Choose a language and an area to start.",
+    "ar": "اختر لغة وقسمًا للبدء."
+  },
+  "translations.placeholder_missing": {
+    "en": "Missing placeholder: {names}",
+    "ar": "عنصر نائب مفقود: {names}"
+  },
+  "translations.placeholders_hint": {
+    "en": "Keep:",
+    "ar": "احتفظ بـ:"
+  },
+  "translations.progress_aria": {
+    "en": "{namespace}: {translated} of {total} translated",
+    "ar": "{namespace}: تمت ترجمة {translated} من {total}"
+  },
+  "translations.save_count": {
+    "en": "Save changes ({count})",
+    "ar": "حفظ التغييرات ({count})"
+  },
+  "translations.save_failed": {
+    "en": "The translations could not be saved.",
+    "ar": "تعذّر حفظ الترجمات."
+  },
+  "translations.saved": {
+    "en": "Saved: {created} added, {updated} updated, {deleted} removed.",
+    "ar": "تم الحفظ: أُضيف {created}، وحُدّث {updated}، وأُزيل {deleted}."
+  },
+  "translations.search_placeholder": {
+    "en": "Search keys, source or translation…",
+    "ar": "ابحث في المفاتيح أو النص المصدر أو الترجمة…"
+  },
+  "translations.source_empty": {
+    "en": "(empty)",
+    "ar": "(فارغ)"
+  },
+  "translations.status.all": {
+    "en": "All",
+    "ar": "الكل"
+  },
+  "translations.status.missing": {
+    "en": "Missing",
+    "ar": "الناقصة"
+  },
+  "translations.status.missing_count": {
+    "en": "Missing ({count})",
+    "ar": "الناقصة ({count})"
+  },
+  "translations.status.translated": {
+    "en": "Translated",
+    "ar": "المترجمة"
+  },
+  "translations.status_filter": {
+    "en": "Status",
+    "ar": "الحالة"
+  },
+  "translations.tabs": {
+    "en": "Sections",
+    "ar": "الأقسام"
+  },
+  "translations.title": {
+    "en": "Languages & Translations",
+    "ar": "اللغات والترجمات"
+  },
+  "translations.translations_tab": {
+    "en": "Translations",
+    "ar": "الترجمات"
+  },
+  "translations.unsaved_badge": {
+    "en": "Unsaved",
+    "ar": "غير محفوظ"
+  },
+  "translations.unsaved_leave": {
+    "en": "You have unsaved translations. Leave without saving?",
+    "ar": "لديك ترجمات غير محفوظة. هل تريد المغادرة دون حفظ؟"
+  },
+  "translations.value_aria": {
+    "en": "Translation of {key}",
+    "ar": "ترجمة {key}"
+  },
+  "users.active_hint": {
+    "en": "Inactive users can't sign in.",
+    "ar": "لا يمكن للمستخدمين غير النشطين تسجيل الدخول."
+  },
+  "users.active_toggle": {
+    "en": "Active: {email}",
+    "ar": "نشط: {email}"
+  },
+  "users.add": {
+    "en": "Add user",
+    "ar": "إضافة مستخدم"
+  },
+  "users.adding": {
+    "en": "Adding…",
+    "ar": "جارٍ الإضافة…"
+  },
+  "users.choose": {
+    "en": "Choose…",
+    "ar": "اختر…"
+  },
+  "users.col.last_sign_in": {
+    "en": "Last sign in",
+    "ar": "آخر تسجيل دخول"
+  },
+  "users.col.user": {
+    "en": "User",
+    "ar": "المستخدم"
+  },
+  "users.confirm": {
+    "en": "Confirm",
+    "ar": "تأكيد"
+  },
+  "users.description": {
+    "en": "Staff and customer accounts. Each user has one role.",
+    "ar": "حسابات الموظفين والعملاء. لكل مستخدم دور واحد."
+  },
+  "users.edit_title": {
+    "en": "Edit {name}",
+    "ar": "تعديل {name}"
+  },
+  "users.error.password_length": {
+    "en": "A new password needs at least {min} characters.",
+    "ar": "يجب أن تتكون كلمة المرور الجديدة من {min} أحرف على الأقل."
+  },
+  "users.new_password": {
+    "en": "New password",
+    "ar": "كلمة المرور الجديدة"
+  },
+  "users.new_password_hint": {
+    "en": "Leave blank to keep the current password. Changing it signs the user out everywhere.",
+    "ar": "اتركها فارغة للإبقاء على كلمة المرور الحالية. تغييرها يسجّل خروج المستخدم من جميع الأجهزة."
+  },
+  "users.no_role": {
+    "en": "No role",
+    "ar": "بدون دور"
+  },
+  "users.password": {
+    "en": "Password",
+    "ar": "كلمة المرور"
+  },
+  "users.role": {
+    "en": "Role",
+    "ar": "الدور"
+  },
+  "users.role_for": {
+    "en": "Role for {email}",
+    "ar": "دور {email}"
+  },
+  "users.save": {
+    "en": "Save user",
+    "ar": "حفظ المستخدم"
+  },
+  "users.sign_out": {
+    "en": "Sign out",
+    "ar": "تسجيل الخروج"
+  },
+  "users.title": {
+    "en": "Users",
+    "ar": "المستخدمون"
+  }
+}

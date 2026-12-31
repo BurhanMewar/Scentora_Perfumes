@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
+import { useAdminT } from "@/components/admin/i18n";
 import { CheckField, Drawer, categoryTree, FormGrid, RowEditButton, SelectField, TextArea, TextField, blankToNull, blankToUndefined, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
@@ -24,6 +25,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CatalogQuery, Category, CategoryInput } from "@/types/models";
 
 function CategoryDrawer({ category, onClose }: { category: Category | null; onClose: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { isCreating, isUpdating, updateError } = useAppSelector(selectCategoryState);
   const lookup = useAppSelector(selectCategoryLookup);
@@ -47,7 +49,7 @@ function CategoryDrawer({ category, onClose }: { category: Category | null; onCl
 
   async function submit() {
     setError(null);
-    if (form.image_url && !isImageUrl(form.image_url)) return setError("Image must be an https:// URL or a site path like /images/…");
+    if (form.image_url && !isImageUrl(form.image_url)) return setError(t("categories.error.image_url", "Image must be an https:// URL or a site path like /images/…"));
     const base = {
       name: form.name.trim(),
       description: form.description.trim(),
@@ -72,32 +74,32 @@ function CategoryDrawer({ category, onClose }: { category: Category | null; onCl
   return (
     <Drawer
       open
-      eyebrow="Catalog"
-      title={isNew ? "New category" : `Edit ${category.name}`}
+      eyebrow={t("nav.task.catalog", "Catalog")}
+      title={isNew ? t("categories.new_title", "New category") : t("common.edit_name", "Edit {name}", { name: category.name })}
       onClose={onClose}
       onSubmit={submit}
-      submitLabel={isNew ? "Create category" : "Save changes"}
+      submitLabel={isNew ? t("categories.create_button", "Create category") : t("common.save_changes", "Save changes")}
       isSubmitting={isCreating || isUpdating}
       submitDisabled={!form.name.trim()}
       error={error ?? updateError}
     >
       <FormGrid>
-        <TextField label="Name" required value={form.name} onChange={(v) => set({ name: v, ...(isNew ? { slug: slugify(v) } : {}) })} />
-        <TextField label="Slug" value={form.slug} onChange={(v) => set({ slug: v })} hint={`/shop/${form.slug || "…"}`} />
+        <TextField label={t("common.name", "Name")} required value={form.name} onChange={(v) => set({ name: v, ...(isNew ? { slug: slugify(v) } : {}) })} />
+        <TextField label={t("common.slug", "Slug")} value={form.slug} onChange={(v) => set({ slug: v })} hint={`/shop/${form.slug || "…"}`} />
       </FormGrid>
       <SelectField
-        label="Parent category"
+        label={t("categories.parent", "Parent category")}
         value={form.parent_category_id}
         onChange={(v) => set({ parent_category_id: v })}
         options={categoryTree(parents)}
-        placeholder="None (top level)"
+        placeholder={t("categories.parent_none", "None (top level)")}
       />
-      <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <ImageUploadField label="Image" value={form.image_url} onChange={(v) => set({ image_url: v })} />
+      <TextArea label={t("common.description", "Description")} value={form.description} onChange={(v) => set({ description: v })} rows={3} />
+      <ImageUploadField label={t("common.image", "Image")} value={form.image_url} onChange={(v) => set({ image_url: v })} />
       <FormGrid>
-        <TextField label="Display order" type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
+        <TextField label={t("common.display_order", "Display order")} type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
         <div className="pt-5">
-          <CheckField label="Active" checked={form.is_active} onChange={(v) => set({ is_active: v })} />
+          <CheckField label={t("common.active", "Active")} checked={form.is_active} onChange={(v) => set({ is_active: v })} />
         </div>
       </FormGrid>
     </Drawer>
@@ -105,6 +107,7 @@ function CategoryDrawer({ category, onClose }: { category: Category | null; onCl
 }
 
 export default function CategoriesPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { items, meta, isLoading, error, updateError } = useAppSelector(selectCategoryState);
   const lookup = useAppSelector(selectCategoryLookup);
@@ -118,20 +121,20 @@ export default function CategoriesPage() {
   }, [dispatch]);
 
   const columns: Column<Category>[] = [
-    { key: "name", header: "Category", render: (c) => <span className="font-medium">{c.name}</span> },
-    { key: "slug", header: "Slug", render: (c) => <code className="text-xs text-[#5E5A52]">/shop/{c.slug}</code> },
-    { key: "parent", header: "Parent", render: (c) => (c.parent_category_id ? nameOf.get(c.parent_category_id) ?? "—" : "Top level") },
-    { key: "count", header: "Products", render: (c) => c.product_count },
-    { key: "order", header: "Order", render: (c) => c.display_order },
+    { key: "name", header: t("categories.col.category", "Category"), render: (c) => <span className="font-medium">{c.name}</span> },
+    { key: "slug", header: t("common.slug", "Slug"), render: (c) => <code className="text-xs text-[#5E5A52]">/shop/{c.slug}</code> },
+    { key: "parent", header: t("categories.col.parent", "Parent"), render: (c) => (c.parent_category_id ? nameOf.get(c.parent_category_id) ?? "—" : t("categories.top_level", "Top level")) },
+    { key: "count", header: t("categories.col.products", "Products"), render: (c) => c.product_count },
+    { key: "order", header: t("common.order", "Order"), render: (c) => c.display_order },
     {
       key: "active",
-      header: "Active",
-      render: (c) => <Toggle label={`Active: ${c.name}`} checked={!!c.is_active} disabled={!can.update} onChange={(v) => dispatch(updateCategory({ id: c.id, input: { is_active: v } }))} />,
+      header: t("common.active", "Active"),
+      render: (c) => <Toggle label={t("common.active_toggle", "Active: {name}", { name: c.name })} checked={!!c.is_active} disabled={!can.update} onChange={(v) => dispatch(updateCategory({ id: c.id, input: { is_active: v } }))} />,
     },
     {
       key: "x",
       header: "",
-      className: "text-right whitespace-nowrap",
+      className: "text-end whitespace-nowrap",
       render: (c) => (
         <span className="inline-flex gap-1">
           {can.update ? <RowEditButton onClick={() => setEditing(c)} /> : null}
@@ -143,9 +146,9 @@ export default function CategoriesPage() {
 
   return (
     <ListPage
-      eyebrow="Catalog"
-      title="Categories"
-      description="Women, Men, Unisex… Categories in use by products can't be deleted."
+      eyebrow={t("nav.task.catalog", "Catalog")}
+      title={t("categories.title", "Categories")}
+      description={t("categories.description", "Women, Men, Unisex… Categories in use by products can't be deleted.")}
       rows={items}
       columns={columns}
       meta={meta}
@@ -154,7 +157,7 @@ export default function CategoriesPage() {
       search={search}
       onSearch={setSearch}
       scroll={scroll}
-      actions={can.create ? <Button onClick={() => setEditing("new")}>+ New category</Button> : null}
+      actions={can.create ? <Button onClick={() => setEditing("new")}>{t("categories.new_button", "+ New category")}</Button> : null}
     >
       {editing ? <CategoryDrawer key={editing === "new" ? "new" : editing.id} category={editing === "new" ? null : editing} onClose={() => setEditing(null)} /> : null}
     </ListPage>

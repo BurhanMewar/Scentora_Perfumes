@@ -2,6 +2,7 @@
 
 import { type DragEvent, useRef, useState } from "react";
 import { BULK_UPLOAD_MAX_FILE_MB } from "@/constants/apiConstants";
+import { useAdminT } from "@/components/admin/i18n";
 import { formatBytes, XLSX_ACCEPT } from "./constants";
 
 const MAX_BYTES = BULK_UPLOAD_MAX_FILE_MB * 1024 * 1024;
@@ -16,6 +17,7 @@ export default function DropZone({
   onFile: (file: File | null) => void;
   disabled?: boolean;
 }) {
+  const t = useAdminT();
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -23,11 +25,11 @@ export default function DropZone({
   const accept = (picked: File | undefined) => {
     if (!picked) return;
     if (!picked.name.toLowerCase().endsWith(".xlsx")) {
-      setProblem("Only .xlsx workbooks are accepted.");
+      setProblem(t("bulk_upload.drop.only_xlsx", "Only .xlsx workbooks are accepted."));
       return;
     }
     if (picked.size > MAX_BYTES) {
-      setProblem(`The file is ${formatBytes(picked.size)}; the limit is ${BULK_UPLOAD_MAX_FILE_MB} MB.`);
+      setProblem(t("bulk_upload.drop.too_big", "The file is {size}; the limit is {max} MB.", { size: formatBytes(picked.size), max: BULK_UPLOAD_MAX_FILE_MB }));
       return;
     }
     setProblem(null);
@@ -46,7 +48,7 @@ export default function DropZone({
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-disabled={disabled}
-        aria-label="Choose an .xlsx workbook to upload"
+        aria-label={t("bulk_upload.drop.aria", "Choose an .xlsx workbook to upload")}
         onClick={() => !disabled && input.current?.click()}
         onKeyDown={(e) => {
           if (!disabled && (e.key === "Enter" || e.key === " ")) {
@@ -67,8 +69,8 @@ export default function DropZone({
         <svg viewBox="0 0 24 24" className="h-8 w-8 text-[#8A6A35]" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
           <path d="M12 16V4m0 0-4 4m4-4 4 4M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <p className="text-[14px] font-medium text-[#0B0B0B]">{file ? "Drop another file to replace it" : "Drag your workbook here, or click to browse"}</p>
-        <p className="text-[12px] text-[#5E5A52]">.xlsx only · up to {BULK_UPLOAD_MAX_FILE_MB} MB</p>
+        <p className="text-[14px] font-medium text-[#0B0B0B]">{file ? t("bulk_upload.drop.replace", "Drop another file to replace it") : t("bulk_upload.drop.prompt", "Drag your workbook here, or click to browse")}</p>
+        <p className="text-[12px] text-[#5E5A52]">{t("bulk_upload.drop.limits", ".xlsx only · up to {max} MB", { max: BULK_UPLOAD_MAX_FILE_MB })}</p>
         <input
           ref={input}
           type="file"
@@ -93,12 +95,12 @@ export default function DropZone({
               XLSX
             </span>
             <div className="min-w-0">
-              <p className="truncate text-[13px] font-medium text-[#0B0B0B]">{file.name}</p>
-              <p className="text-[12px] text-[#5E5A52]">{formatBytes(file.size)}</p>
+              <p className="truncate text-[13px] font-medium text-[#0B0B0B]" dir="auto">{file.name}</p>
+              <p className="text-[12px] text-[#5E5A52]" dir="ltr">{formatBytes(file.size)}</p>
             </div>
           </div>
           <button type="button" disabled={disabled} onClick={() => onFile(null)} className="text-[12.5px] font-medium text-[#A3271B] hover:underline disabled:opacity-50">
-            Remove
+            {t("common.remove", "Remove")}
           </button>
         </div>
       ) : null}

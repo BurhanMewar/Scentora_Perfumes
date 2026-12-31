@@ -10,6 +10,7 @@
  */
 
 const ROOT = "html[data-cms-ui]";
+const AR = 'html[lang="ar"][data-cms-ui]';
 const esc = (cls: string) => `.${cls.replace(/([[\]#/:.%(),])/g, "\\$1")}`;
 
 type Rule = [classes: string[], declarations: string, variant?: "hover" | "focus" | "focus-within" | "group-hover"];
@@ -172,6 +173,13 @@ ${ROOT}[data-cms-motion="reduce"] *, ${ROOT}[data-cms-motion="reduce"] *::before
 ${ROOT} .peer:checked ~ ${esc("peer-checked:bg-[#0B0B0B]")} { background-color: var(--cms-accent-strong); }
 ${ROOT}[data-cms-theme="dark"] ${esc("bg-[#0B0B0B]")}, ${ROOT}[data-cms-theme="dark"] ${esc("bg-[#0b0b0b]")} { background-color: #F1E6D3; color: #15110C; }
 ${ROOT}[data-cms-theme="dark"] ${esc("bg-[#D9CFBC]")} { background-color: rgba(233,217,182,0.25); }
+
+/* ---------- Arabic (html lang="ar", dir="rtl"): Arabic faces, no wide letter-spacing (it breaks joined letters) */
+${AR} ${esc("font-[family-name:var(--font-cms-body)]")}, ${AR} body { font-family: var(--font-ar-sans), var(--font-cms-body), system-ui, sans-serif; }
+${AR} ${esc("font-[family-name:var(--font-cms-display)]")} { font-family: var(--font-ar-display), var(--font-cms-display), serif; }
+${AR} [class*="tracking-"]:not(.sc-loader *) { letter-spacing: 0 !important; }
+${AR} ${esc("uppercase")} { text-transform: none; }
+${AR} code, ${AR} kbd { direction: ltr; unicode-bidi: isolate; }
 
 ${fonts}
 ${remap}

@@ -1,11 +1,15 @@
+"use client";
+
+import { useT } from "@/i18n/I18nProvider";
+
 /**
- * Compact Scentora loader for in-page loading states (tables, panels, lists) on the storefront
+ * Compact Scentub loader for in-page loading states (tables, panels, lists) on the storefront
  * and in the admin: a small perfume bottle whose atomizer releases gold mist, a filling liquid,
  * a shimmering label and three pulsing drops. Pure CSS; motion stops under prefers-reduced-motion.
  * For full-screen loading use components/admin/BrandLoader.
  */
 export default function ScentLoader({
-  label = "Loading",
+  label,
   size = "md",
   className = "",
 }: {
@@ -13,6 +17,7 @@ export default function ScentLoader({
   size?: "sm" | "md";
   className?: string;
 }) {
+  const t = useT("storefront");
   const small = size === "sm";
   return (
     <div role="status" aria-live="polite" className={`sl-root flex flex-col items-center justify-center ${small ? "gap-2 py-6" : "gap-3 py-14"} ${className}`}>
@@ -40,7 +45,7 @@ export default function ScentLoader({
         </svg>
       </span>
       <span className={`flex items-center gap-2 ${small ? "text-[11px]" : "text-[12px]"} uppercase tracking-[0.28em]`}>
-        <span className="sl-label">{label}</span>
+        <span className="sl-label">{label ?? t("common.loading", "Loading")}</span>
         <span className="flex gap-1" aria-hidden="true">
           {[0, 1, 2].map((i) => (
             <span key={i} className="sl-drop h-1 w-1 rounded-full" style={{ animationDelay: `${i * 0.18}s` }} />

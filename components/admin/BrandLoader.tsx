@@ -1,10 +1,10 @@
 /**
- * Full-screen Scentora loader: a perfume bottle filling with gold, mist drifting from the atomizer,
+ * Full-screen Scentub loader: a perfume bottle filling with gold, mist drifting from the atomizer,
  * the wordmark and a shimmer bar. Used while the CMS session is being checked.
  * Animations are pure CSS and switch off under prefers-reduced-motion or the CMS "Reduce motion" preference;
  * accent and dark theme follow the admin appearance variables (--cms-accent…), with gold fallbacks.
  */
-export default function BrandLoader({ label = "Preparing your console" }: { label?: string }) {
+export default function BrandLoader({ label = "Preparing your console", subtitle = "Admin console" }: { label?: string; subtitle?: string }) {
   return (
     <div role="status" aria-live="polite" className="sc-loader relative flex flex-col items-center text-center">
       <style>{LOADER_CSS}</style>
@@ -68,8 +68,8 @@ export default function BrandLoader({ label = "Preparing your console" }: { labe
         </svg>
       </div>
 
-      <p className="mt-4 font-[family-name:var(--font-cms-display)] text-[26px] tracking-[0.42em] text-[#0B0B0B]">SCENTORA</p>
-      <p className="mt-1 text-[10px] uppercase tracking-[0.42em] text-[#8A6A35]">Admin console</p>
+      <p className="mt-4 font-[family-name:var(--font-cms-display)] text-[26px] tracking-[0.42em] text-[#0B0B0B]">SCENTUB</p>
+      <p className="mt-1 text-[10px] uppercase tracking-[0.42em] text-[#8A6A35]">{subtitle}</p>
 
       <span className="relative mt-6 block h-[2px] w-44 overflow-hidden rounded-full bg-[#EFE5D2]" aria-hidden="true">
         <span className="sc-bar absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#B08D57] to-transparent" />

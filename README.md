@@ -23,7 +23,7 @@ To learn more about Next.js, take a look at the following resources:
 
 ## API integration (NestJS + Redux Toolkit slices)
 
-The site talks to the Scentora NestJS API (`ScentoraNestJSAPI`) using the same layering as the SPB front end:
+The site talks to the Scentub NestJS API (`ScentoraNestJSAPI`) using the same layering as the SPB front end:
 
 | Layer | File(s) | Role |
 |---|---|---|

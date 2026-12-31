@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import ScentLoader from "@/components/ui/ScentLoader";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
  * Infinite-scroll footer for a list: loads the next page when the sentinel comes within `rootMargin`
@@ -13,7 +14,7 @@ export default function InfiniteLoader({
   isLoading,
   onLoadMore,
   total,
-  noun = "items",
+  noun,
   shown,
   rootMargin = "600px",
   paused = false,
@@ -30,6 +31,8 @@ export default function InfiniteLoader({
   /** Stop auto-loading (e.g. the last page failed); the "Load more" button still works. */
   paused?: boolean;
 }) {
+  const t = useT("storefront");
+  const label = noun ?? t("common.items", "items");
   const sentinel = useRef<HTMLDivElement | null>(null);
   // Keep the latest values in refs so the observer isn't torn down on every render.
   const state = useRef({ hasMore: hasMore && !paused, isLoading, onLoadMore });
@@ -65,7 +68,7 @@ export default function InfiniteLoader({
     <div className="mt-10" aria-live="polite">
       <div ref={sentinel} aria-hidden className="h-px" />
       {isLoading && shown > 0 ? (
-        <ScentLoader size="sm" label={`Loading more ${noun}`} />
+        <ScentLoader size="sm" label={t("common.loading_more", "Loading more {noun}", { noun: label })} />
       ) : hasMore ? (
         <div className="flex justify-center py-2">
           <button
@@ -73,14 +76,14 @@ export default function InfiniteLoader({
             onClick={onLoadMore}
             className="sf-btn sf-btn-secondary"
           >
-            Load more
+            {t("common.load_more", "Load more")}
           </button>
         </div>
       ) : shown > 0 ? (
         <p className="flex items-center justify-center gap-3 py-4 text-center text-[11px] uppercase tracking-[0.22em] text-[#5E5A52]">
-          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#B08D57]" aria-hidden="true" />
-          You&apos;ve seen all {total ?? shown} {noun}
-          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#B08D57]" aria-hidden="true" />
+          <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#B08D57] rtl:bg-gradient-to-l" aria-hidden="true" />
+          {t("common.seen_all", "You’ve seen all {count} {noun}", { count: total ?? shown, noun: label })}
+          <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#B08D57] rtl:bg-gradient-to-r" aria-hidden="true" />
         </p>
       ) : null}
     </div>

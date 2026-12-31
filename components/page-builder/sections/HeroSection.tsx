@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { PageSettings } from "@/types/models";
 import PerfumeSprayArt from "@/components/store/PerfumeSprayArt";
 import { undot } from "@/components/store/ui";
+import { useT } from "@/i18n/I18nProvider";
 import { link, SmartLink, str } from "./shared";
 
 const OVERLAYS: Record<string, string> = {
@@ -70,7 +71,7 @@ function HeroFrame({ image, mobileImage, alt, overlay, children }: { image: stri
     return (
       <section className="px-3 pt-3 sm:px-4 lg:px-6">
         <div className="sf-glass relative mx-auto grid max-w-[1320px] items-center gap-6 overflow-hidden rounded-[28px] px-6 py-12 sm:rounded-[36px] sm:px-10 md:grid-cols-[1.1fr_1fr] lg:max-h-[600px] lg:px-16">
-          <div className="relative z-[1] text-center md:[&_.mx-auto]:ml-0 md:[&_.justify-center]:justify-start md:text-left [&_h1]:!text-[#0B0B0B] [&_em]:!text-[#7A5A28] [&_p]:!text-[#5E5A52] [&>p:first-child]:!border-[#E2D6BF] [&>p:first-child]:!text-[#7A5A28] [&_a]:!border-[#B08D57] [&_a]:!text-[#0B0B0B]">{children}</div>
+          <div className="relative z-[1] text-center md:[&_.mx-auto]:ms-0 md:[&_.justify-center]:justify-start md:text-start [&_h1]:!text-[#0B0B0B] [&_em]:!text-[#7A5A28] [&_p]:!text-[#5E5A52] [&>p:first-child]:!border-[#E2D6BF] [&>p:first-child]:!text-[#7A5A28] [&_a]:!border-[#B08D57] [&_a]:!text-[#0B0B0B]">{children}</div>
           <PerfumeSprayArt className="mx-auto max-h-[300px] w-full max-w-[480px] lg:max-h-[440px]" />
         </div>
       </section>
@@ -111,6 +112,7 @@ interface Slide {
  */
 export default function HeroSection({ settings }: { settings: PageSettings }) {
   const dispatch = useAppDispatch();
+  const t = useT("storefront");
   const banners = useAppSelector(selectBanners);
   const bannersLoading = useAppSelector(selectBannersIsLoading);
 
@@ -130,10 +132,11 @@ export default function HeroSection({ settings }: { settings: PageSettings }) {
       key: String(b.id),
       image: b.image_url,
       mobileImage: b.mobile_image_url,
-      alt: b.title ?? "Scentora",
+      alt: b.title ?? "",
       title: b.title ?? "",
       subtitle: b.subtitle ?? "",
-      primary: { href: b.link_url || "/shop", label: b.button_text || primaryLink?.label || "Discover" },
+      // A banner without a link gets no button (nothing invented); its label falls back to the hero's, then "Discover".
+      primary: b.link_url ? { href: b.link_url, label: b.button_text || primaryLink?.label || t("catalog.discover", "Discover") } : null,
     }));
 
   if (slides.length) return <HeroSlider slides={slides} eyebrow={eyebrow} />;
@@ -204,6 +207,7 @@ const subscribeVisibility = (cb: () => void) => {
 };
 
 function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
+  const t = useT("storefront");
   const count = slides.length;
   const [state, dispatchSlide] = useReducer(sliderReducer, { index: 0, announce: "" });
   const [hovering, setHovering] = useState(false);
@@ -225,18 +229,17 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
     return () => clearInterval(timer);
   }, [paused, count, state.index]);
 
-  const label = (i: number) => `Slide ${i + 1} of ${count}: ${slides[i].title}`;
+  const label = (i: number) => t("hero.slide_announce", "Slide {index} of {total}: {title}", { index: i + 1, total: count, title: slides[i].title });
   const go = (i: number) => dispatchSlide({ type: "go", index: i, count, announce: label(((i % count) + count) % count) });
   const step = (delta: number) => go(index + delta);
 
+  // In RTL the "next" direction is to the left (keys and swipes are mirrored).
+  const isRtl = (el: Element) => getComputedStyle(el).direction === "rtl";
   function onKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      step(1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      step(-1);
-    }
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    event.preventDefault();
+    const forward = event.key === "ArrowRight" ? 1 : -1;
+    step(isRtl(event.currentTarget) ? -forward : forward);
   }
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -249,7 +252,8 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
     dragStart.current = null;
     if (Math.abs(dx) > 48) {
       dragged.current = true;
-      step(dx < 0 ? 1 : -1);
+      const forward = dx < 0 ? 1 : -1;
+      step(isRtl(event.currentTarget) ? -forward : forward);
     }
   }
 
@@ -260,7 +264,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
         id={regionId}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Featured"
+        aria-label={t("hero.carousel_label", "Featured")}
         tabIndex={0}
         onKeyDown={onKeyDown}
         onMouseEnter={() => setHovering(true)}
@@ -292,7 +296,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
                 key={slide.key}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${i + 1} of ${count}`}
+                aria-label={t("product.slide_of", "{index} of {total}", { index: i + 1, total: count })}
                 aria-hidden={!active}
                 inert={!active}
                 className={`sf-slide absolute inset-0 transition-opacity duration-700 ease-out ${active ? "z-[1] opacity-100" : "z-0 opacity-0"}`}
@@ -300,7 +304,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
                 {/* soft blurred wash of the same image for colour */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={slide.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-45 blur-2xl" />
-                <div className="absolute inset-0 overflow-hidden lg:left-[40%]">
+                <div className="absolute inset-0 overflow-hidden lg:start-[40%]">
                   <picture>
                     {slide.mobileImage ? <source media="(max-width: 767px)" srcSet={slide.mobileImage} /> : null}
                     <img
@@ -315,7 +319,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
                     />
                   </picture>
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/90 via-[#0B0B0B]/35 to-[#0B0B0B]/10 lg:bg-[linear-gradient(90deg,#17120C_0%,#17120C_38%,rgba(23,18,12,0.55)_55%,rgba(23,18,12,0)_75%)]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/90 via-[#0B0B0B]/35 to-[#0B0B0B]/10 lg:bg-[linear-gradient(90deg,#17120C_0%,#17120C_38%,rgba(23,18,12,0.55)_55%,rgba(23,18,12,0)_75%)] lg:rtl:bg-[linear-gradient(270deg,#17120C_0%,#17120C_38%,rgba(23,18,12,0.55)_55%,rgba(23,18,12,0)_75%)]" />
                 <MistLayer />
 
                 <div className="relative z-[1] flex h-full items-end px-6 pb-20 sm:px-10 lg:items-center lg:px-16 lg:pb-0">
@@ -328,7 +332,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
                     ) : (
                       <h2 className="sf-dot mt-4 font-display text-[34px] font-normal leading-[1.05] sm:text-[46px] lg:text-[56px]">{undot(slide.title)}</h2>
                     )}
-                    <div className="my-5 h-px w-16 bg-gradient-to-r from-[#E9D9B6] to-transparent" />
+                    <div className="my-5 h-px w-16 bg-gradient-to-r from-[#E9D9B6] to-transparent rtl:bg-gradient-to-l" />
                     {slide.subtitle ? <p className="max-w-md text-[15px] font-light leading-relaxed text-[#F3ECDF] sm:text-[16px]">{slide.subtitle}</p> : null}
                     {slide.primary || slide.secondary ? (
                       <div className="mt-7 flex flex-wrap gap-3">
@@ -353,13 +357,13 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
 
         {count > 1 ? (
           <div className="absolute inset-x-4 bottom-4 z-[2] flex items-center justify-between gap-3 sm:inset-x-6 sm:bottom-6 lg:inset-x-16">
-            <div className="flex items-center gap-2" role="group" aria-label="Choose slide">
+            <div className="flex items-center gap-2" role="group" aria-label={t("hero.choose_slide", "Choose slide")}>
               {slides.map((slide, i) => (
                 <button
                   key={slide.key}
                   type="button"
                   onClick={() => go(i)}
-                  aria-label={`Show slide ${i + 1}: ${slide.title}`}
+                  aria-label={t("hero.show_slide", "Show slide {index}: {title}", { index: i + 1, title: slide.title })}
                   aria-current={i === index ? "true" : undefined}
                   aria-controls={regionId}
                   className="group grid h-11 place-items-center"
@@ -368,7 +372,7 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
                     {i === index ? (
                       <span
                         key={`${state.index}-${paused}`}
-                        className={`sf-progress absolute inset-y-0 left-0 rounded-full bg-[#E9D9B6] ${paused ? "w-full" : ""}`}
+                        className={`sf-progress absolute inset-y-0 start-0 rounded-full bg-[#E9D9B6] ${paused ? "w-full" : ""}`}
                         style={{ animationDuration: `${INTERVAL_MS}ms`, animationPlayState: paused ? "paused" : "running" }}
                       />
                     ) : null}
@@ -380,16 +384,16 @@ function HeroSlider({ slides, eyebrow }: { slides: Slide[]; eyebrow: string }) {
               <button
                 type="button"
                 onClick={() => setPlaying(!autoplay)}
-                aria-label={autoplay ? "Pause slideshow" : "Play slideshow"}
+                aria-label={autoplay ? t("hero.pause", "Pause slideshow") : t("hero.play", "Play slideshow")}
                 className="grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20"
               >
                 {autoplay ? <Pause size={15} strokeWidth={1.6} /> : <Play size={15} strokeWidth={1.6} />}
               </button>
-              <button type="button" onClick={() => step(-1)} aria-label="Previous slide" aria-controls={regionId} className="hidden h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:grid">
-                <ChevronLeft size={18} strokeWidth={1.5} />
+              <button type="button" onClick={() => step(-1)} aria-label={t("hero.previous", "Previous slide")} aria-controls={regionId} className="hidden h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:grid">
+                <ChevronLeft size={18} strokeWidth={1.5} className="rtl:-scale-x-100" />
               </button>
-              <button type="button" onClick={() => step(1)} aria-label="Next slide" aria-controls={regionId} className="hidden h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:grid">
-                <ChevronRight size={18} strokeWidth={1.5} />
+              <button type="button" onClick={() => step(1)} aria-label={t("hero.next", "Next slide")} aria-controls={regionId} className="hidden h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:bg-white/20 sm:grid">
+                <ChevronRight size={18} strokeWidth={1.5} className="rtl:-scale-x-100" />
               </button>
             </div>
           </div>

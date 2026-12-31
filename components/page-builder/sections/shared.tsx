@@ -102,7 +102,10 @@ export function SectionTitle({ eyebrow, title, link: l }: { eyebrow?: string; ti
           href={l.href}
           className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#E2D6BF] bg-white/70 px-5 text-[11px] uppercase tracking-[0.22em] text-[#0B0B0B] backdrop-blur transition hover:border-[#B08D57] hover:text-[#7A5A28]"
         >
-          {l.label} <span aria-hidden="true">→</span>
+          {l.label}{" "}
+          <span aria-hidden="true" className="inline-block rtl:-scale-x-100">
+            →
+          </span>
         </SmartLink>
       ) : null}
     </div>

@@ -8,6 +8,7 @@ import StoreBreadcrumbs from "@/components/store/StoreBreadcrumbs";
 import { undot } from "@/components/store/ui";
 import { selectEngagement, subscribeNewsletter } from "@/slice/EngagementSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useT } from "@/i18n/I18nProvider";
 import type { PageSettings } from "@/types/models";
 import { defaultSectionType, settingOr } from "../catalog";
 import { richTextToHtml } from "../richtext";
@@ -77,7 +78,7 @@ export function RichTextSection({ settings }: { settings: PageSettings }) {
       {title ? <h2 className="sf-dot font-display text-[26px] font-normal leading-tight md:text-[32px]">{undot(title)}</h2> : null}
       {html ? (
         <div
-          className={`${title ? "mt-5" : ""} ${proseClass} [&_blockquote]:border-l [&_blockquote]:border-gold [&_blockquote]:pl-6 [&_blockquote]:font-display [&_blockquote]:text-[20px] ${centred ? "[&_ol]:inline-block [&_ol]:text-left [&_ul]:inline-block [&_ul]:text-left" : ""}`}
+          className={`${title ? "mt-5" : ""} ${proseClass} [&_blockquote]:border-s [&_blockquote]:border-gold [&_blockquote]:ps-6 [&_blockquote]:font-display [&_blockquote]:text-[20px] ${centred ? "[&_ol]:inline-block [&_ol]:text-start [&_ul]:inline-block [&_ul]:text-start" : ""}`}
           dangerouslySetInnerHTML={{ __html: html }}
         />
       ) : null}
@@ -95,13 +96,15 @@ export function ImageWithTextSection({ settings }: { settings: PageSettings }) {
   const body = str(settings, "body");
   return (
     <section className={`${container} ${sectionSpacing}`}>
-      <div className="sf-glass-strong grid gap-2 overflow-hidden rounded-[28px] p-2 sm:p-3 md:grid-cols-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={image || "/images/perfume-bottle.webp"}
-          alt={str(settings, "image_alt")}
-          className={`h-[260px] w-full rounded-[22px] bg-[#FBF8F2] object-cover sm:h-[360px] md:h-full md:max-h-[460px] md:min-h-[340px] ${imageRight ? "md:order-2" : ""}`}
-        />
+      <div className={`sf-glass-strong grid gap-2 overflow-hidden rounded-[28px] p-2 sm:p-3 ${image ? "md:grid-cols-2" : ""}`}>
+        {image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={image}
+            alt={str(settings, "image_alt")}
+            className={`h-[260px] w-full rounded-[22px] bg-[#FBF8F2] object-cover sm:h-[360px] md:h-full md:max-h-[460px] md:min-h-[340px] ${imageRight ? "md:order-2" : ""}`}
+          />
+        ) : null}
         <div className="flex flex-col justify-center gap-5 p-5 sm:p-8 lg:p-12">
           {str(settings, "eyebrow") ? <p className="eyebrow">{str(settings, "eyebrow")}</p> : null}
           {str(settings, "title") ? <h2 className="sf-dot font-display text-[30px] font-normal leading-tight sm:text-[36px]">{undot(str(settings, "title"))}</h2> : null}
@@ -127,6 +130,7 @@ export function ImageWithTextSection({ settings }: { settings: PageSettings }) {
 
 export function NewsletterSection({ settings }: { settings: PageSettings }) {
   const dispatch = useAppDispatch();
+  const t = useT("storefront");
   const { isSubscribing, newsletterMessage, error } = useAppSelector(selectEngagement);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
@@ -144,14 +148,14 @@ export function NewsletterSection({ settings }: { settings: PageSettings }) {
   return (
     <section className={`${container} ${sectionSpacing}`}>
       <div className="sf-glass-strong relative overflow-hidden rounded-[28px] px-5 py-12 text-center sm:px-10 sm:py-14">
-        <span aria-hidden="true" className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-[#E8B64A]/20 blur-3xl" />
-        <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -right-10 h-60 w-60 rounded-full bg-[#E9C7BE]/35 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute -start-16 -top-16 h-56 w-56 rounded-full bg-[#E8B64A]/20 blur-3xl" />
+        <span aria-hidden="true" className="pointer-events-none absolute -bottom-20 -end-10 h-60 w-60 rounded-full bg-[#E9C7BE]/35 blur-3xl" />
         <MistSparkles className="relative mx-auto mb-3 h-10 w-20" />
         {str(settings, "title") ? <h2 className="sf-dot relative font-display text-[30px] font-normal leading-tight sm:text-[36px]">{undot(str(settings, "title"))}</h2> : null}
         {body ? <p className="relative mx-auto mt-3 max-w-lg text-[14px] leading-relaxed text-[#5E5A52] sm:text-[15px]">{body}</p> : null}
-        <form onSubmit={subscribe} className="relative mx-auto mt-8 flex h-14 max-w-md items-center gap-1 rounded-full border border-[#E2D6BF] bg-white/90 p-1.5 pl-5 focus-within:border-[#B08D57]">
+        <form onSubmit={subscribe} className="relative mx-auto mt-8 flex h-14 max-w-md items-center gap-1 rounded-full border border-[#E2D6BF] bg-white/90 p-1.5 ps-5 focus-within:border-[#B08D57]">
           <label className="sr-only" htmlFor="pb-newsletter-email">
-            Email
+            {t("common.email", "Email")}
           </label>
           <input
             id="pb-newsletter-email"
@@ -159,11 +163,11 @@ export function NewsletterSection({ settings }: { settings: PageSettings }) {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder={str(settings, "placeholder") || "Your email"}
+            placeholder={str(settings, "placeholder") || t("footer.newsletter_placeholder", "Your email")}
             className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#8F8676]"
           />
           <button type="submit" disabled={isSubscribing} className="sf-btn sf-btn-primary h-11 min-h-11 px-6">
-            {str(settings, "button_label") || "Join"}
+            {str(settings, "button_label") || t("footer.newsletter_button", "Join")}
           </button>
         </form>
         {sent && newsletterMessage ? <p className="mt-3 text-[12px] text-gold-text">{newsletterMessage}</p> : null}

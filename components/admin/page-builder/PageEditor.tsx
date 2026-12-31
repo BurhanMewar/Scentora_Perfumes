@@ -7,6 +7,7 @@ import ConfirmButton from "@/components/admin/ConfirmButton";
 import { Drawer, TextArea } from "@/components/admin/form";
 import { Alert, Badge, Button, Spinner } from "@/components/admin/ui";
 import { useSetCrumb } from "@/components/admin/breadcrumbs";
+import { useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import {
   clearPageBuilderMessage,
@@ -40,12 +41,13 @@ import PreviewPanel, { type Device } from "./PreviewPanel";
 import SectionsPanel, { TEXTS_SELECTION } from "./SectionsPanel";
 import SettingsPanel from "./SettingsPanel";
 import { formatWhen, LayoutStatusBadge, liveHref } from "./status";
-import { UNSAVED_MESSAGE, useUnsavedChangesWarning } from "./useUnsavedChangesWarning";
+import { useUnsavedChangesWarning } from "./useUnsavedChangesWarning";
 
 const panel = "cms-glass flex min-h-0 flex-col overflow-hidden rounded-2xl";
 
 /** Admin › Page Builder › one page: sections (left), live preview (centre), settings (right). */
 export default function PageEditor({ pageKey }: { pageKey: string }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const can = useCan("PAGE_BUILDER");
   const canEdit = can.update;
@@ -79,13 +81,13 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
       <div className="mx-auto max-w-xl py-16">
         <Alert>{state.layoutError}</Alert>
         <Button variant="secondary" href="/admin/page-builder" className="mt-6">
-          Back to pages
+          {t("page_builder.editor.back_to_pages", "Back to pages")}
         </Button>
       </div>
     );
   }
   if (!catalog || !page || !layout || !content) {
-    return <Spinner label={isCatalogLoading || isLayoutLoading ? "Opening the page builder" : "Loading"} />;
+    return <Spinner label={isCatalogLoading || isLayoutLoading ? t("page_builder.editor.opening", "Opening the page builder") : t("common.loading", "Loading")} />;
   }
 
   const change = (next: PageContent) => {
@@ -122,7 +124,7 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
   }
 
   function restore(version: number) {
-    if (dirty && !window.confirm(`${UNSAVED_MESSAGE.replace("Leave", "Restore version " + version)}`)) return;
+    if (dirty && !window.confirm(t("page_builder.editor.restore_confirm", "You have unsaved changes on this page. Restore version {version} without saving?", { version }))) return;
     void dispatch(restorePageVersion({ key: pageKey, version })).then((r) => {
       if (restorePageVersion.fulfilled.match(r)) {
         setErrors(NO_ERRORS);
@@ -139,16 +141,16 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
   const banner = previewVersion ? (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e9d9b6] bg-[#fbf8f2] px-4 py-2 text-sm">
       <span>
-        Previewing <strong className="font-medium">version {previewVersion.version}</strong> · {formatWhen(previewVersion.published_at)}
+        {t("page_builder.editor.previewing", "Previewing")} <strong className="font-medium">{t("page_builder.editor.version_lower", "version {version}", { version: previewVersion.version })}</strong> · {formatWhen(previewVersion.published_at)}
       </span>
       <span className="flex gap-2">
         {canEdit ? (
           <Button variant="secondary" disabled={isRestoring} onClick={() => restore(previewVersion.version)}>
-            Restore into draft
+            {t("page_builder.editor.restore_into_draft", "Restore into draft")}
           </Button>
         ) : null}
         <Button variant="ghost" onClick={() => dispatch(clearPreviewVersion())}>
-          Back to draft
+          {t("page_builder.editor.back_to_draft", "Back to draft")}
         </Button>
       </span>
     </div>
@@ -159,26 +161,31 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
       {/* Top bar */}
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex min-w-0 items-center gap-3">
-          <Link href="/admin/page-builder" aria-label="All pages" className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#ece4d4] text-[#6b6458] hover:border-[#b08d57] hover:text-[#0b0b0b]">
-            <ArrowLeft size={16} />
+          <Link href="/admin/page-builder" aria-label={t("page_builder.editor.all_pages", "All pages")} className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#ece4d4] text-[#6b6458] hover:border-[#b08d57] hover:text-[#0b0b0b]">
+            <ArrowLeft size={16} className="rtl:rotate-180" />
           </Link>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="truncate font-[family-name:var(--font-cms-display)] text-[28px] leading-tight text-[#0b0b0b]">{layout.name}</h1>
               <LayoutStatusBadge publishedAt={layout.published_at} hasChanges={layout.has_unpublished_changes} dirty={dirty} />
-              {!canEdit ? <Badge>View only</Badge> : null}
+              {!canEdit ? <Badge>{t("page_builder.editor.view_only", "View only")}</Badge> : null}
             </div>
             <p className="mt-0.5 truncate text-xs text-[#8F8676]">
               <span className="font-mono">{page.route}</span>
-              {layout.published_at ? ` · Published ${formatWhen(layout.published_at)}${layout.published_by_name ? ` by ${layout.published_by_name}` : ""}` : " · Not published yet"}
-              {layout.draft_updated_at && layout.has_unpublished_changes ? ` · Draft saved ${formatWhen(layout.draft_updated_at)}` : ""}
+              {" · "}
+              {layout.published_at
+                ? layout.published_by_name
+                  ? t("page_builder.editor.published_by", "Published {when} by {name}", { when: formatWhen(layout.published_at), name: layout.published_by_name })
+                  : t("page_builder.published_when", "Published {when}", { when: formatWhen(layout.published_at) })
+                : t("page_builder.not_published", "Not published yet")}
+              {layout.draft_updated_at && layout.has_unpublished_changes ? ` · ${t("page_builder.editor.draft_saved", "Draft saved {when}", { when: formatWhen(layout.draft_updated_at) })}` : ""}
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {state.message && !dirty ? <span className="text-xs text-[#1F6B3A]">{state.message}</span> : null}
           <Button variant="ghost" onClick={() => setHistoryOpen(true)}>
-            <History size={15} /> History
+            <History size={15} /> {t("page_builder.editor.history", "History")}
           </Button>
           <a
             href={href}
@@ -186,14 +193,14 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
             rel="noopener noreferrer"
             className="inline-flex min-h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-[#5E5A52] hover:text-[#0B0B0B]"
           >
-            <ExternalLink size={15} /> View live
+            <ExternalLink size={15} className="rtl:-scale-x-100" /> {t("page_builder.editor.view_live", "View live")}
           </a>
           {canEdit ? (
             <>
               {layout.published && (layout.has_unpublished_changes || dirty) ? (
                 <ConfirmButton
-                  label="Discard draft"
-                  confirmLabel="Discard all draft changes?"
+                  label={t("page_builder.editor.discard", "Discard draft")}
+                  confirmLabel={t("page_builder.editor.discard_confirm", "Discard all draft changes?")}
                   disabled={busy}
                   onConfirm={() => {
                     setErrors(NO_ERRORS);
@@ -202,10 +209,10 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
                 />
               ) : null}
               <Button variant="secondary" disabled={!dirty || busy} onClick={() => void save()}>
-                {isSaving ? "Saving…" : dirty ? "Save draft" : "Saved"}
+                {isSaving ? t("common.saving", "Saving…") : dirty ? t("page_builder.editor.save_draft", "Save draft") : t("page_builder.editor.saved", "Saved")}
               </Button>
               <Button disabled={busy || (!dirty && !layout.has_unpublished_changes)} onClick={() => setPublishOpen(true)}>
-                {isPublishing ? "Publishing…" : "Publish"}
+                {isPublishing ? t("page_builder.editor.publishing", "Publishing…") : t("page_builder.editor.publish", "Publish")}
               </Button>
             </>
           ) : null}
@@ -214,9 +221,15 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
 
       {state.actionError || errors.general.length ? (
         <Alert>
-          <p>{issues ? `${state.actionError ?? "The page could not be saved"} — ${issues} issue${issues === 1 ? "" : "s"} marked below.` : state.actionError}</p>
+          <p>
+            {issues
+              ? issues === 1
+                ? t("page_builder.editor.issues_one", "{error} — 1 issue marked below.", { error: state.actionError ?? t("page_builder.editor.not_saved", "The page could not be saved") })
+                : t("page_builder.editor.issues_many", "{error} — {count} issues marked below.", { error: state.actionError ?? t("page_builder.editor.not_saved", "The page could not be saved"), count: issues })
+              : state.actionError}
+          </p>
           {errors.general.length ? (
-            <ul className="mt-1 list-disc pl-5 text-xs">
+            <ul className="mt-1 list-disc ps-5 text-xs">
               {errors.general.map((e) => (
                 <li key={e}>{e}</li>
               ))}
@@ -227,7 +240,7 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
 
       {/* Panels */}
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[272px_minmax(0,1fr)_minmax(320px,360px)]">
-        <aside className={`${panel} max-h-[60vh] lg:max-h-none`} aria-label="Sections">
+        <aside className={`${panel} max-h-[60vh] lg:max-h-none`} aria-label={t("page_builder.editor.sections", "Sections")}>
           <SectionsPanel
             page={page}
             catalog={catalog}
@@ -257,8 +270,8 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
           {canEdit && !previewVersion ? (
             <div className="border-t border-[#ece4d4] px-3 py-2">
               <ConfirmButton
-                label="Reset to default"
-                confirmLabel="Replace the draft with the default layout?"
+                label={t("page_builder.editor.reset_default", "Reset to default")}
+                confirmLabel={t("page_builder.editor.reset_confirm", "Replace the draft with the default layout?")}
                 disabled={busy}
                 onConfirm={() => {
                   change(structuredClone(page.default_content));
@@ -270,7 +283,7 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
           ) : null}
         </aside>
 
-        <section className={`${panel} h-[70vh] lg:h-auto`} aria-label="Preview">
+        <section className={`${panel} h-[70vh] lg:h-auto`} aria-label={t("page_builder.editor.preview", "Preview")}>
           <PreviewPanel
             pageKey={pageKey}
             content={previewContent}
@@ -282,13 +295,13 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
           />
         </section>
 
-        <aside className={`${panel} max-h-[80vh] lg:max-h-none`} aria-label="Settings">
+        <aside className={`${panel} max-h-[80vh] lg:max-h-none`} aria-label={t("page_builder.editor.settings", "Settings")}>
           {previewVersion ? (
             <div className="grid h-full place-items-center px-8 text-center">
               <div>
                 <RotateCcw size={20} className="mx-auto text-[#b08d57]" />
-                <p className="mt-3 font-[family-name:var(--font-cms-display)] text-xl">Version {previewVersion.version}</p>
-                <p className="mt-2 text-sm text-[#8F8676]">Read-only. Restore it into the draft to edit it, or go back to your draft.</p>
+                <p className="mt-3 font-[family-name:var(--font-cms-display)] text-xl">{t("page_builder.editor.version", "Version {version}", { version: previewVersion.version })}</p>
+                <p className="mt-2 text-sm text-[#8F8676]">{t("page_builder.editor.read_only", "Read-only. Restore it into the draft to edit it, or go back to your draft.")}</p>
               </div>
             </div>
           ) : (
@@ -310,18 +323,26 @@ export default function PageEditor({ pageKey }: { pageKey: string }) {
 
       <Drawer
         open={publishOpen}
-        title={`Publish ${layout.name}`}
-        eyebrow="Page builder"
+        title={t("page_builder.publish.title", "Publish {name}", { name: layout.name })}
+        eyebrow={t("nav.task.page_builder", "Page Builder")}
         onClose={() => setPublishOpen(false)}
         onSubmit={() => void publish()}
-        submitLabel={dirty ? "Save & publish" : "Publish"}
+        submitLabel={dirty ? t("page_builder.publish.save_and_publish", "Save & publish") : t("page_builder.editor.publish", "Publish")}
         isSubmitting={isPublishing || isSaving}
       >
         <p className="text-sm leading-relaxed text-[#5E5A52]">
-          The draft goes live on <span className="font-mono text-[#0b0b0b]">{page.route}</span> straight away and is kept as a new version in the history.
-          {dirty ? " Your unsaved edits are saved first." : ""}
+          {t("page_builder.publish.goes_live_on", "The draft goes live on")} <span className="font-mono text-[#0b0b0b]" dir="ltr">{page.route}</span>{" "}
+          {t("page_builder.publish.kept_as_version", "straight away and is kept as a new version in the history.")}
+          {dirty ? ` ${t("page_builder.publish.unsaved_first", "Your unsaved edits are saved first.")}` : ""}
         </p>
-        <TextArea label="Note (optional)" value={note} onChange={setNote} rows={3} placeholder="e.g. Summer hero and new best sellers row" hint={`Shown in the version history · up to ${catalog.limits.VERSION_NOTE_MAX_LENGTH} characters`} />
+        <TextArea
+          label={t("page_builder.publish.note", "Note (optional)")}
+          value={note}
+          onChange={setNote}
+          rows={3}
+          placeholder={t("page_builder.publish.note_placeholder", "e.g. Summer hero and new best sellers row")}
+          hint={t("page_builder.publish.note_hint", "Shown in the version history · up to {max} characters", { max: catalog.limits.VERSION_NOTE_MAX_LENGTH })}
+        />
       </Drawer>
     </div>
   );

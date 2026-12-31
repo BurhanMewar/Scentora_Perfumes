@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import ListPage from "@/components/admin/ListPage";
 import Toggle from "@/components/admin/Toggle";
+import { useAdminT } from "@/components/admin/i18n";
 import { CheckField, Drawer, FormGrid, ImagePreview, RowEditButton, TextArea, TextField, blankToNull, blankToUndefined, isHttpUrl, isImageUrl, slugify, toNumberOrUndefined } from "@/components/admin/form";
 import ImageUploadField from "@/components/admin/ImageUploadField";
 import { useCan } from "@/components/admin/useCan";
@@ -14,6 +15,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { Brand, BrandInput, CatalogQuery } from "@/types/models";
 
 function BrandDrawer({ brand, onClose }: { brand: Brand | null; onClose: () => void }) {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { isCreating, isUpdating, updateError } = useAppSelector(selectBrandState);
   const isNew = !brand;
@@ -35,8 +37,8 @@ function BrandDrawer({ brand, onClose }: { brand: Brand | null; onClose: () => v
 
   async function submit() {
     setError(null);
-    if (form.logo_url && !isImageUrl(form.logo_url)) return setError("Logo must be an https:// URL or a site path like /images/…");
-    if (form.website_url && !isHttpUrl(form.website_url)) return setError("Website must be a full URL starting with https://");
+    if (form.logo_url && !isImageUrl(form.logo_url)) return setError(t("brands.error.logo_url", "Logo must be an https:// URL or a site path like /images/…"));
+    if (form.website_url && !isHttpUrl(form.website_url)) return setError(t("brands.error.website_url", "Website must be a full URL starting with https://"));
     const base = { name: form.name.trim(), description: form.description.trim(), is_active: form.is_active, display_order: toNumberOrUndefined(form.display_order) };
     const result = isNew
       ? await dispatch(createBrand({ ...base, slug: blankToUndefined(form.slug), logo_url: blankToUndefined(form.logo_url), website_url: blankToUndefined(form.website_url) }))
@@ -57,26 +59,26 @@ function BrandDrawer({ brand, onClose }: { brand: Brand | null; onClose: () => v
   return (
     <Drawer
       open
-      eyebrow="Catalog"
-      title={isNew ? "New brand" : `Edit ${brand.name}`}
+      eyebrow={t("nav.task.catalog", "Catalog")}
+      title={isNew ? t("brands.new_title", "New brand") : t("common.edit_name", "Edit {name}", { name: brand.name })}
       onClose={onClose}
       onSubmit={submit}
-      submitLabel={isNew ? "Create brand" : "Save changes"}
+      submitLabel={isNew ? t("brands.create_button", "Create brand") : t("common.save_changes", "Save changes")}
       isSubmitting={isCreating || isUpdating}
       submitDisabled={!form.name.trim()}
       error={error ?? updateError}
     >
       <FormGrid>
-        <TextField label="Name" required value={form.name} onChange={(v) => set({ name: v, ...(isNew ? { slug: slugify(v) } : {}) })} />
-        <TextField label="Slug" value={form.slug} onChange={(v) => set({ slug: v })} hint={`/brands/${form.slug || "…"}`} />
+        <TextField label={t("common.name", "Name")} required value={form.name} onChange={(v) => set({ name: v, ...(isNew ? { slug: slugify(v) } : {}) })} />
+        <TextField label={t("common.slug", "Slug")} value={form.slug} onChange={(v) => set({ slug: v })} hint={`/brands/${form.slug || "…"}`} />
       </FormGrid>
-      <TextArea label="Description" value={form.description} onChange={(v) => set({ description: v })} rows={3} />
-      <ImageUploadField label="Logo" value={form.logo_url} onChange={(v) => set({ logo_url: v })} />
-      <TextField label="Website" type="url" value={form.website_url} onChange={(v) => set({ website_url: v })} placeholder="https://…" />
+      <TextArea label={t("common.description", "Description")} value={form.description} onChange={(v) => set({ description: v })} rows={3} />
+      <ImageUploadField label={t("brands.logo", "Logo")} value={form.logo_url} onChange={(v) => set({ logo_url: v })} />
+      <TextField label={t("brands.website", "Website")} type="url" value={form.website_url} onChange={(v) => set({ website_url: v })} placeholder="https://…" />
       <FormGrid>
-        <TextField label="Display order" type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
+        <TextField label={t("common.display_order", "Display order")} type="number" min={0} value={form.display_order} onChange={(v) => set({ display_order: v })} />
         <div className="pt-5">
-          <CheckField label="Active" checked={form.is_active} onChange={(v) => set({ is_active: v })} />
+          <CheckField label={t("common.active", "Active")} checked={form.is_active} onChange={(v) => set({ is_active: v })} />
         </div>
       </FormGrid>
     </Drawer>
@@ -84,6 +86,7 @@ function BrandDrawer({ brand, onClose }: { brand: Brand | null; onClose: () => v
 }
 
 export default function BrandsPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const { items, meta, isLoading, error, updateError } = useAppSelector(selectBrandState);
   const can = useCan("BRANDS");
@@ -93,7 +96,7 @@ export default function BrandsPage() {
   const columns: Column<Brand>[] = [
     {
       key: "name",
-      header: "Brand",
+      header: t("brands.col.brand", "Brand"),
       render: (b) => (
         <div className="flex items-center gap-3">
           {b.logo_url ? <ImagePreview src={b.logo_url} className="h-9 w-9" /> : null}
@@ -101,18 +104,18 @@ export default function BrandsPage() {
         </div>
       ),
     },
-    { key: "slug", header: "Page", render: (b) => <code className="text-xs text-[#5E5A52]">/brands/{b.slug}</code> },
-    { key: "count", header: "Products", render: (b) => b.product_count },
-    { key: "order", header: "Order", render: (b) => b.display_order },
+    { key: "slug", header: t("brands.col.page", "Page"), render: (b) => <code className="text-xs text-[#5E5A52]">/brands/{b.slug}</code> },
+    { key: "count", header: t("brands.col.products", "Products"), render: (b) => b.product_count },
+    { key: "order", header: t("common.order", "Order"), render: (b) => b.display_order },
     {
       key: "active",
-      header: "Active",
-      render: (b) => <Toggle label={`Active: ${b.name}`} checked={!!b.is_active} disabled={!can.update} onChange={(v) => dispatch(updateBrand({ id: b.id, input: { is_active: v } }))} />,
+      header: t("common.active", "Active"),
+      render: (b) => <Toggle label={t("common.active_toggle", "Active: {name}", { name: b.name })} checked={!!b.is_active} disabled={!can.update} onChange={(v) => dispatch(updateBrand({ id: b.id, input: { is_active: v } }))} />,
     },
     {
       key: "x",
       header: "",
-      className: "text-right whitespace-nowrap",
+      className: "text-end whitespace-nowrap",
       render: (b) => (
         <span className="inline-flex gap-1">
           {can.update ? <RowEditButton onClick={() => setEditing(b)} /> : null}
@@ -124,9 +127,9 @@ export default function BrandsPage() {
 
   return (
     <ListPage
-      eyebrow="Catalog"
-      title="Brands"
-      description="The perfume houses shown on the storefront's Brands page."
+      eyebrow={t("nav.task.catalog", "Catalog")}
+      title={t("brands.title", "Brands")}
+      description={t("brands.description", "The perfume houses shown on the storefront's Brands page.")}
       rows={items}
       columns={columns}
       meta={meta}
@@ -135,7 +138,7 @@ export default function BrandsPage() {
       search={search}
       onSearch={setSearch}
       scroll={scroll}
-      actions={can.create ? <Button onClick={() => setEditing("new")}>+ New brand</Button> : null}
+      actions={can.create ? <Button onClick={() => setEditing("new")}>{t("brands.new_button", "+ New brand")}</Button> : null}
     >
       {editing ? <BrandDrawer key={editing === "new" ? "new" : editing.id} brand={editing === "new" ? null : editing} onClose={() => setEditing(null)} /> : null}
     </ListPage>

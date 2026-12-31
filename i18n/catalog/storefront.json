@@ -1,0 +1,1658 @@
+{
+  "account.add_address": {
+    "en": "Add address",
+    "ar": "إضافة عنوان"
+  },
+  "account.address_added": {
+    "en": "Address added.",
+    "ar": "تمت إضافة العنوان."
+  },
+  "account.address_book": {
+    "en": "Address book",
+    "ar": "دفتر العناوين"
+  },
+  "account.address_remove_failed": {
+    "en": "We couldn't remove that address.",
+    "ar": "تعذّر حذف هذا العنوان."
+  },
+  "account.address_removed": {
+    "en": "Address removed.",
+    "ar": "تم حذف العنوان."
+  },
+  "account.address_updated": {
+    "en": "Address updated.",
+    "ar": "تم تحديث العنوان."
+  },
+  "account.caught_up_body": {
+    "en": "Order updates will appear here.",
+    "ar": "ستظهر هنا تحديثات طلباتك."
+  },
+  "account.caught_up_title": {
+    "en": "You’re all caught up",
+    "ar": "لا جديد لديك"
+  },
+  "account.change_password": {
+    "en": "Change password",
+    "ar": "تغيير كلمة المرور"
+  },
+  "account.confirm_password": {
+    "en": "Confirm new password",
+    "ar": "تأكيد كلمة المرور الجديدة"
+  },
+  "account.confirm_remove": {
+    "en": "Confirm remove",
+    "ar": "تأكيد الحذف"
+  },
+  "account.current_password": {
+    "en": "Current password",
+    "ar": "كلمة المرور الحالية"
+  },
+  "account.default": {
+    "en": "Default",
+    "ar": "افتراضي"
+  },
+  "account.default_address_updated": {
+    "en": "Default address updated.",
+    "ar": "تم تحديث العنوان الافتراضي."
+  },
+  "account.edit_address": {
+    "en": "Edit address",
+    "ar": "تعديل العنوان"
+  },
+  "account.email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "account.full_name": {
+    "en": "Full name",
+    "ar": "الاسم الكامل"
+  },
+  "account.hello": {
+    "en": "Hello",
+    "ar": "أهلًا بك"
+  },
+  "account.hello_name": {
+    "en": "Hello, {name}",
+    "ar": "أهلًا، {name}"
+  },
+  "account.keep": {
+    "en": "Keep",
+    "ar": "الإبقاء عليه"
+  },
+  "account.loading_addresses": {
+    "en": "Loading addresses",
+    "ar": "جارٍ تحميل العناوين"
+  },
+  "account.loading_notifications": {
+    "en": "Loading notifications",
+    "ar": "جارٍ تحميل الإشعارات"
+  },
+  "account.loading_orders": {
+    "en": "Loading orders",
+    "ar": "جارٍ تحميل الطلبات"
+  },
+  "account.mark_all_read": {
+    "en": "Mark all as read ({count})",
+    "ar": "تعليم الكل كمقروء ({count})"
+  },
+  "account.mark_read": {
+    "en": "Mark read",
+    "ar": "تعليم كمقروء"
+  },
+  "account.name_update_failed": {
+    "en": "We couldn't update your name.",
+    "ar": "تعذّر تحديث اسمك."
+  },
+  "account.name_updated": {
+    "en": "Your name has been updated.",
+    "ar": "تم تحديث اسمك."
+  },
+  "account.new_address": {
+    "en": "New address",
+    "ar": "عنوان جديد"
+  },
+  "account.new_password": {
+    "en": "New password (at least 8 characters)",
+    "ar": "كلمة المرور الجديدة (8 أحرف على الأقل)"
+  },
+  "account.no_addresses_body": {
+    "en": "Add one to speed up checkout.",
+    "ar": "أضف عنوانًا لإتمام الطلب بشكل أسرع."
+  },
+  "account.no_addresses_title": {
+    "en": "No saved addresses",
+    "ar": "لا توجد عناوين محفوظة"
+  },
+  "account.no_orders_body": {
+    "en": "Your orders and their delivery progress will appear here.",
+    "ar": "ستظهر هنا طلباتك ومراحل توصيلها."
+  },
+  "account.no_orders_title": {
+    "en": "No orders yet",
+    "ar": "لا توجد طلبات بعد"
+  },
+  "account.notifications_noun": {
+    "en": "notifications",
+    "ar": "الإشعارات"
+  },
+  "account.opening": {
+    "en": "Opening your account",
+    "ar": "جارٍ فتح حسابك"
+  },
+  "account.orders_noun": {
+    "en": "orders",
+    "ar": "الطلبات"
+  },
+  "account.orders_total": {
+    "en": "{count} in total",
+    "ar": "{count} إجمالًا"
+  },
+  "account.password_changed": {
+    "en": "Your password has been changed.",
+    "ar": "تم تغيير كلمة المرور."
+  },
+  "account.password_mismatch": {
+    "en": "The two new passwords don't match.",
+    "ar": "كلمتا المرور الجديدتان غير متطابقتين."
+  },
+  "account.password_too_short": {
+    "en": "Your new password must be at least 8 characters.",
+    "ar": "يجب ألا تقل كلمة المرور الجديدة عن 8 أحرف."
+  },
+  "account.phone": {
+    "en": "Phone",
+    "ar": "رقم الهاتف"
+  },
+  "account.profile": {
+    "en": "Profile",
+    "ar": "الملف الشخصي"
+  },
+  "account.remove_address_for": {
+    "en": "Remove address for {name}",
+    "ar": "حذف عنوان {name}"
+  },
+  "account.removing": {
+    "en": "Removing…",
+    "ar": "جارٍ الحذف…"
+  },
+  "account.save_address": {
+    "en": "Save address",
+    "ar": "حفظ العنوان"
+  },
+  "account.save_name": {
+    "en": "Save name",
+    "ar": "حفظ الاسم"
+  },
+  "account.sections": {
+    "en": "Account sections",
+    "ar": "أقسام الحساب"
+  },
+  "account.set_default": {
+    "en": "Set as default",
+    "ar": "تعيين كافتراضي"
+  },
+  "account.sign_out": {
+    "en": "Sign out",
+    "ar": "تسجيل الخروج"
+  },
+  "account.start_exploring": {
+    "en": "Start exploring",
+    "ar": "ابدأ الاستكشاف"
+  },
+  "account.tab_addresses": {
+    "en": "Addresses",
+    "ar": "العناوين"
+  },
+  "account.tab_notifications": {
+    "en": "Notifications",
+    "ar": "الإشعارات"
+  },
+  "account.tab_orders": {
+    "en": "Orders",
+    "ar": "الطلبات"
+  },
+  "account.tab_profile": {
+    "en": "Profile & security",
+    "ar": "الملف الشخصي والأمان"
+  },
+  "account.unread": {
+    "en": "(unread)",
+    "ar": "(غير مقروء)"
+  },
+  "account.unread_count": {
+    "en": "{count} unread",
+    "ar": "{count} غير مقروءة"
+  },
+  "account.update_password": {
+    "en": "Update password",
+    "ar": "تحديث كلمة المرور"
+  },
+  "account.use_as_default": {
+    "en": "Use as my default address",
+    "ar": "استخدامه كعنواني الافتراضي"
+  },
+  "auth.art_brand": {
+    "en": "Scentub Parfums",
+    "ar": "Scentub Parfums"
+  },
+  "auth.art_line": {
+    "en": "Scents that stay with you.",
+    "ar": "عطور تبقى معك."
+  },
+  "auth.art_title": {
+    "en": "Perfume bottles releasing a soft golden mist",
+    "ar": "زجاجات عطر تنثر رذاذًا ذهبيًا ناعمًا"
+  },
+  "auth.code": {
+    "en": "Code",
+    "ar": "الرمز"
+  },
+  "auth.code_sent": {
+    "en": "If an account exists for that email, a code is on its way",
+    "ar": "إذا كان هناك حساب مرتبط بهذا البريد، فالرمز في طريقه إليك"
+  },
+  "auth.create_account": {
+    "en": "Create account",
+    "ar": "إنشاء حساب"
+  },
+  "auth.enter_code": {
+    "en": "Enter the 6-digit code below with your new password.",
+    "ar": "أدخل الرمز المكوّن من 6 أرقام أدناه مع كلمة المرور الجديدة."
+  },
+  "auth.hide_password": {
+    "en": "Hide password",
+    "ar": "إخفاء كلمة المرور"
+  },
+  "auth.join": {
+    "en": "Join Scentub",
+    "ar": "انضم إلى Scentub"
+  },
+  "auth.new_password": {
+    "en": "New password (8+ characters)",
+    "ar": "كلمة المرور الجديدة (8 أحرف أو أكثر)"
+  },
+  "auth.one_moment": {
+    "en": "One moment…",
+    "ar": "لحظة من فضلك…"
+  },
+  "auth.or": {
+    "en": "or",
+    "ar": "أو"
+  },
+  "auth.password_changed": {
+    "en": "Your password has been changed",
+    "ar": "تم تغيير كلمة المرور"
+  },
+  "auth.password_min": {
+    "en": "{label} (8+ characters)",
+    "ar": "{label} (8 أحرف أو أكثر)"
+  },
+  "auth.password_mismatch": {
+    "en": "The two passwords don't match.",
+    "ar": "كلمتا المرور غير متطابقتين."
+  },
+  "auth.password_updated": {
+    "en": "Password updated",
+    "ar": "تم تحديث كلمة المرور"
+  },
+  "auth.remembered": {
+    "en": "Remembered it?",
+    "ar": "تذكّرتها؟"
+  },
+  "auth.resend_code": {
+    "en": "Resend code",
+    "ar": "إعادة إرسال الرمز"
+  },
+  "auth.reset_line": {
+    "en": "A moment to restore your ritual.",
+    "ar": "لحظة لاستعادة طقوسك العطرية."
+  },
+  "auth.reset_password": {
+    "en": "Reset password",
+    "ar": "إعادة تعيين كلمة المرور"
+  },
+  "auth.send_code": {
+    "en": "Send code",
+    "ar": "إرسال الرمز"
+  },
+  "auth.sending": {
+    "en": "Sending…",
+    "ar": "جارٍ الإرسال…"
+  },
+  "auth.set_new_password": {
+    "en": "Set new password",
+    "ar": "تعيين كلمة مرور جديدة"
+  },
+  "auth.show_password": {
+    "en": "Show password",
+    "ar": "إظهار كلمة المرور"
+  },
+  "auth.signed_out_everywhere": {
+    "en": "For your security you were signed out everywhere — sign in with your new password.",
+    "ar": "حفاظًا على أمانك، تم تسجيل خروجك من جميع الأجهزة — سجّل الدخول بكلمة المرور الجديدة."
+  },
+  "auth.use_another_email": {
+    "en": "Use another email",
+    "ar": "استخدام بريد إلكتروني آخر"
+  },
+  "auth.welcome_back": {
+    "en": "Welcome back",
+    "ar": "مرحبًا بعودتك"
+  },
+  "brand.wordmark": {
+    "en": "SCENTUB",
+    "ar": "SCENTUB"
+  },
+  "brands.description": {
+    "en": "The perfume houses we carry, each chosen for craft and character.",
+    "ar": "دور العطور التي نقدّمها، اخترنا كلًّا منها لإتقان صنعته وتفرّد شخصيته."
+  },
+  "brands.empty_body": {
+    "en": "Our houses will appear here soon.",
+    "ar": "ستظهر دور عطورنا هنا قريبًا."
+  },
+  "brands.empty_title": {
+    "en": "No brands yet",
+    "ar": "لا توجد علامات تجارية بعد"
+  },
+  "brands.eyebrow": {
+    "en": "Our houses",
+    "ar": "دور العطور"
+  },
+  "breadcrumbs.about": {
+    "en": "About",
+    "ar": "من نحن"
+  },
+  "breadcrumbs.contact": {
+    "en": "Contact",
+    "ar": "تواصل معنا"
+  },
+  "breadcrumbs.faqs": {
+    "en": "FAQs",
+    "ar": "الأسئلة الشائعة"
+  },
+  "breadcrumbs.guide": {
+    "en": "Fragrance guide",
+    "ar": "دليل العطور"
+  },
+  "breadcrumbs.privacy": {
+    "en": "Privacy policy",
+    "ar": "سياسة الخصوصية"
+  },
+  "breadcrumbs.shipping_returns": {
+    "en": "Shipping & returns",
+    "ar": "الشحن والإرجاع"
+  },
+  "breadcrumbs.terms": {
+    "en": "Terms of service",
+    "ar": "شروط الخدمة"
+  },
+  "cart.assurance": {
+    "en": "Cash on delivery · 15-day returns",
+    "ar": "الدفع عند الاستلام · إرجاع خلال 15 يومًا"
+  },
+  "cart.checkout": {
+    "en": "Checkout",
+    "ar": "إتمام الطلب"
+  },
+  "cart.close_bag": {
+    "en": "Close bag",
+    "ar": "إغلاق الحقيبة"
+  },
+  "cart.decrease_quantity": {
+    "en": "Decrease quantity",
+    "ar": "تقليل الكمية"
+  },
+  "cart.discover": {
+    "en": "Discover the collection",
+    "ar": "اكتشف المجموعة"
+  },
+  "cart.drawer_note": {
+    "en": "Delivery and any coupon are applied at checkout. Pay cash on delivery.",
+    "ar": "تُحتسب رسوم التوصيل وأي قسيمة خصم عند إتمام الطلب. الدفع نقدًا عند الاستلام."
+  },
+  "cart.empty_body": {
+    "en": "Find a scent that feels like you.",
+    "ar": "ابحث عن عطر يشبهك."
+  },
+  "cart.empty_title": {
+    "en": "Your bag is empty",
+    "ar": "حقيبتك فارغة"
+  },
+  "cart.eyebrow": {
+    "en": "Your selection",
+    "ar": "اختياراتك"
+  },
+  "cart.increase_quantity": {
+    "en": "Increase quantity",
+    "ar": "زيادة الكمية"
+  },
+  "cart.items_count": {
+    "en": "{count} items",
+    "ar": "{count} منتجات"
+  },
+  "cart.loading": {
+    "en": "Loading your bag",
+    "ar": "جارٍ تحميل حقيبتك"
+  },
+  "cart.no_longer_available": {
+    "en": "No longer available",
+    "ar": "لم يعد متوفرًا"
+  },
+  "cart.only_left": {
+    "en": "Only {count} left",
+    "ar": "تبقّى {count} فقط"
+  },
+  "cart.remove_item": {
+    "en": "Remove {name}",
+    "ar": "إزالة {name}"
+  },
+  "cart.remove_named": {
+    "en": "{action} {name}",
+    "ar": "{action} {name}"
+  },
+  "cart.subtotal": {
+    "en": "Subtotal",
+    "ar": "المجموع الفرعي"
+  },
+  "cart.view_bag": {
+    "en": "View bag",
+    "ar": "عرض الحقيبة"
+  },
+  "catalog.discover": {
+    "en": "Discover",
+    "ar": "اكتشف"
+  },
+  "catalog.products": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "checkout.address": {
+    "en": "Address",
+    "ar": "العنوان"
+  },
+  "checkout.address_line2": {
+    "en": "Apartment, floor (optional)",
+    "ar": "الشقة، الطابق (اختياري)"
+  },
+  "checkout.city": {
+    "en": "City / area",
+    "ar": "المدينة / المنطقة"
+  },
+  "checkout.continue_shopping": {
+    "en": "Continue shopping",
+    "ar": "متابعة التسوق"
+  },
+  "checkout.country": {
+    "en": "Country",
+    "ar": "الدولة"
+  },
+  "checkout.coupon_applied": {
+    "en": "{code} applied",
+    "ar": "تم تطبيق {code}"
+  },
+  "checkout.default_country": {
+    "en": "Kuwait",
+    "ar": "الكويت"
+  },
+  "checkout.different_address": {
+    "en": "Use a different address",
+    "ar": "استخدام عنوان آخر"
+  },
+  "checkout.empty_body": {
+    "en": "Add a fragrance to check out.",
+    "ar": "أضف عطرًا لإتمام الطلب."
+  },
+  "checkout.governorate": {
+    "en": "Governorate (optional)",
+    "ar": "المحافظة (اختياري)"
+  },
+  "checkout.guest_note": {
+    "en": "for saved addresses and order history. Or continue as a guest.",
+    "ar": "لحفظ عناوينك وسجل طلباتك، أو تابع كضيف."
+  },
+  "checkout.have_account": {
+    "en": "Have an account?",
+    "ar": "لديك حساب؟"
+  },
+  "checkout.hide_summary": {
+    "en": "Hide summary",
+    "ar": "إخفاء الملخص"
+  },
+  "checkout.order_summary": {
+    "en": "Order summary",
+    "ar": "ملخص الطلب"
+  },
+  "checkout.place_order": {
+    "en": "Place order",
+    "ar": "تأكيد الطلب"
+  },
+  "checkout.placed_body": {
+    "en": "{total}, payable on delivery.",
+    "ar": "{total}، تُدفع عند الاستلام."
+  },
+  "checkout.placed_confirmation": {
+    "en": "A confirmation is on its way to",
+    "ar": "رسالة التأكيد في طريقها إلى"
+  },
+  "checkout.placed_order": {
+    "en": "Order",
+    "ar": "الطلب"
+  },
+  "checkout.placed_title": {
+    "en": "Your order is placed",
+    "ar": "تم تأكيد طلبك"
+  },
+  "checkout.placing": {
+    "en": "Placing order…",
+    "ar": "جارٍ تأكيد الطلب…"
+  },
+  "checkout.postal_code": {
+    "en": "Postal code (optional)",
+    "ar": "الرمز البريدي (اختياري)"
+  },
+  "checkout.title": {
+    "en": "Checkout",
+    "ar": "إتمام الطلب"
+  },
+  "checkout.track_order": {
+    "en": "Track order",
+    "ar": "تتبّع الطلب"
+  },
+  "collections.description": {
+    "en": "Fragrances gathered by mood and moment.",
+    "ar": "عطور مختارة بحسب المزاج واللحظة."
+  },
+  "collections.empty_body": {
+    "en": "New curated worlds are on their way.",
+    "ar": "عوالم جديدة منتقاة في طريقها إليك."
+  },
+  "collections.empty_title": {
+    "en": "No collections yet",
+    "ar": "لا توجد مجموعات بعد"
+  },
+  "collections.title": {
+    "en": "Curated worlds",
+    "ar": "عوالم منتقاة"
+  },
+  "common.apply": {
+    "en": "Apply",
+    "ar": "تطبيق"
+  },
+  "common.breadcrumb": {
+    "en": "Breadcrumb",
+    "ar": "مسار التنقل"
+  },
+  "common.cancel": {
+    "en": "Cancel",
+    "ar": "إلغاء"
+  },
+  "common.clear": {
+    "en": "Clear",
+    "ar": "مسح"
+  },
+  "common.clear_selection": {
+    "en": "Clear selection",
+    "ar": "مسح الاختيار"
+  },
+  "common.currency_kwd": {
+    "en": "KWD",
+    "ar": "د.ك"
+  },
+  "common.dismiss_announcement": {
+    "en": "Dismiss announcement",
+    "ar": "إخفاء الإعلان"
+  },
+  "common.edit": {
+    "en": "Edit",
+    "ar": "تعديل"
+  },
+  "common.email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "common.explore": {
+    "en": "Explore",
+    "ar": "اكتشف"
+  },
+  "common.home": {
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "common.items": {
+    "en": "items",
+    "ar": "عناصر"
+  },
+  "common.load_more": {
+    "en": "Load more",
+    "ar": "عرض المزيد"
+  },
+  "common.loading": {
+    "en": "Loading",
+    "ar": "جارٍ التحميل"
+  },
+  "common.loading_more": {
+    "en": "Loading more {noun}",
+    "ar": "جارٍ تحميل المزيد من {noun}"
+  },
+  "common.n_selected": {
+    "en": "{count} selected",
+    "ar": "تم اختيار {count}"
+  },
+  "common.no": {
+    "en": "No",
+    "ar": "لا"
+  },
+  "common.no_matches": {
+    "en": "No matches",
+    "ar": "لا توجد نتائج مطابقة"
+  },
+  "common.optional": {
+    "en": "(optional)",
+    "ar": "(اختياري)"
+  },
+  "common.preparing": {
+    "en": "Preparing your fragrances",
+    "ar": "نُحضّر عطورك"
+  },
+  "common.price": {
+    "en": "{currency} {amount}",
+    "ar": "{amount} {currency}"
+  },
+  "common.read_more": {
+    "en": "Read more",
+    "ar": "اقرأ المزيد"
+  },
+  "common.remove": {
+    "en": "Remove",
+    "ar": "إزالة"
+  },
+  "common.saving": {
+    "en": "Saving…",
+    "ar": "جارٍ الحفظ…"
+  },
+  "common.scroll_next": {
+    "en": "Scroll forward",
+    "ar": "التمرير إلى الأمام"
+  },
+  "common.scroll_previous": {
+    "en": "Scroll back",
+    "ar": "التمرير إلى الخلف"
+  },
+  "common.search_options": {
+    "en": "Search options",
+    "ar": "البحث في الخيارات"
+  },
+  "common.search_placeholder": {
+    "en": "Search…",
+    "ar": "ابحث…"
+  },
+  "common.seen_all": {
+    "en": "You’ve seen all {count} {noun}",
+    "ar": "لقد شاهدت جميع {noun} ({count})"
+  },
+  "common.select_placeholder": {
+    "en": "Select…",
+    "ar": "اختر…"
+  },
+  "common.show_less": {
+    "en": "Show less",
+    "ar": "عرض أقل"
+  },
+  "common.skip_to_content": {
+    "en": "Skip to content",
+    "ar": "الانتقال إلى المحتوى"
+  },
+  "common.spray_art_alt": {
+    "en": "Scentub perfume bottles releasing a soft mist",
+    "ar": "زجاجات عطر Scentub تنثر رذاذًا ناعمًا"
+  },
+  "common.updating": {
+    "en": "Updating…",
+    "ar": "جارٍ التحديث…"
+  },
+  "common.yes": {
+    "en": "Yes",
+    "ar": "نعم"
+  },
+  "contact.email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "contact.phone": {
+    "en": "Phone",
+    "ar": "الهاتف"
+  },
+  "contact.send": {
+    "en": "Send message",
+    "ar": "إرسال الرسالة"
+  },
+  "contact.send_failed": {
+    "en": "We couldn't send your message. Please try again.",
+    "ar": "تعذّر إرسال رسالتك. يُرجى المحاولة مرة أخرى."
+  },
+  "contact.sending": {
+    "en": "Sending…",
+    "ar": "جارٍ الإرسال…"
+  },
+  "contact.sent": {
+    "en": "Thank you. Your message has been sent — we'll be in touch shortly.",
+    "ar": "شكرًا لك. تم إرسال رسالتك وسنتواصل معك قريبًا."
+  },
+  "contact.whatsapp": {
+    "en": "WhatsApp",
+    "ar": "واتساب"
+  },
+  "contact.whatsapp_chat": {
+    "en": "Chat with us",
+    "ar": "تحدّث معنا"
+  },
+  "content.back_home": {
+    "en": "Back to home",
+    "ar": "العودة إلى الرئيسية"
+  },
+  "content.empty_body": {
+    "en": "Please check back soon.",
+    "ar": "يُرجى العودة قريبًا."
+  },
+  "content.empty_title": {
+    "en": "This page is being prepared",
+    "ar": "نُعدّ هذه الصفحة حاليًا"
+  },
+  "errors.back_home": {
+    "en": "Back to home",
+    "ar": "العودة إلى الرئيسية"
+  },
+  "errors.generic_body": {
+    "en": "We couldn't load this page. Please try again in a moment.",
+    "ar": "تعذّر تحميل هذه الصفحة. يُرجى المحاولة مرة أخرى بعد قليل."
+  },
+  "errors.generic_title": {
+    "en": "Something went wrong",
+    "ar": "حدث خطأ ما"
+  },
+  "errors.not_found_body": {
+    "en": "The page you are looking for doesn't exist or has moved. Let us guide you back to our fragrances.",
+    "ar": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها. دعنا نرشدك مجددًا إلى عطورنا."
+  },
+  "errors.not_found_title": {
+    "en": "This page has drifted away",
+    "ar": "تلاشت هذه الصفحة كعبير عابر"
+  },
+  "errors.try_again": {
+    "en": "Try again",
+    "ar": "حاول مرة أخرى"
+  },
+  "faq.empty_body": {
+    "en": "Our answers are on their way. In the meantime, our team is happy to help.",
+    "ar": "إجاباتنا في الطريق إليك، وفي الأثناء يسعد فريقنا بمساعدتك."
+  },
+  "faq.empty_title": {
+    "en": "No questions yet",
+    "ar": "لا توجد أسئلة بعد"
+  },
+  "faq.general": {
+    "en": "General",
+    "ar": "عام"
+  },
+  "faq.loading": {
+    "en": "Loading questions",
+    "ar": "جارٍ تحميل الأسئلة"
+  },
+  "footer.newsletter_button": {
+    "en": "Join",
+    "ar": "اشترك"
+  },
+  "footer.newsletter_placeholder": {
+    "en": "Your email",
+    "ar": "بريدك الإلكتروني"
+  },
+  "header.account": {
+    "en": "Account",
+    "ar": "الحساب"
+  },
+  "header.all_brands": {
+    "en": "All brands",
+    "ar": "جميع العلامات"
+  },
+  "header.all_collections": {
+    "en": "All collections",
+    "ar": "جميع المجموعات"
+  },
+  "header.all_fragrances": {
+    "en": "All fragrances",
+    "ar": "جميع العطور"
+  },
+  "header.bag": {
+    "en": "Bag",
+    "ar": "الحقيبة"
+  },
+  "header.brands": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "header.categories": {
+    "en": "Categories",
+    "ar": "الفئات"
+  },
+  "header.close_menu": {
+    "en": "Close menu",
+    "ar": "إغلاق القائمة"
+  },
+  "header.collections": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "header.contact_us": {
+    "en": "Contact us",
+    "ar": "تواصل معنا"
+  },
+  "header.count_label": {
+    "en": "{label}, {count} items",
+    "ar": "{label}، {count} من المنتجات"
+  },
+  "header.customer_care": {
+    "en": "Customer care",
+    "ar": "خدمة العملاء"
+  },
+  "header.featured_collection": {
+    "en": "Featured collection",
+    "ar": "مجموعة مميزة"
+  },
+  "header.home_label": {
+    "en": "{brand} home",
+    "ar": "الصفحة الرئيسية لـ {brand}"
+  },
+  "header.menu": {
+    "en": "Menu",
+    "ar": "القائمة"
+  },
+  "header.mobile_nav": {
+    "en": "Mobile",
+    "ar": "قائمة الجوال"
+  },
+  "header.my_account": {
+    "en": "My account",
+    "ar": "حسابي"
+  },
+  "header.my_orders": {
+    "en": "My orders",
+    "ar": "طلباتي"
+  },
+  "header.open_menu": {
+    "en": "Open menu",
+    "ar": "فتح القائمة"
+  },
+  "header.primary_nav": {
+    "en": "Primary",
+    "ar": "التنقل الرئيسي"
+  },
+  "header.search": {
+    "en": "Search",
+    "ar": "بحث"
+  },
+  "header.sign_in": {
+    "en": "Sign in",
+    "ar": "تسجيل الدخول"
+  },
+  "header.submenu": {
+    "en": "{label} menu",
+    "ar": "قائمة {label}"
+  },
+  "header.the_signatures": {
+    "en": "The signatures",
+    "ar": "العطور الأيقونية"
+  },
+  "header.track_order": {
+    "en": "Track your order",
+    "ar": "تتبّع طلبك"
+  },
+  "header.wishlist": {
+    "en": "Wishlist",
+    "ar": "المفضلة"
+  },
+  "header.your_account": {
+    "en": "Your account",
+    "ar": "حسابك"
+  },
+  "hero.carousel_label": {
+    "en": "Featured",
+    "ar": "مختارات مميزة"
+  },
+  "hero.choose_slide": {
+    "en": "Choose slide",
+    "ar": "اختر الشريحة"
+  },
+  "hero.next": {
+    "en": "Next slide",
+    "ar": "الشريحة التالية"
+  },
+  "hero.pause": {
+    "en": "Pause slideshow",
+    "ar": "إيقاف العرض مؤقتًا"
+  },
+  "hero.play": {
+    "en": "Play slideshow",
+    "ar": "تشغيل العرض"
+  },
+  "hero.previous": {
+    "en": "Previous slide",
+    "ar": "الشريحة السابقة"
+  },
+  "hero.show_slide": {
+    "en": "Show slide {index}: {title}",
+    "ar": "عرض الشريحة {index}: {title}"
+  },
+  "hero.slide_announce": {
+    "en": "Slide {index} of {total}: {title}",
+    "ar": "الشريحة {index} من {total}: {title}"
+  },
+  "home.empty_body": {
+    "en": "Our home page is being prepared. In the meantime, explore the collection.",
+    "ar": "نُعدّ صفحتنا الرئيسية حاليًا. وإلى ذلك الحين، استكشف مجموعتنا."
+  },
+  "home.empty_title": {
+    "en": "Welcome",
+    "ar": "أهلًا بك"
+  },
+  "language.choose": {
+    "en": "Choose language",
+    "ar": "اختر اللغة"
+  },
+  "language.label": {
+    "en": "Language",
+    "ar": "اللغة"
+  },
+  "listing.best_sellers_description": {
+    "en": "The fragrances our clients return to, again and again.",
+    "ar": "العطور التي يعود إليها عملاؤنا مرةً بعد مرة."
+  },
+  "listing.brand": {
+    "en": "Brand",
+    "ar": "العلامة التجارية"
+  },
+  "listing.category": {
+    "en": "Category",
+    "ar": "الفئة"
+  },
+  "listing.clear_filters": {
+    "en": "Clear filters",
+    "ar": "مسح عوامل التصفية"
+  },
+  "listing.close_filters": {
+    "en": "Close filters",
+    "ar": "إغلاق عوامل التصفية"
+  },
+  "listing.collection": {
+    "en": "Collection",
+    "ar": "المجموعة"
+  },
+  "listing.empty_body": {
+    "en": "Try another filter, or explore the full collection.",
+    "ar": "جرّب عامل تصفية آخر، أو استكشف المجموعة كاملة."
+  },
+  "listing.empty_title": {
+    "en": "Nothing here yet",
+    "ar": "لا شيء هنا بعد"
+  },
+  "listing.explore_collection": {
+    "en": "Explore the collection",
+    "ar": "استكشف المجموعة"
+  },
+  "listing.filter_all": {
+    "en": "All",
+    "ar": "الكل"
+  },
+  "listing.filter_by_brand": {
+    "en": "Filter by brand",
+    "ar": "التصفية حسب العلامة التجارية"
+  },
+  "listing.filters": {
+    "en": "Filters",
+    "ar": "عوامل التصفية"
+  },
+  "listing.loading": {
+    "en": "Loading fragrances",
+    "ar": "جارٍ تحميل العطور"
+  },
+  "listing.noun_fragrances": {
+    "en": "fragrances",
+    "ar": "العطور"
+  },
+  "listing.results_count": {
+    "en": "{count} fragrances",
+    "ar": "{count} عطر"
+  },
+  "listing.search_crumb": {
+    "en": "Search “{query}”",
+    "ar": "البحث عن «{query}»"
+  },
+  "listing.search_eyebrow": {
+    "en": "Search",
+    "ar": "بحث"
+  },
+  "listing.search_title": {
+    "en": "“{query}”",
+    "ar": "«{query}»"
+  },
+  "listing.shop_description": {
+    "en": "Oud, amber, florals and woods. Every Scentub composition in one place.",
+    "ar": "العود والعنبر والأزهار والأخشاب. جميع إبداعات Scentub في مكان واحد."
+  },
+  "listing.sort_label": {
+    "en": "Sort by",
+    "ar": "ترتيب حسب"
+  },
+  "listing.sort_name": {
+    "en": "Name A–Z",
+    "ar": "الاسم (أ–ي)"
+  },
+  "listing.sort_newest": {
+    "en": "Newest",
+    "ar": "الأحدث"
+  },
+  "listing.sort_price_asc": {
+    "en": "Price: low to high",
+    "ar": "السعر: من الأقل إلى الأعلى"
+  },
+  "listing.sort_price_desc": {
+    "en": "Price: high to low",
+    "ar": "السعر: من الأعلى إلى الأقل"
+  },
+  "listing.the_collection": {
+    "en": "The collection",
+    "ar": "المجموعة"
+  },
+  "logout.checking": {
+    "en": "Checking your session",
+    "ar": "جارٍ التحقق من جلستك"
+  },
+  "logout.eyebrow": {
+    "en": "Scentub session",
+    "ar": "جلسة Scentub"
+  },
+  "logout.not_signed_in": {
+    "en": "You are not signed in.",
+    "ar": "أنت غير مسجّل الدخول."
+  },
+  "logout.saved_note": {
+    "en": "Your bag and wishlist stay saved to your account.",
+    "ar": "تبقى حقيبتك ومفضلتك محفوظتين في حسابك."
+  },
+  "logout.signed_in": {
+    "en": "You are signed in.",
+    "ar": "أنت مسجّل الدخول."
+  },
+  "logout.signed_in_as": {
+    "en": "You are signed in as",
+    "ar": "أنت مسجّل الدخول باسم"
+  },
+  "logout.signing_out": {
+    "en": "Signing out…",
+    "ar": "جارٍ تسجيل الخروج…"
+  },
+  "meta.about_description": {
+    "en": "Welcome to SCENTUB, founded in Kuwait in 2000. Discover premium, authentic fragrances crafted for elegance, individuality, and timeless luxury.",
+    "ar": "مرحبًا بك في SCENTUB، التي تأسست في الكويت عام 2000. اكتشف عطورًا أصيلة فاخرة صُنعت للأناقة والتفرّد والفخامة الخالدة."
+  },
+  "meta.about_title": {
+    "en": "About SCENTUB | Timeless Scents, Kuwait",
+    "ar": "عن SCENTUB | عطور خالدة، الكويت"
+  },
+  "meta.contact_description": {
+    "en": "Contact SCENTUB for perfume orders, fragrance guidance, support, and customer care in Kuwait.",
+    "ar": "تواصل مع SCENTUB لطلبات العطور والاستشارات العطرية والدعم وخدمة العملاء في الكويت."
+  },
+  "meta.contact_title": {
+    "en": "Contact SCENTUB | Perfume Store Kuwait",
+    "ar": "تواصل مع SCENTUB | متجر العطور في الكويت"
+  },
+  "meta.faqs_description": {
+    "en": "Frequently asked questions about SCENTUB perfumes, delivery, payments, returns, and customer support.",
+    "ar": "الأسئلة الشائعة حول عطور SCENTUB والتوصيل والدفع والإرجاع ودعم العملاء."
+  },
+  "meta.faqs_title": {
+    "en": "FAQs | SCENTUB",
+    "ar": "الأسئلة الشائعة | SCENTUB"
+  },
+  "meta.guide_description": {
+    "en": "Learn how to choose, apply, and store your perfume with Scentub’s expert guide. Discover your signature scent today.",
+    "ar": "تعلّم كيف تختار عطرك وتضعه وتحفظه مع دليل Scentub المتخصص، واكتشف عطرك المميز اليوم."
+  },
+  "meta.guide_title": {
+    "en": "Scentub Perfumes | Guide",
+    "ar": "عطور Scentub | الدليل"
+  },
+  "meta.logout_description": {
+    "en": "Sign out of your Scentub account.",
+    "ar": "سجّل الخروج من حسابك في Scentub."
+  },
+  "meta.logout_title": {
+    "en": "Sign Out | Scentub",
+    "ar": "تسجيل الخروج | Scentub"
+  },
+  "meta.not_found_title": {
+    "en": "Page not found | Scentub",
+    "ar": "الصفحة غير موجودة | Scentub"
+  },
+  "meta.og_description": {
+    "en": "Rare oud, amber and florals in hand-finished bottles.",
+    "ar": "عود نادر وعنبر وأزهار في قوارير مُتقنة الصنع يدويًا."
+  },
+  "meta.og_title": {
+    "en": "Scentub Parfums",
+    "ar": "عطور Scentub"
+  },
+  "meta.privacy_description": {
+    "en": "Read SCENTUB Privacy Policy to understand how we collect, use, store, and protect customer information.",
+    "ar": "اطّلع على سياسة الخصوصية لدى SCENTUB لتعرف كيف نجمع معلومات العملاء ونستخدمها ونحفظها ونحميها."
+  },
+  "meta.privacy_title": {
+    "en": "Privacy Policy | SCENTUB",
+    "ar": "سياسة الخصوصية | SCENTUB"
+  },
+  "meta.shipping_returns_description": {
+    "en": "Read SCENTUB shipping, delivery, returns, exchanges, damaged order, and refund policies for Kuwait.",
+    "ar": "اطّلع على سياسات SCENTUB للشحن والتوصيل والإرجاع والاستبدال والطلبات التالفة واسترداد المبالغ في الكويت."
+  },
+  "meta.shipping_returns_title": {
+    "en": "Shipping & Returns Policy | SCENTUB",
+    "ar": "سياسة الشحن والإرجاع | SCENTUB"
+  },
+  "meta.site_description": {
+    "en": "Rare oud, amber and florals in hand-finished bottles. Free delivery and cash on delivery across Kuwait.",
+    "ar": "عود نادر وعنبر وأزهار في قوارير مُتقنة الصنع يدويًا. توصيل مجاني والدفع عند الاستلام في جميع أنحاء الكويت."
+  },
+  "meta.site_title": {
+    "en": "Scentub Parfums | Timeless scents, lasting impressions",
+    "ar": "عطور Scentub | عطور خالدة وانطباعات تدوم"
+  },
+  "meta.terms_description": {
+    "en": "Read SCENTUB Terms of Service for website use, products, orders, payments, shipping, returns, privacy, and customer responsibilities.",
+    "ar": "اطّلع على شروط خدمة SCENTUB المتعلقة باستخدام الموقع والمنتجات والطلبات والدفع والشحن والإرجاع والخصوصية ومسؤوليات العملاء."
+  },
+  "meta.terms_title": {
+    "en": "Terms of Service | SCENTUB",
+    "ar": "شروط الخدمة | SCENTUB"
+  },
+  "nav.best_sellers": {
+    "en": "Best Sellers",
+    "ar": "الأكثر مبيعًا"
+  },
+  "nav.best_sellers_short": {
+    "en": "Best sellers",
+    "ar": "الأكثر مبيعًا"
+  },
+  "nav.brands": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "nav.collections": {
+    "en": "Collections",
+    "ar": "المجموعات"
+  },
+  "nav.shop": {
+    "en": "Shop",
+    "ar": "المتجر"
+  },
+  "order.back_to_account": {
+    "en": "Back to my account",
+    "ar": "العودة إلى حسابي"
+  },
+  "order.cancel": {
+    "en": "Cancel order",
+    "ar": "إلغاء الطلب"
+  },
+  "order.cod_due": {
+    "en": "Cash on delivery · to be paid on arrival",
+    "ar": "الدفع عند الاستلام · يُدفع عند الوصول"
+  },
+  "order.cod_paid": {
+    "en": "Cash on delivery · paid",
+    "ar": "الدفع عند الاستلام · مدفوع"
+  },
+  "order.confirm_cancel": {
+    "en": "Cancel this order?",
+    "ar": "هل تريد إلغاء هذا الطلب؟"
+  },
+  "order.confirm_return": {
+    "en": "Request a return?",
+    "ar": "هل تريد طلب إرجاع؟"
+  },
+  "order.courier": {
+    "en": "Courier",
+    "ar": "شركة التوصيل"
+  },
+  "order.delivering_to": {
+    "en": "Delivering to",
+    "ar": "التوصيل إلى"
+  },
+  "order.delivery": {
+    "en": "Delivery",
+    "ar": "التوصيل"
+  },
+  "order.delivery_free": {
+    "en": "Complimentary",
+    "ar": "مجاني"
+  },
+  "order.discount": {
+    "en": "Discount",
+    "ar": "الخصم"
+  },
+  "order.loading": {
+    "en": "Loading your order",
+    "ar": "جارٍ تحميل طلبك"
+  },
+  "order.open_failed": {
+    "en": "We couldn’t open this order",
+    "ar": "تعذّر فتح هذا الطلب"
+  },
+  "order.order": {
+    "en": "Order",
+    "ar": "الطلب"
+  },
+  "order.order_number": {
+    "en": "Order {number}",
+    "ar": "الطلب {number}"
+  },
+  "order.placed_on": {
+    "en": "Placed {date}",
+    "ar": "تاريخ الطلب {date}"
+  },
+  "order.qty_times_price": {
+    "en": "{quantity} × {price}",
+    "ar": "{quantity} × {price}"
+  },
+  "order.request_return": {
+    "en": "Request return",
+    "ar": "طلب إرجاع"
+  },
+  "order.sign_in_to_view": {
+    "en": "Sign in to view this order",
+    "ar": "سجّل الدخول لعرض هذا الطلب"
+  },
+  "order.status.accepted": {
+    "en": "Confirmed",
+    "ar": "تم التأكيد"
+  },
+  "order.status.cancelled": {
+    "en": "Cancelled",
+    "ar": "ملغى"
+  },
+  "order.status.delivered": {
+    "en": "Delivered",
+    "ar": "تم التوصيل"
+  },
+  "order.status.dispatched": {
+    "en": "Dispatched",
+    "ar": "تم الشحن"
+  },
+  "order.status.in_transit": {
+    "en": "In transit",
+    "ar": "في الطريق"
+  },
+  "order.status.out_for_delivery": {
+    "en": "Out for delivery",
+    "ar": "خرج للتوصيل"
+  },
+  "order.status.pending": {
+    "en": "Placed",
+    "ar": "تم الطلب"
+  },
+  "order.status.processing": {
+    "en": "Preparing",
+    "ar": "قيد التجهيز"
+  },
+  "order.status.refunded": {
+    "en": "Refunded",
+    "ar": "تم استرداد المبلغ"
+  },
+  "order.status.rejected": {
+    "en": "Declined",
+    "ar": "مرفوض"
+  },
+  "order.status.return_requested": {
+    "en": "Return requested",
+    "ar": "طُلب الإرجاع"
+  },
+  "order.status.returned": {
+    "en": "Returned",
+    "ar": "تم الإرجاع"
+  },
+  "order.status.shipped": {
+    "en": "Shipped",
+    "ar": "تم الإرسال"
+  },
+  "order.step_done": {
+    "en": "(done)",
+    "ar": "(مكتمل)"
+  },
+  "order.total": {
+    "en": "Total",
+    "ar": "الإجمالي"
+  },
+  "preview.brand_name": {
+    "en": "Brand name",
+    "ar": "اسم العلامة التجارية"
+  },
+  "preview.collection_name": {
+    "en": "Collection name",
+    "ar": "اسم المجموعة"
+  },
+  "preview.preparing": {
+    "en": "Preparing preview",
+    "ar": "جارٍ تجهيز المعاينة"
+  },
+  "preview.sample_fragrance": {
+    "en": "Sample fragrance",
+    "ar": "عطر تجريبي"
+  },
+  "product.add_named_to_bag": {
+    "en": "{action}: {name}",
+    "ar": "{action}: {name}"
+  },
+  "product.add_to_bag": {
+    "en": "Add to bag",
+    "ar": "أضف إلى الحقيبة"
+  },
+  "product.adding": {
+    "en": "Adding…",
+    "ar": "جارٍ الإضافة…"
+  },
+  "product.back_to_collection": {
+    "en": "Back to the collection",
+    "ar": "العودة إلى المجموعة"
+  },
+  "product.best_seller": {
+    "en": "Best seller",
+    "ar": "الأكثر مبيعًا"
+  },
+  "product.choose_size": {
+    "en": "Choose size",
+    "ar": "اختر الحجم"
+  },
+  "product.delivery_note": {
+    "en": "Complimentary delivery across Kuwait",
+    "ar": "توصيل مجاني إلى جميع أنحاء الكويت"
+  },
+  "product.details": {
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "product.details_link": {
+    "en": "Read the full details",
+    "ar": "اقرأ التفاصيل كاملة"
+  },
+  "product.from": {
+    "en": "From",
+    "ar": "ابتداءً من"
+  },
+  "product.images_label": {
+    "en": "{name} images",
+    "ar": "صور {name}"
+  },
+  "product.in_collections": {
+    "en": "In",
+    "ar": "ضمن"
+  },
+  "product.in_stock": {
+    "en": "In stock",
+    "ar": "متوفر"
+  },
+  "product.loading": {
+    "en": "Opening the fragrance",
+    "ar": "جارٍ عرض العطر"
+  },
+  "product.loading_reviews": {
+    "en": "Loading reviews",
+    "ar": "جارٍ تحميل التقييمات"
+  },
+  "product.n_stars": {
+    "en": "{count} stars",
+    "ar": "{count} نجوم"
+  },
+  "product.note_base": {
+    "en": "Base",
+    "ar": "القاعدة"
+  },
+  "product.note_heart": {
+    "en": "Heart",
+    "ar": "القلب"
+  },
+  "product.note_top": {
+    "en": "Top",
+    "ar": "المقدمة"
+  },
+  "product.noun_reviews": {
+    "en": "reviews",
+    "ar": "التقييمات"
+  },
+  "product.payment_note": {
+    "en": "Pay cash on delivery",
+    "ar": "الدفع نقدًا عند الاستلام"
+  },
+  "product.publish_review": {
+    "en": "Publish review",
+    "ar": "نشر التقييم"
+  },
+  "product.publishing": {
+    "en": "Publishing…",
+    "ar": "جارٍ النشر…"
+  },
+  "product.quantity": {
+    "en": "Quantity",
+    "ar": "الكمية"
+  },
+  "product.quantity_decrease": {
+    "en": "{label}: decrease",
+    "ar": "{label}: إنقاص"
+  },
+  "product.quantity_increase": {
+    "en": "{label}: increase",
+    "ar": "{label}: زيادة"
+  },
+  "product.rating_out_of_5": {
+    "en": "{value} out of 5",
+    "ar": "{value} من 5"
+  },
+  "product.remove_from_wishlist": {
+    "en": "Remove {name} from wishlist",
+    "ar": "إزالة {name} من المفضلة"
+  },
+  "product.remove_wishlist": {
+    "en": "Remove from wishlist",
+    "ar": "إزالة من المفضلة"
+  },
+  "product.returns_note": {
+    "en": "Returns within 15 days of delivery",
+    "ar": "إمكانية الإرجاع خلال 15 يومًا من الاستلام"
+  },
+  "product.review_body_label": {
+    "en": "Your review (at least 20 characters)",
+    "ar": "تقييمك (20 حرفًا على الأقل)"
+  },
+  "product.review_title_optional": {
+    "en": "Title (optional)",
+    "ar": "العنوان (اختياري)"
+  },
+  "product.reviews": {
+    "en": "Reviews",
+    "ar": "التقييمات"
+  },
+  "product.reviews_awaiting_body": {
+    "en": "Reviews from clients will appear here.",
+    "ar": "ستظهر تقييمات عملائنا هنا."
+  },
+  "product.reviews_awaiting_title": {
+    "en": "Awaiting first impressions",
+    "ar": "بانتظار أولى الانطباعات"
+  },
+  "product.reviews_count": {
+    "en": "{count} reviews",
+    "ar": "{count} تقييم"
+  },
+  "product.reviews_empty": {
+    "en": "No reviews yet. Be the first to share your impression.",
+    "ar": "لا توجد تقييمات بعد. كن أول من يشاركنا انطباعه."
+  },
+  "product.reviews_heading": {
+    "en": "What clients say",
+    "ar": "آراء عملائنا"
+  },
+  "product.save_to_wishlist": {
+    "en": "Save {name} to wishlist",
+    "ar": "حفظ {name} في المفضلة"
+  },
+  "product.save_wishlist": {
+    "en": "Save to wishlist",
+    "ar": "حفظ في المفضلة"
+  },
+  "product.show_image": {
+    "en": "Show image {index}",
+    "ar": "عرض الصورة {index}"
+  },
+  "product.sign_in_to_review": {
+    "en": "Sign in to write a review",
+    "ar": "سجّل الدخول لكتابة تقييم"
+  },
+  "product.size": {
+    "en": "Size",
+    "ar": "الحجم"
+  },
+  "product.size_value": {
+    "en": "Size · {size}",
+    "ar": "الحجم · {size}"
+  },
+  "product.slide_of": {
+    "en": "{index} of {total}",
+    "ar": "{index} من {total}"
+  },
+  "product.sold_out": {
+    "en": "Sold out",
+    "ar": "نفدت الكمية"
+  },
+  "product.the_fragrance": {
+    "en": "The fragrance",
+    "ar": "العطر"
+  },
+  "product.unavailable_body": {
+    "en": "It may have been retired or renamed.",
+    "ar": "ربما توقّف إنتاجه أو تغيّر اسمه."
+  },
+  "product.unavailable_title": {
+    "en": "This fragrance isn’t available",
+    "ar": "هذا العطر غير متوفر"
+  },
+  "product.verified_purchase": {
+    "en": "Verified purchase",
+    "ar": "عملية شراء موثّقة"
+  },
+  "search.browse": {
+    "en": "Browse",
+    "ar": "تصفّح"
+  },
+  "search.close": {
+    "en": "Close search",
+    "ar": "إغلاق البحث"
+  },
+  "search.hint_close": {
+    "en": "to close",
+    "ar": "للإغلاق"
+  },
+  "search.hint_move": {
+    "en": "to move",
+    "ar": "للتنقل"
+  },
+  "search.hint_open": {
+    "en": "to open",
+    "ar": "للفتح"
+  },
+  "search.nothing_found": {
+    "en": "Nothing found for “{term}”",
+    "ar": "لا توجد نتائج لـ «{term}»"
+  },
+  "search.placeholder": {
+    "en": "Search by name or note — oud, rose, amber…",
+    "ar": "ابحث بالاسم أو النفحة — عود، ورد، عنبر…"
+  },
+  "search.placeholder_short": {
+    "en": "Search fragrances…",
+    "ar": "ابحث عن العطور…"
+  },
+  "search.results_label": {
+    "en": "Fragrances",
+    "ar": "العطور"
+  },
+  "search.searching": {
+    "en": "Searching…",
+    "ar": "جارٍ البحث…"
+  },
+  "search.see_all": {
+    "en": "See all results for “{term}”",
+    "ar": "عرض جميع نتائج «{term}»"
+  },
+  "search.try_again": {
+    "en": "Please try again in a moment.",
+    "ar": "يُرجى المحاولة مرة أخرى بعد قليل."
+  },
+  "search.try_note": {
+    "en": "Try a note such as oud, rose or amber.",
+    "ar": "جرّب نفحة مثل العود أو الورد أو العنبر."
+  },
+  "search.unavailable": {
+    "en": "Search is unavailable",
+    "ar": "البحث غير متاح حاليًا"
+  },
+  "tabbar.home": {
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "tabbar.label": {
+    "en": "Quick links",
+    "ar": "روابط سريعة"
+  },
+  "track.intro": {
+    "en": "Enter your order number and the email you used at checkout.",
+    "ar": "أدخل رقم طلبك والبريد الإلكتروني الذي استخدمته عند إتمام الطلب."
+  },
+  "track.looking": {
+    "en": "Looking…",
+    "ar": "جارٍ البحث…"
+  },
+  "track.order_number": {
+    "en": "Order number",
+    "ar": "رقم الطلب"
+  },
+  "track.submit": {
+    "en": "Track",
+    "ar": "تتبّع"
+  },
+  "wishlist.count_one": {
+    "en": "1 fragrance",
+    "ar": "عطر واحد"
+  },
+  "wishlist.count_other": {
+    "en": "{count} fragrances",
+    "ar": "{count} عطور"
+  },
+  "wishlist.empty_body": {
+    "en": "Tap the heart on any fragrance to keep it here.",
+    "ar": "اضغط على القلب في أي عطر لحفظه هنا."
+  },
+  "wishlist.empty_title": {
+    "en": "Nothing saved yet",
+    "ar": "لا شيء محفوظ بعد"
+  },
+  "wishlist.explore": {
+    "en": "Explore fragrances",
+    "ar": "استكشف العطور"
+  },
+  "wishlist.eyebrow": {
+    "en": "Saved for later",
+    "ar": "محفوظ لوقت لاحق"
+  },
+  "wishlist.loading": {
+    "en": "Loading your wishlist",
+    "ar": "جارٍ تحميل مفضلتك"
+  }
+}

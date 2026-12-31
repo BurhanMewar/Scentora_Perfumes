@@ -1,9 +1,11 @@
 "use client";
 
+import { DEFAULT_COUNTRY } from "@/components/store/format";
 import { Banknote, Check, ChevronDown, Lock, Ticket } from "lucide-react";
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
-import { money } from "@/components/store/format";
+import { useMoney, useNumber } from "@/components/store/useMoney";
+import { useT } from "@/i18n/I18nProvider";
 import { fetchAddresses, selectAddresses } from "@/slice/AccountSlice";
 import { selectCustomer, selectIsCustomerAuthenticated } from "@/slice/AuthSlice";
 import { selectCart } from "@/slice/CartSlice";
@@ -35,11 +37,14 @@ export default function CheckoutPage() {
   const signedIn = useAppSelector(selectIsCustomerAuthenticated);
   const customer = useAppSelector(selectCustomer);
   const addresses = useAppSelector(selectAddresses);
+  const ts = useT("storefront");
+  const money = useMoney();
+  const num = useNumber();
 
   const [coupon, setCoupon] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
   const [addressChoice, setAddressId] = useState<string | null>(null);
-  const defaults = { customer_name: customer?.name ?? "", email: customer?.email ?? "", phone: "", address_line1: "", address_line2: "", city: "", state: "", postal_code: "", country: "Kuwait" };
+  const defaults = { customer_name: customer?.name ?? "", email: customer?.email ?? "", phone: "", address_line1: "", address_line2: "", city: "", state: "", postal_code: "", country: DEFAULT_COUNTRY };
   type Field = keyof typeof defaults;
   const [edits, setEdits] = useState<Partial<Record<Field, string>>>({});
   // Labels from page-builder layout "checkout" (untouched labels keep the wording below).
@@ -93,16 +98,26 @@ export default function CheckoutPage() {
             <Check size={26} strokeWidth={1.6} />
           </span>
           <p className="eyebrow mt-5">{t("success_title", "Thank you")}</p>
-          <h1 className="sf-dot mt-2 font-display text-[32px] font-normal sm:text-[38px]">Your order is placed</h1>
+          <h1 className="sf-dot mt-2 font-display text-[32px] font-normal sm:text-[38px]">{ts("checkout.placed_title", "Your order is placed")}</h1>
           <p className="mx-auto mt-4 max-w-md text-[14px] leading-relaxed text-[#5E5A52]">
-            Order <span className="font-medium text-[#0B0B0B]">{placed.order_number}</span> · {money(placed.total_amount)}, payable on delivery. A confirmation is on its way to {placed.customer_email}.
+            {ts("checkout.placed_order", "Order")}{" "}
+            <span dir="ltr" className="font-medium text-[#0B0B0B]">
+              {placed.order_number}
+            </span>{" "}
+            · {ts("checkout.placed_body", "{total}, payable on delivery.", { total: money(placed.total_amount) })}
+            {placed.customer_email ? (
+              <>
+                {" "}
+                {ts("checkout.placed_confirmation", "A confirmation is on its way to")} <span dir="ltr">{placed.customer_email}</span>.
+              </>
+            ) : null}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link href={signedIn ? `/account/orders/${placed.id}` : `/track-order?order=${placed.order_number}`} className={sf.btnPrimary}>
-              Track order
+              {ts("checkout.track_order", "Track order")}
             </Link>
             <Link href="/shop" className={sf.btnSecondary}>
-              {t("success_cta", "Continue shopping")}
+              {t("success_cta", ts("checkout.continue_shopping", "Continue shopping"))}
             </Link>
           </div>
         </div>
@@ -115,11 +130,11 @@ export default function CheckoutPage() {
       <main className={`${sf.container} max-w-2xl py-10`}>
         <div className="sf-glass rounded-[28px]">
           <EmptyState
-            title="Your bag is empty"
-            body="Add a fragrance to check out."
+            title={ts("cart.empty_title", "Your bag is empty")}
+            body={ts("checkout.empty_body", "Add a fragrance to check out.")}
             action={
               <Link href="/shop" className={sf.btnPrimary}>
-                Discover the collection
+                {ts("cart.discover", "Discover the collection")}
               </Link>
             }
           />
@@ -140,7 +155,7 @@ export default function CheckoutPage() {
             <span className="relative shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={l.image_url ?? "/images/perfume-bottle.webp"} alt="" width={56} height={70} className="h-[70px] w-14 rounded-xl bg-[#FBF8F2] object-cover" />
-              <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#0B0B0B] px-1 text-[10px] text-white">{l.quantity}</span>
+              <span className="absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#0B0B0B] px-1 text-[10px] text-white">{num(l.quantity)}</span>
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate">{l.product_name}</span>
@@ -151,7 +166,7 @@ export default function CheckoutPage() {
         ))}
       </ul>
 
-      <div className="mt-5 flex h-12 items-center gap-1 rounded-full border border-[#E2D6BF] bg-white/85 p-1 pl-4 focus-within:border-[#B08D57]">
+      <div className="mt-5 flex h-12 items-center gap-1 rounded-full border border-[#E2D6BF] bg-white/85 p-1 ps-4 focus-within:border-[#B08D57]">
         <label htmlFor="coupon" className="sr-only">
           {t("coupon_label", "Coupon code")}
         </label>
@@ -168,7 +183,7 @@ export default function CheckoutPage() {
         </button>
       </div>
       {quote?.coupon ? (
-        <p className={`mt-2 text-[12px] ${quote.coupon.valid ? "text-[#1F6B3A]" : "text-[#A3271B]"}`}>{quote.coupon.valid ? `${quote.coupon.code} applied` : quote.coupon.error}</p>
+        <p className={`mt-2 text-[12px] ${quote.coupon.valid ? "text-[#1F6B3A]" : "text-[#A3271B]"}`}>{quote.coupon.valid ? ts("checkout.coupon_applied", "{code} applied", { code: quote.coupon.code }) : quote.coupon.error}</p>
       ) : null}
 
       <dl className="mt-5 space-y-2 border-t border-[#EFE5D2] pt-4 text-[14px]">
@@ -194,11 +209,11 @@ export default function CheckoutPage() {
     </>
   );
 
-  const placeLabel = isPlacing ? "Placing order…" : t("place_order", "Place order");
+  const placeLabel = isPlacing ? ts("checkout.placing", "Placing order…") : t("place_order", ts("checkout.place_order", "Place order"));
 
   return (
     <>
-      <StoreBreadcrumbs items={[{ label: "Bag", href: "/cart" }, { label: "Checkout" }]} contained />
+      <StoreBreadcrumbs items={[{ label: ts("header.bag", "Bag"), href: "/cart" }, { label: ts("checkout.title", "Checkout") }]} contained />
       <main className={`${sf.container} max-w-[1160px] pb-28 lg:pb-14`}>
         <PageTitle
           center
@@ -214,8 +229,8 @@ export default function CheckoutPage() {
         <form onSubmit={submit} className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-8">
           {/* mobile: collapsible order summary on top */}
           <div className="sf-glass-strong rounded-[22px] lg:hidden">
-            <button type="button" aria-expanded={summaryOpen} aria-controls="checkout-summary-mobile" onClick={() => setSummaryOpen((o) => !o)} className="flex min-h-14 w-full items-center justify-between gap-3 px-5 text-left">
-              <span className="min-w-0 text-[12px] uppercase tracking-[0.16em] text-[#4A443B]">{summaryOpen ? "Hide summary" : "Order summary"}</span>
+            <button type="button" aria-expanded={summaryOpen} aria-controls="checkout-summary-mobile" onClick={() => setSummaryOpen((o) => !o)} className="flex min-h-14 w-full items-center justify-between gap-3 px-5 text-start">
+              <span className="min-w-0 text-[12px] uppercase tracking-[0.16em] text-[#4A443B]">{summaryOpen ? ts("checkout.hide_summary", "Hide summary") : ts("checkout.order_summary", "Order summary")}</span>
               <span className="flex shrink-0 items-center gap-2 whitespace-nowrap font-display text-[18px]">
                 {total}
                 <ChevronDown size={16} className={`text-[#7A5A28] transition-transform ${summaryOpen ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -229,11 +244,11 @@ export default function CheckoutPage() {
           <div className="space-y-4">
             {!signedIn ? (
               <Notice tone="gold">
-                Have an account?{" "}
+                {ts("checkout.have_account", "Have an account?")}{" "}
                 <Link href="/account/login?next=/checkout" className="font-medium text-[#7A5A28] underline underline-offset-4">
-                  Sign in
+                  {ts("header.sign_in", "Sign in")}
                 </Link>{" "}
-                for saved addresses and order history. Or continue as a guest.
+                {ts("checkout.guest_note", "for saved addresses and order history. Or continue as a guest.")}
               </Notice>
             ) : null}
 
@@ -247,11 +262,11 @@ export default function CheckoutPage() {
                 </label>
                 <label className={labelClass}>
                   {t("phone_label", "Phone")}
-                  <input required type="tel" value={form.phone} onChange={set("phone")} className={inputClass} autoComplete="tel" placeholder="+965…" />
+                  <input required type="tel" value={form.phone} onChange={set("phone")} className={inputClass} autoComplete="tel" placeholder="+965…" dir="ltr" />
                 </label>
               </div>
               <label className={labelClass}>
-                {t("email_label", "Email")} {signedIn ? "(optional)" : ""}
+                {t("email_label", "Email")} {signedIn ? ts("common.optional", "(optional)") : ""}
                 <input type="email" required={!signedIn} value={form.email} onChange={set("email")} className={inputClass} autoComplete="email" />
               </label>
             </fieldset>
@@ -275,34 +290,34 @@ export default function CheckoutPage() {
                   ))}
                   <label className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl border p-4 text-[14px] transition ${!addressId ? "border-[#B08D57] bg-[#FBF5EA]" : "border-[#E2D6BF] bg-white/70 hover:border-[#D9C08A]"}`}>
                     <input type="radio" name="address" checked={!addressId} onChange={() => setAddressId("")} className="h-4 w-4 accent-[#8A6A35]" />
-                    Use a different address
+                    {ts("checkout.different_address", "Use a different address")}
                   </label>
                 </div>
               ) : null}
               {!useSaved ? (
                 <div className="grid gap-4 sm:grid-cols-2">
                   <label className={`${labelClass} sm:col-span-2`}>
-                    Address
+                    {ts("checkout.address", "Address")}
                     <input required value={form.address_line1} onChange={set("address_line1")} className={inputClass} autoComplete="address-line1" placeholder={t("address_placeholder", "Block, street, building")} />
                   </label>
                   <label className={`${labelClass} sm:col-span-2`}>
-                    Apartment, floor (optional)
+                    {ts("checkout.address_line2", "Apartment, floor (optional)")}
                     <input value={form.address_line2} onChange={set("address_line2")} className={inputClass} autoComplete="address-line2" />
                   </label>
                   <label className={labelClass}>
-                    City / area
+                    {ts("checkout.city", "City / area")}
                     <input required value={form.city} onChange={set("city")} className={inputClass} autoComplete="address-level2" />
                   </label>
                   <label className={labelClass}>
-                    Governorate (optional)
+                    {ts("checkout.governorate", "Governorate (optional)")}
                     <input value={form.state} onChange={set("state")} className={inputClass} autoComplete="address-level1" />
                   </label>
                   <label className={labelClass}>
-                    Postal code (optional)
+                    {ts("checkout.postal_code", "Postal code (optional)")}
                     <input value={form.postal_code} onChange={set("postal_code")} className={inputClass} autoComplete="postal-code" />
                   </label>
                   <label className={labelClass}>
-                    Country
+                    {ts("checkout.country", "Country")}
                     <input required value={form.country} onChange={set("country")} className={inputClass} autoComplete="country-name" />
                   </label>
                 </div>
@@ -320,7 +335,7 @@ export default function CheckoutPage() {
                   {t("cod_title", "Cash on delivery")}
                   <span className="block text-[12px] text-[#5E5A52]">{t("cod_body", "Pay in cash when your order arrives.")}</span>
                 </span>
-                <Check size={18} className="ml-auto text-[#7A5A28]" aria-hidden="true" />
+                <Check size={18} className="ms-auto text-[#7A5A28]" aria-hidden="true" />
               </div>
             </fieldset>
             {placeError ? <Notice className="lg:hidden">{placeError}</Notice> : null}
@@ -351,9 +366,10 @@ export default function CheckoutPage() {
 }
 
 function StepTitle({ n, title }: { n: number; title: string }) {
+  const num = useNumber();
   return (
     <p className="flex items-center gap-3 font-display text-[21px]" aria-hidden="true">
-      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#F6EEDD] font-sans text-[13px] text-[#7A5A28]">{n}</span>
+      <span className="grid h-8 w-8 place-items-center rounded-full bg-[#F6EEDD] font-sans text-[13px] text-[#7A5A28]">{num(n)}</span>
       <span className="sf-dot">{title}</span>
     </p>
   );

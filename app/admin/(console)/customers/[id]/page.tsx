@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type ReactNode, use, useEffect } from "react";
 import { ActiveBadge, Alert, Badge, Button, Card, CardHeader, PageHeader, Spinner, StatusBadge, formatDate, formatMoney } from "@/components/admin/ui";
+import { useAdminT } from "@/components/admin/i18n";
 import { fetchCustomerById, selectCurrentCustomer, selectCustomerError } from "@/slice/CustomerSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 
@@ -17,6 +18,7 @@ function Stat({ label, value }: { label: string; value: ReactNode }) {
 
 export default function CustomerDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const customer = useAppSelector(selectCurrentCustomer);
   const error = useAppSelector(selectCustomerError);
@@ -26,44 +28,50 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
   }, [dispatch, id]);
 
   if (error && customer?.id !== id) return <Alert>{error}</Alert>;
-  if (!customer || customer.id !== id) return <Spinner label="Loading customer" />;
+  if (!customer || customer.id !== id) return <Spinner label={t("customers.detail.loading", "Loading customer")} />;
 
   const name = customer.name || customer.email;
 
   return (
     <>
       <PageHeader
-        eyebrow={`Customer since ${formatDate(customer.created_at)}`}
+        eyebrow={t("customers.detail.since", "Customer since {date}", { date: formatDate(customer.created_at) })}
         title={name}
         crumb={name}
         description={customer.email}
         actions={
           <>
             <ActiveBadge active={customer.is_active} />
-            {customer.email_verified_at ? <Badge tone="green">Email verified</Badge> : <Badge tone="amber">Email not verified</Badge>}
-            <Button variant="ghost" href="/admin/customers">← All customers</Button>
+            {customer.email_verified_at ? <Badge tone="green">{t("customers.detail.email_verified", "Email verified")}</Badge> : <Badge tone="amber">{t("customers.detail.email_not_verified", "Email not verified")}</Badge>}
+            <Button variant="ghost" href="/admin/customers"><span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t("customers.detail.all", "All customers")}</Button>
           </>
         }
       />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-        <Stat label="Orders" value={customer.order_count} />
-        <Stat label="Total spent" value={formatMoney(customer.total_spent)} />
-        <Stat label="Last order" value={formatDate(customer.last_order_at)} />
-        <Stat label="Wishlist items" value={customer.wishlist_count} />
-        <Stat label="In cart" value={customer.cart_quantity} />
+        <Stat label={t("customers.col.orders", "Orders")} value={customer.order_count} />
+        <Stat label={t("customers.detail.total_spent", "Total spent")} value={formatMoney(customer.total_spent)} />
+        <Stat label={t("customers.col.last_order", "Last order")} value={formatDate(customer.last_order_at)} />
+        <Stat label={t("customers.detail.wishlist_items", "Wishlist items")} value={customer.wishlist_count} />
+        <Stat label={t("customers.detail.in_cart", "In cart")} value={customer.cart_quantity} />
       </div>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
-          <CardHeader title="Recent orders" action={customer.order_count ? <Link href="/admin/orders" className="text-xs text-[#8A6A35] hover:underline">All orders</Link> : null} />
+          <CardHeader title={t("customers.detail.recent_orders", "Recent orders")} action={customer.order_count ? <Link href="/admin/orders" className="text-xs text-[#8A6A35] hover:underline">{t("customers.detail.all_orders", "All orders")}</Link> : null} />
           {customer.recent_orders.length ? (
             <div className="max-h-[420px] overflow-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-[11px] uppercase tracking-[0.14em] text-[#5E5A52]">
-                    {["Order", "Placed", "Status", "Payment", "Total"].map((h) => (
-                      <th key={h} scope="col" className={`sticky top-0 z-10 bg-[#FBF8F2] px-5 py-3 font-medium ${h === "Total" ? "text-right" : ""}`}>{h}</th>
+                  <tr className="text-start text-[11px] uppercase tracking-[0.14em] text-[#5E5A52]">
+                    {[
+                      { key: "order", label: t("orders.col.order", "Order") },
+                      { key: "placed", label: t("orders.col.placed", "Placed") },
+                      { key: "status", label: t("common.status", "Status") },
+                      { key: "payment", label: t("orders.col.payment", "Payment") },
+                      { key: "total", label: t("orders.col.total", "Total") },
+                    ].map((h) => (
+                      <th key={h.key} scope="col" className={`sticky top-0 z-10 bg-[#FBF8F2] px-5 py-3 font-medium ${h.key === "total" ? "text-end" : ""}`}>{h.label}</th>
                     ))}
                   </tr>
                 </thead>
@@ -74,26 +82,26 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
                       <td className="px-5 py-3 text-[#4A443B]">{formatDate(o.created_at)}</td>
                       <td className="px-5 py-3"><StatusBadge status={o.status} /></td>
                       <td className="px-5 py-3"><StatusBadge status={o.payment_status} /></td>
-                      <td className="px-5 py-3 text-right font-medium">{formatMoney(o.total_amount)}</td>
+                      <td className="px-5 py-3 text-end font-medium">{formatMoney(o.total_amount)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
           ) : (
-            <p className="px-5 py-8 text-sm text-[#8F8676]">No orders yet.</p>
+            <p className="px-5 py-8 text-sm text-[#8F8676]">{t("customers.detail.no_orders", "No orders yet.")}</p>
           )}
         </Card>
 
         <Card>
-          <CardHeader title={`Addresses (${customer.addresses.length})`} />
+          <CardHeader title={t("customers.detail.addresses", "Addresses ({count})", { count: customer.addresses.length })} />
           {customer.addresses.length ? (
             <ul>
               {customer.addresses.map((a) => (
                 <li key={a.id} className="border-t border-[#F1EBDF] px-5 py-4 text-sm first:border-0">
                   <p className="flex items-center gap-2 font-medium">
                     {a.full_name}
-                    {a.is_default ? <Badge tone="gold">Default</Badge> : null}
+                    {a.is_default ? <Badge tone="gold">{t("customers.detail.default", "Default")}</Badge> : null}
                   </p>
                   <p className="mt-1 text-[#4A443B]">
                     {a.address_line1}
@@ -105,13 +113,13 @@ export default function CustomerDetailPage({ params }: { params: Promise<{ id: s
               ))}
             </ul>
           ) : (
-            <p className="px-5 py-8 text-sm text-[#8F8676]">No saved addresses.</p>
+            <p className="px-5 py-8 text-sm text-[#8F8676]">{t("customers.detail.no_addresses", "No saved addresses.")}</p>
           )}
           <dl className="grid grid-cols-2 gap-2 border-t border-[#ECE4D4] px-5 py-4 text-xs text-[#5E5A52]">
-            <dt>Last sign in</dt>
-            <dd className="text-right text-[#0B0B0B]">{formatDate(customer.last_login_at)}</dd>
-            <dt>Joined</dt>
-            <dd className="text-right text-[#0B0B0B]">{formatDate(customer.created_at)}</dd>
+            <dt>{t("customers.detail.last_sign_in", "Last sign in")}</dt>
+            <dd className="text-end text-[#0B0B0B]">{formatDate(customer.last_login_at)}</dd>
+            <dt>{t("customers.col.joined", "Joined")}</dt>
+            <dd className="text-end text-[#0B0B0B]">{formatDate(customer.created_at)}</dd>
           </dl>
         </Card>
       </div>

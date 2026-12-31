@@ -1,6 +1,7 @@
 "use client";
 
 import ListPage from "@/components/admin/ListPage";
+import { useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Button, formatMoney, type Column } from "@/components/admin/ui";
@@ -9,6 +10,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CmsProduct, CmsProductQuery } from "@/types/models";
 
 export default function BestSellersPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const rows = useAppSelector(selectBestSellerProducts);
   const meta = useAppSelector(selectBestSellerMeta);
@@ -22,7 +24,7 @@ export default function BestSellersPage() {
   const columns: Column<CmsProduct>[] = [
     {
       key: "p",
-      header: "Product",
+      header: t("best_sellers.col.product", "Product"),
       render: (p) => (
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -31,22 +33,22 @@ export default function BestSellersPage() {
         </div>
       ),
     },
-    { key: "cat", header: "Category", render: (p) => p.category_name },
-    { key: "price", header: "Price", render: (p) => formatMoney(p.min_price) },
-    { key: "stock", header: "Stock", render: (p) => p.total_stock },
+    { key: "cat", header: t("best_sellers.col.category", "Category"), render: (p) => p.category_name },
+    { key: "price", header: t("best_sellers.col.price", "Price"), render: (p) => formatMoney(p.min_price) },
+    { key: "stock", header: t("best_sellers.col.stock", "Stock"), render: (p) => p.total_stock },
     {
       key: "x",
       header: "",
-      className: "text-right",
-      render: (p) => (can.update ? <Button variant="secondary" disabled={pending === p.id} onClick={() => dispatch(removeBestSeller(p.id))}>Remove</Button> : null),
+      className: "text-end",
+      render: (p) => (can.update ? <Button variant="secondary" disabled={pending === p.id} onClick={() => dispatch(removeBestSeller(p.id))}>{t("common.remove", "Remove")}</Button> : null),
     },
   ];
 
   return (
     <ListPage
-      eyebrow="Catalog"
-      title="Best sellers"
-      description="Shown on the home page and the Best Sellers page. Add more from Products with the Best seller switch."
+      eyebrow={t("nav.task.catalog", "Catalog")}
+      title={t("best_sellers.title", "Best sellers")}
+      description={t("best_sellers.description", "Shown on the home page and the Best Sellers page. Add more from Products with the Best seller switch.")}
       rows={rows}
       columns={columns}
       meta={meta}
@@ -55,7 +57,7 @@ export default function BestSellersPage() {
       search={search}
       onSearch={setSearch}
       scroll={scroll}
-      actions={<Button href="/admin/products" variant="secondary">Choose from products</Button>}
+      actions={<Button href="/admin/products" variant="secondary">{t("best_sellers.choose_button", "Choose from products")}</Button>}
     />
   );
 }

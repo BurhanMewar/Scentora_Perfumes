@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { useT } from "@/i18n/I18nProvider";
 import { MistSparkles } from "./PerfumeSprayArt";
 
 /**
@@ -133,7 +134,8 @@ export function StoreBackdrop() {
  * Page-level loader in the console's BrandLoader style: a bottle filling with gold, mist from the atomizer,
  * the wordmark and a shimmer bar. Pure CSS; still under prefers-reduced-motion.
  */
-export function PageLoader({ label = "Preparing your fragrances", className = "" }: { label?: string; className?: string }) {
+export function PageLoader({ label, className = "" }: { label?: string; className?: string }) {
+  const t = useT("storefront");
   return (
     <div role="status" aria-live="polite" className={`sf-loader flex min-h-[55vh] flex-col items-center justify-center px-6 py-16 text-center ${className}`}>
       <style>{LOADER_CSS}</style>
@@ -181,11 +183,11 @@ export function PageLoader({ label = "Preparing your fragrances", className = ""
           </text>
         </svg>
       </div>
-      <p className="mt-3 font-display text-[22px] tracking-[0.42em] pl-[0.42em] text-[#0B0B0B]">SCENTORA</p>
+      <p className="mt-3 font-display text-[22px] tracking-[0.42em] ps-[0.42em] text-[#0B0B0B]" dir="ltr">{t("brand.wordmark", "SCENTUB")}</p>
       <span className="relative mt-5 block h-[2px] w-40 overflow-hidden rounded-full bg-[#EFE5D2]" aria-hidden="true">
         <span className="sf-l-bar absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-transparent via-[#B08D57] to-transparent" />
       </span>
-      <p className="mt-4 text-[13px] tracking-[0.04em] text-[#5E5A52]">{label}…</p>
+      <p className="mt-4 text-[13px] tracking-[0.04em] text-[#5E5A52]">{label ?? t("common.preparing", "Preparing your fragrances")}…</p>
     </div>
   );
 }

@@ -5,11 +5,13 @@ import { useEffect } from "react";
 import ProductListing from "@/components/store/ProductListing";
 import { fetchBrandBySlug, selectCurrentBrand } from "@/slice/CatalogSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
+import { useT } from "@/i18n/I18nProvider";
 
 export default function BrandPage() {
   const { slug } = useParams<{ slug: string }>();
   const dispatch = useAppDispatch();
   const brand = useAppSelector(selectCurrentBrand);
+  const t = useT("storefront");
 
   useEffect(() => {
     void dispatch(fetchBrandBySlug(slug));
@@ -20,12 +22,12 @@ export default function BrandPage() {
     <ProductListing
       key={slug}
       layoutKey="brand"
-      eyebrow="Brand"
+      eyebrow={t("listing.brand", "Brand")}
       title={current?.name ?? " "}
       description={current?.description}
       fixed={{ brand: slug }}
       showBrandFilter={false}
-      breadcrumbs={[{ label: "Brands", href: "/brands" }, { label: current?.name ?? "…" }]}
+      breadcrumbs={[{ label: t("nav.brands", "Brands"), href: "/brands" }, { label: current?.name ?? "…" }]}
     />
   );
 }

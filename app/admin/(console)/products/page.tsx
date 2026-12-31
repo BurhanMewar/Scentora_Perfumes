@@ -3,6 +3,7 @@
 import Link from "next/link";
 import ConfirmButton from "@/components/admin/ConfirmButton";
 import Toggle from "@/components/admin/Toggle";
+import { useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Alert, Badge, Button, ListScreen, TableCard, DataTable, PageHeader, SearchInput, formatMoney, type Column } from "@/components/admin/ui";
@@ -22,6 +23,7 @@ import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { CmsProduct, CmsProductQuery } from "@/types/models";
 
 export default function ProductsPage() {
+  const t = useAdminT();
   const dispatch = useAppDispatch();
   const rows = useAppSelector(selectCmsProducts);
   const meta = useAppSelector(selectCmsProductMeta);
@@ -41,7 +43,7 @@ export default function ProductsPage() {
   const columns: Column<CmsProduct>[] = [
     {
       key: "product",
-      header: "Product",
+      header: t("products.col.product", "Product"),
       render: (p) => (
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -52,37 +54,37 @@ export default function ProductsPage() {
             </Link>
             <p className="text-xs text-[#8F8676]">
               {p.model_no}
-              {p.parent_product_id ? " · scent variation" : ""}
+              {p.parent_product_id ? ` · ${t("products.scent_variation", "scent variation")}` : ""}
             </p>
           </div>
         </div>
       ),
     },
-    { key: "brand", header: "Brand / category", render: (p) => <span className="text-[#4A443B]">{p.brand_name} · {p.category_name}</span> },
+    { key: "brand", header: t("products.col.brand_category", "Brand / category"), render: (p) => <span className="text-[#4A443B]">{p.brand_name} · {p.category_name}</span> },
     {
       key: "price",
-      header: "Price",
+      header: t("products.col.price", "Price"),
       render: (p) => (p.min_price === p.max_price ? formatMoney(p.min_price) : `${formatMoney(p.min_price)} – ${formatMoney(p.max_price)}`),
     },
     {
       key: "stock",
-      header: "Stock",
+      header: t("products.col.stock", "Stock"),
       render: (p) => <Badge tone={(p.total_stock ?? 0) <= 5 ? "amber" : "neutral"}>{p.total_stock ?? 0}</Badge>,
     },
-    { key: "tag", header: "Tag", render: (p) => (p.tag ? <Badge tone="gold">{p.tag}</Badge> : "—") },
+    { key: "tag", header: t("products.col.tag", "Tag"), render: (p) => (p.tag ? <Badge tone="gold">{p.tag}</Badge> : "—") },
     {
       key: "best",
-      header: "Best seller",
+      header: t("products.col.best_seller", "Best seller"),
       render: (p) => (
-        <Toggle label={`Best seller: ${p.name}`} checked={p.is_best_seller} disabled={!canCurate} onChange={(next) => toggleBestSeller(p, next)} />
+        <Toggle label={t("products.best_seller_toggle", "Best seller: {name}", { name: p.name })} checked={p.is_best_seller} disabled={!canCurate} onChange={(next) => toggleBestSeller(p, next)} />
       ),
     },
     {
       key: "active",
-      header: "Active",
+      header: t("common.active", "Active"),
       render: (p) => (
         <Toggle
-          label={`Active: ${p.name}`}
+          label={t("common.active_toggle", "Active: {name}", { name: p.name })}
           checked={p.is_active}
           disabled={!can.update}
           onChange={(next) => dispatch(updateCmsProduct({ id: p.id, input: { is_active: next } }))}
@@ -92,11 +94,11 @@ export default function ProductsPage() {
     {
       key: "actions",
       header: "",
-      className: "text-right whitespace-nowrap",
+      className: "text-end whitespace-nowrap",
       render: (p) => (
         <span className="inline-flex items-center gap-1">
           <Link href={`/admin/products/${p.id}`} className="inline-flex min-h-9 items-center rounded-lg px-3 text-xs font-medium text-[#8A6A35] hover:bg-[#F6EEDD]">
-            {can.update ? "Edit" : "View"}
+            {can.update ? t("common.edit", "Edit") : t("common.view", "View")}
           </Link>
           {can.delete ? <ConfirmButton onConfirm={() => dispatch(deleteCmsProduct(p.id))} /> : null}
         </span>
@@ -107,18 +109,18 @@ export default function ProductsPage() {
   return (
     <ListScreen>
       <PageHeader
-        eyebrow="Catalog"
-        title="Products"
-        description="Every fragrance, its price, stock and visibility on the storefront."
-        actions={can.create ? <Button href="/admin/products/new">+ New product</Button> : null}
+        eyebrow={t("nav.task.catalog", "Catalog")}
+        title={t("products.title", "Products")}
+        description={t("products.description", "Every fragrance, its price, stock and visibility on the storefront.")}
+        actions={can.create ? <Button href="/admin/products/new">{t("products.new_button", "+ New product")}</Button> : null}
       />
       {error ? <div className="mb-4 shrink-0"><Alert>{error}</Alert></div> : null}
       <TableCard>
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#ECE4D4] px-5 py-4">
-          <SearchInput value={search} onChange={setSearch} placeholder="Search name, model no…" />
-          <span className="text-xs text-[#8F8676]">Products with orders or reviews can be deactivated but not deleted.</span>
+          <SearchInput value={search} onChange={setSearch} placeholder={t("products.search_placeholder", "Search name, model no…")} />
+          <span className="text-xs text-[#8F8676]">{t("products.delete_note", "Products with orders or reviews can be deactivated but not deleted.")}</span>
         </div>
-        <DataTable rows={rows} columns={columns} isLoading={isLoading} empty="No products found" scroll={scroll} />
+        <DataTable rows={rows} columns={columns} isLoading={isLoading} empty={t("products.empty", "No products found")} scroll={scroll} />
       </TableCard>
     </ListScreen>
   );

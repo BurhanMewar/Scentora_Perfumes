@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useT } from "@/i18n/I18nProvider";
 
 /**
  * Breadcrumb trail used on the storefront and in the CMS.
@@ -20,9 +23,10 @@ export default function Breadcrumbs({
   items: Crumb[];
   variant?: "store" | "admin";
   className?: string;
-  /** Absolute origin (e.g. https://scentora.com) — when set, emits BreadcrumbList structured data. */
+  /** Absolute origin (e.g. https://scentub.com) — when set, emits BreadcrumbList structured data. */
   siteUrl?: string;
 }) {
+  const t = useT("storefront");
   if (!items.length) return null;
   const store = variant === "store";
   const text = store ? "text-[12px] tracking-[0.04em]" : "text-xs";
@@ -43,7 +47,7 @@ export default function Breadcrumbs({
     : null;
 
   return (
-    <nav aria-label="Breadcrumb" className={className}>
+    <nav aria-label={t("common.breadcrumb", "Breadcrumb")} className={className}>
       <ol className={`flex flex-wrap items-center gap-y-1 ${text}`}>
         {items.map((item, index) => {
           const last = index === items.length - 1;
@@ -59,7 +63,7 @@ export default function Breadcrumbs({
                 </span>
               )}
               {!last ? (
-                <span aria-hidden="true" className="mx-2 text-[#C9BFAE]">
+                <span aria-hidden="true" className="mx-2 text-[#C9BFAE] rtl:-scale-x-100">
                   /
                 </span>
               ) : null}

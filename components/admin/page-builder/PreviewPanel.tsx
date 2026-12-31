@@ -2,13 +2,14 @@
 
 import { Monitor, Smartphone, Tablet } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
+import { msg, tm, useAdminT } from "@/components/admin/i18n";
 import { PREVIEW_MESSAGES, type PreviewRenderMessage } from "@/components/page-builder/PreviewFrame";
 import type { PageContent } from "@/types/models";
 
 export const DEVICES = {
-  desktop: { label: "Desktop", width: 1280, icon: Monitor },
-  tablet: { label: "Tablet", width: 834, icon: Tablet },
-  mobile: { label: "Mobile", width: 390, icon: Smartphone },
+  desktop: { label: msg("page_builder.preview.desktop", "Desktop"), width: 1280, icon: Monitor },
+  tablet: { label: msg("page_builder.preview.tablet", "Tablet"), width: 834, icon: Tablet },
+  mobile: { label: msg("page_builder.preview.mobile", "Mobile"), width: 390, icon: Smartphone },
 } as const;
 export type Device = keyof typeof DEVICES;
 
@@ -39,6 +40,7 @@ export default function PreviewPanel({
   onSelect: (id: string) => void;
   banner?: ReactNode;
 }) {
+  const t = useAdminT();
   const frameRef = useRef<HTMLIFrameElement | null>(null);
   const boxRef = useRef<HTMLDivElement | null>(null);
   const latest = useRef<PreviewRenderMessage | null>(null);
@@ -85,10 +87,11 @@ export default function PreviewPanel({
   return (
     <div className="flex min-h-0 min-w-0 flex-1 flex-col">
       <div className="flex items-center justify-between gap-3 border-b border-[#ece4d4] px-4 py-2.5">
-        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">Live preview</p>
-        <div className="flex rounded-full border border-[#ece4d4] bg-white p-0.5" role="group" aria-label="Preview width">
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">{t("page_builder.preview.title", "Live preview")}</p>
+        <div className="flex rounded-full border border-[#ece4d4] bg-white p-0.5" role="group" aria-label={t("page_builder.preview.width", "Preview width")}>
           {(Object.keys(DEVICES) as Device[]).map((key) => {
-            const { label, icon: Icon, width: w } = DEVICES[key];
+            const { icon: Icon, width: w } = DEVICES[key];
+            const label = tm(t, DEVICES[key].label);
             const active = device === key;
             return (
               <button
@@ -105,7 +108,7 @@ export default function PreviewPanel({
             );
           })}
         </div>
-        <span className="hidden text-xs tabular-nums text-[#a39a88] sm:inline">
+        <span className="hidden text-xs tabular-nums text-[#a39a88] sm:inline" dir="ltr">
           {width}px · {Math.round(scale * 100)}%
         </span>
       </div>
@@ -115,7 +118,7 @@ export default function PreviewPanel({
           className="absolute left-1/2 top-4 origin-top overflow-hidden rounded-[10px] border border-[#ece4d4] bg-white shadow-[0_12px_40px_rgba(11,11,11,0.08)] transition-[width] duration-300"
           style={{ width, height: frameHeight, transform: `translateX(-50%) scale(${scale})` }}
         >
-          <iframe ref={frameRef} src={PREVIEW_ROUTE} title="Page preview" className="h-full w-full border-0" onLoad={post} />
+          <iframe ref={frameRef} src={PREVIEW_ROUTE} title={t("page_builder.preview.frame_title", "Page preview")} className="h-full w-full border-0" onLoad={post} />
         </div>
       </div>
     </div>

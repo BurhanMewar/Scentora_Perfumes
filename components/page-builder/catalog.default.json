@@ -124,7 +124,7 @@
     }
    ],
    "defaults": {
-    "brand_name": "SCENTORA",
+    "brand_name": "SCENTUB",
     "tagline": "Parfums",
     "nav": [
      {
@@ -207,9 +207,9 @@
     }
    ],
    "defaults": {
-    "brand_name": "SCENTORA",
+    "brand_name": "SCENTUB",
     "about": "Timeless scents, lasting impressions. Composed in small batches, delivered across Kuwait.",
-    "newsletter_label": "The Scentora letter",
+    "newsletter_label": "The Scentub letter",
     "columns": [
      {
       "title": "Shop",
@@ -276,7 +276,7 @@
      }
     ],
     "social": [],
-    "copyright": "© {year} Scentora Parfums"
+    "copyright": "© {year} Scentub Parfums"
    }
   },
   {
@@ -733,7 +733,7 @@
     "image_alt": "",
     "eyebrow": "The house",
     "title": "Composed in small batches",
-    "body": "Every Scentora fragrance is blended, aged and bottled in limited runs, so each bottle reaches you as the perfumer intended.",
+    "body": "Every Scentub fragrance is blended, aged and bottled in limited runs, so each bottle reaches you as the perfumer intended.",
     "link": {
      "label": "Our story",
      "href": "/about"
@@ -813,7 +813,7 @@
     }
    ],
    "defaults": {
-    "title": "The Scentora letter",
+    "title": "The Scentub letter",
     "body": "New compositions, private previews and the occasional gift. No more than twice a month.",
     "placeholder": "Your email",
     "button_label": "Join"
@@ -986,7 +986,7 @@
       "type": "header",
       "enabled": true,
       "settings": {
-       "brand_name": "SCENTORA",
+       "brand_name": "SCENTUB",
        "tagline": "Parfums",
        "nav": [
         {
@@ -1013,9 +1013,9 @@
       "type": "footer",
       "enabled": true,
       "settings": {
-       "brand_name": "SCENTORA",
+       "brand_name": "SCENTUB",
        "about": "Timeless scents, lasting impressions. Composed in small batches, delivered across Kuwait.",
-       "newsletter_label": "The Scentora letter",
+       "newsletter_label": "The Scentub letter",
        "columns": [
         {
          "title": "Shop",
@@ -1082,7 +1082,7 @@
         }
        ],
        "social": [],
-       "copyright": "© {year} Scentora Parfums"
+       "copyright": "© {year} Scentub Parfums"
       }
      }
     ],
@@ -1283,7 +1283,7 @@
       "type": "newsletter",
       "enabled": true,
       "settings": {
-       "title": "The Scentora letter",
+       "title": "The Scentub letter",
        "body": "New compositions, private previews and the occasional gift. No more than twice a month.",
        "placeholder": "Your email",
        "button_label": "Join"
@@ -2217,7 +2217,7 @@
     },
     "register_prompt": {
      "label": "Sign in, register prompt",
-     "default": "New to Scentora?"
+     "default": "New to Scentub?"
     },
     "register_link": {
      "label": "Sign in, register link",
@@ -2229,7 +2229,7 @@
     },
     "register_title": {
      "label": "Register, title",
-     "default": "Join Scentora"
+     "default": "Join Scentub"
     },
     "register_subtitle": {
      "label": "Register, text",
@@ -2282,10 +2282,10 @@
      "login_title": "Welcome back",
      "login_subtitle": "Your orders, addresses and wishlist in one place.",
      "login_button": "Sign in",
-     "register_prompt": "New to Scentora?",
+     "register_prompt": "New to Scentub?",
      "register_link": "Create an account",
      "forgot_link": "Forgot your password?",
-     "register_title": "Join Scentora",
+     "register_title": "Join Scentub",
      "register_subtitle": "Save addresses, track orders and keep your wishlist.",
      "register_button": "Create account",
      "login_prompt": "Already have an account?",
@@ -2432,7 +2432,7 @@
       "enabled": true,
       "settings": {
        "eyebrow": "Our story",
-       "title": "The house of Scentora",
+       "title": "The house of Scentub",
        "description": "Timeless scents, lasting impressions.",
        "image": null
       }
@@ -2443,7 +2443,7 @@
       "enabled": true,
       "settings": {
        "title": "Born in Kuwait",
-       "body": "Scentora began with a simple belief: a fragrance should be as considered as the person who wears it.\n\nWe source rare **oud**, **saffron** and **amber** from trusted growers and compose them in small batches, so every bottle is as the perfumer intended.",
+       "body": "Scentub began with a simple belief: a fragrance should be as considered as the person who wears it.\n\nWe source rare **oud**, **saffron** and **amber** from trusted growers and compose them in small batches, so every bottle is as the perfumer intended.",
        "align": "left"
       }
      },

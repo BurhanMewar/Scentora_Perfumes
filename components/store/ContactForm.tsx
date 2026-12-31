@@ -6,6 +6,7 @@ import { errorMessage } from "@/slice/utils/createApiThunk";
 import { selectSiteSettings } from "@/slice/ContentSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { usePageTexts } from "@/components/page-builder/usePageLayout";
+import { useT } from "@/i18n/I18nProvider";
 
 const emptyForm = { name: "", email: "", phone: "", subject: "", message: "" };
 
@@ -23,6 +24,7 @@ export default function ContactForm() {
   const [error, setError] = useState<string | null>(null);
   // Labels from page-builder layout "contact" (untouched labels keep the wording below).
   const t = usePageTexts("contact");
+  const ts = useT("storefront");
 
   useEffect(() => {
     dispatch(resetEngagement());
@@ -47,32 +49,34 @@ export default function ContactForm() {
       setForm(emptyForm);
       setSent(true);
     } else {
-      setError(errorMessage(result.payload, "We couldn't send your message. Please try again."));
+      setError(errorMessage(result.payload, ts("contact.send_failed", "We couldn't send your message. Please try again.")));
     }
   }
 
-  const phone = settings.contact_phone || "+965 0000 0000";
-  const email = settings.contact_email || "support@scentora.com";
-  const whatsapp = (settings.whatsapp_number || "96500000000").replace(/[^\d]/g, "");
+  // Contact details only from the site settings (nothing invented when a setting is empty).
+  const phone = settings.contact_phone?.trim();
+  const email = settings.contact_email?.trim();
+  const whatsapp = (settings.whatsapp_number ?? "").replace(/[^\d]/g, "");
+  const hours = t("hours");
 
-  const details = [
-    { label: "Phone", value: phone, href: `tel:${phone.replace(/\s+/g, "")}` },
-    { label: "Email", value: email, href: `mailto:${email}` },
-    { label: "WhatsApp", value: "Chat with Scentora", href: `https://wa.me/${whatsapp}` },
-    { label: "Location", value: "Kuwait" },
-    { label: t("details_heading", "Customer care hours"), value: t("hours", "Saturday to Thursday, 10:00 AM – 8:00 PM") },
+  const details: { key: string; label: string; value: string; href?: string; ltr?: boolean }[] = [
+    ...(phone ? [{ key: "phone", label: ts("contact.phone", "Phone"), value: phone, href: `tel:${phone.replace(/\s+/g, "")}`, ltr: true }] : []),
+    ...(email ? [{ key: "email", label: ts("contact.email", "Email"), value: email, href: `mailto:${email}`, ltr: true }] : []),
+    ...(whatsapp ? [{ key: "whatsapp", label: ts("contact.whatsapp", "WhatsApp"), value: ts("contact.whatsapp_chat", "Chat with us"), href: `https://wa.me/${whatsapp}` }] : []),
+    ...(hours ? [{ key: "hours", label: t("details_heading"), value: hours }] : []),
   ];
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-6">
+    <div className={`grid gap-4 lg:gap-6 ${details.length ? "lg:grid-cols-[320px_minmax(0,1fr)]" : ""}`}>
+      {details.length ? (
       <aside className="sf-glass h-fit rounded-[26px] p-3">
         <dl className="space-y-1">
           {details.map((d) => (
-            <div key={d.label} className="rounded-2xl px-4 py-3.5 transition hover:bg-white/60">
+            <div key={d.key} className="rounded-2xl px-4 py-3.5 transition hover:bg-white/60">
               <dt className="text-[10px] uppercase tracking-[0.24em] text-[#7A5A28]">{d.label}</dt>
               <dd className="mt-1 break-words text-[15px] text-[#0B0B0B]">
                 {d.href ? (
-                  <a href={d.href} className="underline-offset-4 hover:underline" {...(d.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+                  <a href={d.href} dir={d.ltr ? "ltr" : undefined} className="underline-offset-4 hover:underline" {...(d.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                     {d.value}
                   </a>
                 ) : (
@@ -83,6 +87,7 @@ export default function ContactForm() {
           ))}
         </dl>
       </aside>
+      ) : null}
 
       <form onSubmit={onSubmit} aria-labelledby="contact-form-title" className="sf-glass-strong rounded-[28px] p-5 sm:p-8">
         <h2 id="contact-form-title" className="sf-dot font-display text-[26px] font-normal sm:text-[30px]">
@@ -108,7 +113,7 @@ export default function ContactForm() {
         <div aria-live="polite">
           {sent ? (
             <p className="mt-5 rounded-xl border border-[#CDE9D6] bg-[#F1FAF4] px-4 py-3 text-[13px] text-[#1F6B3A]">
-              {t("success", contactMessage || "Thank you. Your message has been sent — we'll be in touch shortly.")}
+              {t("success", contactMessage || ts("contact.sent", "Thank you. Your message has been sent — we'll be in touch shortly."))}
             </p>
           ) : null}
           {error ? (
@@ -123,7 +128,7 @@ export default function ContactForm() {
           disabled={isSendingContact}
           className="sf-btn sf-btn-primary mt-6 w-full sm:w-auto"
         >
-          {isSendingContact ? "Sending…" : t("submit", "Send message")}
+          {isSendingContact ? ts("contact.sending", "Sending…") : t("submit", ts("contact.send", "Send message"))}
         </button>
       </form>
     </div>

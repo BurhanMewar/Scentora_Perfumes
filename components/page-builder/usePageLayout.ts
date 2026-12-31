@@ -4,7 +4,9 @@ import { createContext, createElement, type ReactNode, useCallback, useContext, 
 import { fetchPageLayouts, selectPageLayout, selectPageLayoutStatus, type PageLayoutStatus } from "@/slice/PageLayoutSlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import type { PageContent } from "@/types/models";
-import { defaultPageContent, defaultText, fillPlaceholders, isDefaultContent, textsWithDefaults } from "./catalog";
+import { defaultText, fillPlaceholders, isDefaultContent, textsWithDefaults } from "./catalog";
+
+const NO_CONTENT: PageContent = { sections: [], texts: {} };
 
 /**
  * Editor preview: layouts given here (the working copies) win over the published ones, so the same
@@ -21,19 +23,25 @@ export function useIsPagePreview() {
 }
 
 export interface ResolvedPageLayout {
-  /** Published content (or the preview draft); the catalog default while loading or when unavailable. */
+  /** Published content (or the preview draft); empty while loading or when the page has no layout. */
   content: PageContent;
   /** Visible sections only. */
   sections: PageContent["sections"];
   texts: Record<string, string>;
-  /** "api" = published layout, "preview" = editor working copy, "default" = catalog fallback. */
+  /** "api" = published layout, "preview" = editor working copy, "default" = nothing from the API (no sections). */
   source: "api" | "preview" | "default";
   status: PageLayoutStatus | null;
+  /** True until the API answered (show a skeleton/loader, not invented content). */
+  loading: boolean;
   /** True when what is shown equals the catalog default (pages with richer built-in copy keep it then). */
   isDefault: boolean;
 }
 
-/** Published layout of a page (fetched once per session), falling back to the catalog default. */
+/**
+ * Published layout of a page (fetched once per session). Content only ever comes from the API: while it loads,
+ * or when the page has no published layout, there are no sections (callers show a loader / empty state).
+ * Label texts still fall back to the catalog's defaults (they are UI labels, not content).
+ */
 export function usePageLayout(key: string): ResolvedPageLayout {
   const dispatch = useAppDispatch();
   const preview = useContext(PreviewLayoutsContext);
@@ -47,13 +55,14 @@ export function usePageLayout(key: string): ResolvedPageLayout {
 
   return useMemo(() => {
     const source = previewContent ? "preview" : published ? "api" : "default";
-    const content = previewContent ?? published?.content ?? defaultPageContent(key);
+    const content = previewContent ?? published?.content ?? NO_CONTENT;
     return {
       content,
       sections: (content.sections ?? []).filter((section) => section.enabled),
       texts: textsWithDefaults(key, content.texts),
       source,
       status,
+      loading: !previewContent && !published && (status === null || status === "loading"),
       isDefault: isDefaultContent(key, content),
     };
   }, [key, previewContent, published, status]);

@@ -4,7 +4,7 @@ import type { ApiResponse, Portal, QueryParams } from "@/types/api";
 type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 /** Fired when a session can't be refreshed, so the UI can send the user to sign in. */
-export const SESSION_EXPIRED_EVENT = "scentora:session-expired";
+export const SESSION_EXPIRED_EVENT = "scentub:session-expired";
 
 /** Drops undefined/null/empty values and stringifies the rest for the query string. */
 function toParams(query?: QueryParams) {

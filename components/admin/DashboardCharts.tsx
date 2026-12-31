@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { adminLocale, useAdminI18n } from "./i18n";
 
 /** Hand-rolled SVG charts for the dashboard (no chart dependency). Colours validated against the ivory surface. */
 export const CHART = {
@@ -35,7 +36,7 @@ function niceMax(value: number) {
 }
 
 const compact = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(n % 1000 ? 1 : 0)}k` : String(Number(n.toFixed(2))));
-const dayLabel = (iso: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString("en-GB", opts);
+const dayLabel = (iso: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(adminLocale(), opts);
 
 export interface TrendPoint {
   date: string;
@@ -44,8 +45,12 @@ export interface TrendPoint {
   orders?: number;
 }
 
-/** This period (gold area) vs the previous one (dashed line), crosshair + tooltip on hover. */
+/**
+ * This period (gold area) vs the previous one (dashed line), crosshair + tooltip on hover.
+ * The plot stays left-to-right in Arabic too (time runs left → right on the axis); legend and tooltip text follow the UI direction.
+ */
 export function AreaTrend({ points, format, height = 220 }: { points: TrendPoint[]; format: (n: number) => string; height?: number }) {
+  const { t, dir } = useAdminI18n();
   const [ref, width] = useWidth<HTMLDivElement>(640);
   const [hover, setHover] = useState<number | null>(null);
   const hasPrevious = points.some((p) => p.previous !== undefined);
@@ -65,15 +70,16 @@ export function AreaTrend({ points, format, height = 220 }: { points: TrendPoint
     <div ref={ref} className="relative">
       {hasPrevious ? (
         <div className="mb-2 flex items-center gap-4 text-xs text-[#5E5A52]">
-          <span className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm" style={{ background: CHART.current }} aria-hidden="true" />This period</span>
-          <span className="flex items-center gap-1.5"><span className="h-0 w-4 border-t-2 border-dashed" style={{ borderColor: CHART.previous }} aria-hidden="true" />Previous period</span>
+          <span className="flex items-center gap-1.5"><span className="h-2 w-4 rounded-sm" style={{ background: CHART.current }} aria-hidden="true" />{t("dashboard.chart.this_period", "This period")}</span>
+          <span className="flex items-center gap-1.5"><span className="h-0 w-4 border-t-2 border-dashed" style={{ borderColor: CHART.previous }} aria-hidden="true" />{t("dashboard.chart.previous_period", "Previous period")}</span>
         </div>
       ) : null}
+      <div dir="ltr" className="relative">
       <svg
         width={width}
         height={height}
         role="img"
-        aria-label="Revenue trend"
+        aria-label={t("dashboard.revenue_trend", "Revenue trend")}
         className="block touch-none"
         onMouseLeave={() => setHover(null)}
         onMouseMove={(e) => {
@@ -107,13 +113,14 @@ export function AreaTrend({ points, format, height = 220 }: { points: TrendPoint
         ) : null}
       </svg>
       {active && hover !== null ? (
-        <div className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-xl border border-[#EFE5D2] bg-white px-3 py-2 text-xs shadow-lg" style={{ left: Math.min(Math.max(x(hover), 70), width - 70), top: hasPrevious ? 28 : 4 }}>
+        <div dir={dir} className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-xl border border-[#EFE5D2] bg-white px-3 py-2 text-start text-xs shadow-lg" style={{ left: Math.min(Math.max(x(hover), 70), width - 70), top: 4 }}>
           <p className="font-medium text-[#0B0B0B]">{dayLabel(active.date, { weekday: "short", day: "numeric", month: "short" })}</p>
           <p className="text-[#2A2620]">{format(active.current)}</p>
-          {active.previous !== undefined ? <p className="text-[#7A7266]">Previous: {format(active.previous)}</p> : null}
-          {active.orders !== undefined ? <p className="text-[#7A7266]">{active.orders} order{active.orders === 1 ? "" : "s"}</p> : null}
+          {active.previous !== undefined ? <p className="text-[#7A7266]">{t("dashboard.chart.previous_value", "Previous: {value}", { value: format(active.previous) })}</p> : null}
+          {active.orders !== undefined ? <p className="text-[#7A7266]">{active.orders === 1 ? t("dashboard.chart.one_order", "1 order") : t("dashboard.chart.orders", "{count} orders", { count: active.orders })}</p> : null}
         </div>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -185,7 +192,7 @@ export function Donut({ slices, centerLabel, centerValue, size = 132 }: { slices
             <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: s.color }} aria-hidden="true" />
             <span className="flex-1 truncate text-[#4A443B]">{s.label}</span>
             <span className="font-medium text-[#0B0B0B]">{s.value.toLocaleString("en-GB")}</span>
-            <span className="w-10 text-right text-xs text-[#8F8676]">{total ? `${Math.round((s.value / total) * 100)}%` : "—"}</span>
+            <span className="w-10 text-end text-xs text-[#8F8676]">{total ? `${Math.round((s.value / total) * 100)}%` : "—"}</span>
           </li>
         ))}
       </ul>

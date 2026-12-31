@@ -3,6 +3,7 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { TextField } from "@/components/admin/form";
+import { useAdminT } from "@/components/admin/i18n";
 import type { PageBuilderCatalog, PageContent, PageDefinition, PageSettingValue } from "@/types/models";
 import FieldControl from "./FieldControl";
 import { type MappedErrors, ruleFor } from "./contentOps";
@@ -28,6 +29,7 @@ export default function SettingsPanel({
   onSetting: (sectionId: string, key: string, value: PageSettingValue) => void;
   onText: (key: string, value: string) => void;
 }) {
+  const t = useAdminT();
   if (selected === TEXTS_SELECTION) return <TextsForm page={page} content={content} errors={errors} canEdit={canEdit} onText={onText} />;
 
   const section = content.sections.find((s) => s.id === selected);
@@ -35,8 +37,12 @@ export default function SettingsPanel({
     return (
       <div className="grid h-full place-items-center px-8 text-center">
         <div>
-          <p className="font-[family-name:var(--font-cms-display)] text-xl text-[#0b0b0b]">Select a section</p>
-          <p className="mt-2 text-sm text-[#8F8676]">Choose a section on the left to edit its content{Object.keys(page.text_keys).length ? ", or open Page texts for the labels" : ""}.</p>
+          <p className="font-[family-name:var(--font-cms-display)] text-xl text-[#0b0b0b]">{t("page_builder.settings.select", "Select a section")}</p>
+          <p className="mt-2 text-sm text-[#8F8676]">
+            {Object.keys(page.text_keys).length
+              ? t("page_builder.settings.select_hint_texts", "Choose a section on the left to edit its content, or open Page texts for the labels.")
+              : t("page_builder.settings.select_hint", "Choose a section on the left to edit its content.")}
+          </p>
         </div>
       </div>
     );
@@ -49,7 +55,7 @@ export default function SettingsPanel({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="border-b border-[#ece4d4] px-5 pb-4 pt-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">{rule?.fixed ? "Fixed section" : section.enabled ? "Section" : "Hidden section"}</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">{rule?.fixed ? t("page_builder.sections.fixed", "Fixed section") : section.enabled ? t("page_builder.settings.section", "Section") : t("page_builder.settings.hidden_section", "Hidden section")}</p>
         <h2 className="mt-1 font-[family-name:var(--font-cms-display)] text-2xl text-[#0b0b0b]">{definition?.label ?? section.type}</h2>
         {definition?.description ? <p className="mt-1 text-xs leading-relaxed text-[#8F8676]">{definition.description}</p> : null}
         {general.length ? (
@@ -75,7 +81,7 @@ export default function SettingsPanel({
             />
           ))
         ) : (
-          <p className="text-sm text-[#8F8676]">This section type is not in the catalog any more; it is not shown on the storefront.</p>
+          <p className="text-sm text-[#8F8676]">{t("page_builder.settings.unknown_type", "This section type is not in the catalog any more; it is not shown on the storefront.")}</p>
         )}
       </fieldset>
     </div>
@@ -95,6 +101,7 @@ function TextsForm({
   canEdit: boolean;
   onText: (key: string, value: string) => void;
 }) {
+  const t = useAdminT();
   const [query, setQuery] = useState("");
   const entries = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -106,17 +113,17 @@ function TextsForm({
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="border-b border-[#ece4d4] px-5 pb-4 pt-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">Labels</p>
-        <h2 className="mt-1 font-[family-name:var(--font-cms-display)] text-2xl text-[#0b0b0b]">Page texts</h2>
-        <p className="mt-1 text-xs leading-relaxed text-[#8F8676]">Buttons, headings and messages on this page, exactly as the storefront shows them.</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8a6a35]">{t("page_builder.labels_only", "Labels")}</p>
+        <h2 className="mt-1 font-[family-name:var(--font-cms-display)] text-2xl text-[#0b0b0b]">{t("page_builder.texts.title", "Page texts")}</h2>
+        <p className="mt-1 text-xs leading-relaxed text-[#8F8676]">{t("page_builder.texts.intro", "Buttons, headings and messages on this page, exactly as the storefront shows them.")}</p>
         <label className="relative mt-3 block">
-          <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#a39a88]" />
+          <Search size={14} className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-[#a39a88]" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Find a label…"
-            aria-label="Find a label"
-            className="h-9 w-full rounded-lg border border-[#ece4d4] bg-white pl-8 pr-3 text-sm outline-none focus:border-[#b08d57]"
+            placeholder={t("page_builder.texts.find_placeholder", "Find a label…")}
+            aria-label={t("page_builder.texts.find", "Find a label")}
+            className="h-9 w-full rounded-lg border border-[#ece4d4] bg-white ps-8 pe-3 text-sm outline-none focus:border-[#b08d57]"
           />
         </label>
       </div>
@@ -136,7 +143,7 @@ function TextsForm({
                     {def.help ? <span className="block">{def.help}</span> : null}
                     {changed ? (
                       <button type="button" className="text-[#8a6a35] underline-offset-2 hover:underline" onClick={() => onText(key, def.default)}>
-                        Reset to “{def.default.length > 40 ? `${def.default.slice(0, 40)}…` : def.default}”
+                        {t("page_builder.texts.reset_to", "Reset to “{value}”", { value: def.default.length > 40 ? `${def.default.slice(0, 40)}…` : def.default })}
                       </button>
                     ) : null}
                   </>
@@ -147,7 +154,7 @@ function TextsForm({
             </div>
           );
         })}
-        {!entries.length ? <p className="text-sm text-[#8F8676]">No label matches “{query}”.</p> : null}
+        {!entries.length ? <p className="text-sm text-[#8F8676]">{t("page_builder.texts.no_match", "No label matches “{query}”.", { query })}</p> : null}
       </fieldset>
     </div>
   );

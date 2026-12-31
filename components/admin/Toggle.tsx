@@ -22,7 +22,7 @@ export default function Toggle({
         onChange={(e) => onChange(e.target.checked)}
         aria-label={label}
       />
-      <span className="relative h-5 w-9 rounded-full bg-[#D9CFBC] transition peer-checked:bg-[#0B0B0B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#B08D57] after:absolute after:left-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-4" />
+      <span className="relative h-5 w-9 rounded-full bg-[#D9CFBC] transition peer-checked:bg-[#0B0B0B] peer-focus-visible:ring-2 peer-focus-visible:ring-[#B08D57] after:absolute after:start-0.5 after:top-0.5 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4" />
     </label>
   );
 }

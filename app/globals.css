@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /*
- * Scentora "Luxe" theme: white, ink and champagne gold.
+ * Scentub "Luxe" theme: white, ink and champagne gold.
  * Old token names (pageBg, accent, textPrimary, cardBg…) are kept and re-pointed
  * so legacy pages pick up the new look without edits.
  */
@@ -289,10 +289,10 @@ textarea.sf-input {
 .sf-prose b,
 .sf-prose strong { font-weight: 600; color: var(--sf-ink); }
 .sf-prose ul,
-.sf-prose ol { padding-left: 1.4em; }
+.sf-prose ol { padding-inline-start: 1.4em; }
 .sf-prose ul { list-style: disc; }
 .sf-prose ol { list-style: decimal; }
-.sf-prose li { padding-left: 0.25em; }
+.sf-prose li { padding-inline-start: 0.25em; }
 .sf-prose li + li { margin-top: 0.35em; }
 .sf-prose li::marker { color: var(--sf-gold); }
 
@@ -324,7 +324,20 @@ textarea.sf-input {
   from { opacity: 0; transform: translateY(-6px) scale(0.98); }
   to { opacity: 1; transform: none; }
 }
+/* Drawers that slide in from the start / end edge (left / right in LTR, mirrored in RTL). */
+@keyframes sf-slide-start {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes sf-slide-end {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+[dir="rtl"] .sf-anim-start { animation-name: sf-slide-end; }
+[dir="rtl"] .sf-anim-end { animation-name: sf-slide-start; }
 .sf-anim-fade { animation: sf-fade-in 0.2s ease-out both; }
+.sf-anim-start { animation: sf-slide-start 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.sf-anim-end { animation: sf-slide-end 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .sf-anim-left { animation: sf-slide-left 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .sf-anim-right { animation: sf-slide-right 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .sf-anim-up { animation: sf-slide-up 0.32s cubic-bezier(0.22, 1, 0.36, 1) both; }
@@ -337,6 +350,8 @@ textarea.sf-input {
   .sf-anim-left,
   .sf-anim-right,
   .sf-anim-up,
+  .sf-anim-start,
+  .sf-anim-end,
   .sf-anim-pop {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
@@ -344,4 +359,46 @@ textarea.sf-input {
     scroll-behavior: auto !important;
   }
 }
+}
+
+/* ======================================================================================
+ * Arabic (and any RTL language): Arabic faces, no letter-spacing / uppercase tracking
+ * (spacing letters apart breaks the joined Arabic script).
+ * ==================================================================================== */
+html[lang="ar"] {
+  --font-body: var(--font-ar-sans), "Tajawal", var(--font-jost), system-ui, sans-serif;
+  --font-heading: var(--font-ar-display), "Amiri", var(--font-bodoni), Georgia, serif;
+  --font-display: var(--font-ar-display), "Amiri", var(--font-bodoni), Georgia, serif;
+}
+html[lang="ar"] body {
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+html[lang="ar"] .font-display,
+html[lang="ar"] .sf-prose h2,
+html[lang="ar"] .sf-prose h3 {
+  font-family: var(--font-display);
+}
+html[lang="ar"] .sf-root *,
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .sf-btn,
+html[lang="ar"] .sf-chip,
+html[lang="ar"] .sf-label,
+html[lang="ar"] .sf-prose h4 {
+  letter-spacing: normal !important;
+}
+html[lang="ar"] .eyebrow {
+  font-size: 13px;
+}
+html[lang="ar"] .sf-btn,
+html[lang="ar"] .sf-chip {
+  font-size: 13px;
+}
+html[lang="ar"] .sf-label {
+  font-size: 13px;
+}
+/* Latin-only marks (wordmark, codes, emails, phone numbers) keep their tracking. */
+html[lang="ar"] .sf-root [dir="ltr"],
+html[lang="ar"] .sf-root [dir="ltr"] * {
+  letter-spacing: revert-layer !important;
 }

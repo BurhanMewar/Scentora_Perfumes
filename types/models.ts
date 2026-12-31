@@ -1,5 +1,5 @@
 /**
- * Resource shapes returned by the Scentora API (snake_case, ids and money as strings).
+ * Resource shapes returned by the Scentub API (snake_case, ids and money as strings).
  * Request bodies are the *Input types next to each resource.
  */
 import type { Id, IsoDate, ListQuery, Money } from "./api";

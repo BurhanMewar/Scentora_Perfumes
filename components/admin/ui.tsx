@@ -6,8 +6,9 @@ import type { PaginationMeta } from "@/types/api";
 import { useAdminTrail, useSetCrumb } from "./breadcrumbs";
 import { MistSparkles } from "./PerfumeSprayArt";
 import ScentLoader from "@/components/ui/ScentLoader";
+import { adminLocale, useAdminT } from "./i18n";
 
-/** Scentora CMS design tokens (champagne glass: cream canvas, ivory glass cards, gold accents). */
+/** Scentub CMS design tokens (champagne glass: cream canvas, ivory glass cards, gold accents). */
 export const cms = {
   ink: "#0B0B0B",
   gold: "#B08D57",
@@ -43,9 +44,10 @@ export function formatMoney(value: string | number | null | undefined) {
   return `KWD ${Number(value).toLocaleString("en-KW", { minimumFractionDigits: 3, maximumFractionDigits: 3 })}`;
 }
 
+/** Date in the UI language (Arabic month names with Latin digits). */
 export function formatDate(value: string | null | undefined) {
   if (!value) return "—";
-  return new Date(value).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  return new Date(value).toLocaleDateString(adminLocale(), { day: "2-digit", month: "short", year: "numeric" });
 }
 
 export const humanize = (value: string) => value.replace(/_/g, " ").toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
@@ -90,10 +92,11 @@ export function CardHeader({ title, action, icon }: { title: string; action?: Re
 }
 
 /** "View all →" link for card headers. */
-export function ViewAll({ href, label = "View all" }: { href: string; label?: string }) {
+export function ViewAll({ href, label }: { href: string; label?: string }) {
+  const t = useAdminT();
   return (
     <Link href={href} className="text-xs font-medium text-[#8A6A35] transition hover:text-[#0B0B0B]">
-      {label} <span aria-hidden="true">→</span>
+      {label ?? t("common.view_all", "View all")} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
     </Link>
   );
 }
@@ -168,16 +171,25 @@ const ORDER_TONES: Record<string, Tone> = {
   SPAM: "neutral",
 };
 
+/** Label for a fixed API enum (order/payment/inquiry status…): `status.<value>` in the admin catalogue. */
+export function useStatusLabel() {
+  const t = useAdminT();
+  return (status: string) => t(`status.${status.toLowerCase()}`, humanize(status));
+}
+
 export function StatusBadge({ status }: { status: string }) {
-  return <Badge tone={ORDER_TONES[status] ?? "neutral"}>{humanize(status)}</Badge>;
+  const label = useStatusLabel();
+  return <Badge tone={ORDER_TONES[status] ?? "neutral"}>{label(status)}</Badge>;
 }
 
-export function ActiveBadge({ active, on = "Active", off = "Inactive" }: { active: boolean; on?: string; off?: string }) {
-  return <Badge tone={active ? "green" : "neutral"}>{active ? on : off}</Badge>;
+export function ActiveBadge({ active, on, off }: { active: boolean; on?: string; off?: string }) {
+  const t = useAdminT();
+  return <Badge tone={active ? "green" : "neutral"}>{active ? (on ?? t("common.active", "Active")) : (off ?? t("common.inactive", "Inactive"))}</Badge>;
 }
 
-export function Spinner({ label = "Loading" }: { label?: string }) {
-  return <ScentLoader label={label} />;
+export function Spinner({ label }: { label?: string }) {
+  const t = useAdminT();
+  return <ScentLoader label={label ?? t("common.loading", "Loading")} />;
 }
 
 export function EmptyState({ title, description }: { title: string; description?: string }) {
@@ -200,14 +212,15 @@ export function Alert({ children, tone = "red" }: { children: ReactNode; tone?: 
 }
 
 export function Pagination({ meta, onPage }: { meta: PaginationMeta | null; onPage: (page: number) => void }) {
+  const t = useAdminT();
   if (!meta || meta.totalPages <= 1) {
-    return meta ? <p className="px-5 py-4 text-xs text-[#5E5A52]">{meta.totalItems} total</p> : null;
+    return meta ? <p className="px-5 py-4 text-xs text-[#5E5A52]">{t("common.total_count", "{count} total", { count: meta.totalItems })}</p> : null;
   }
   return (
-    <nav aria-label="Pages" className="flex items-center justify-between gap-3 border-t border-[#EFE5D2] px-5 py-3 text-sm">
-      <span className="text-xs text-[#5E5A52]">{meta.totalItems} total</span>
+    <nav aria-label={t("common.pages", "Pages")} className="flex items-center justify-between gap-3 border-t border-[#EFE5D2] px-5 py-3 text-sm">
+      <span className="text-xs text-[#5E5A52]">{t("common.total_count", "{count} total", { count: meta.totalItems })}</span>
       <div className="flex items-center gap-1 rounded-full border border-[#EFE5D2] bg-white/70 p-1">
-        <button type="button" aria-label="Previous page" disabled={!meta.hasPreviousPage} onClick={() => onPage(meta.page - 1)} className="grid h-8 w-8 place-items-center rounded-full text-[#5E5A52] hover:bg-[#F6EEDD] disabled:opacity-30">‹</button>
+        <button type="button" aria-label={t("common.previous_page", "Previous page")} disabled={!meta.hasPreviousPage} onClick={() => onPage(meta.page - 1)} className="grid h-8 w-8 place-items-center rounded-full text-[#5E5A52] hover:bg-[#F6EEDD] disabled:opacity-30"><span className="rtl:-scale-x-100" aria-hidden="true">‹</span></button>
         {pageWindow(meta.page, meta.totalPages).map((n, i) =>
           n === null ? (
             <span key={`gap-${i}`} className="px-1 text-xs text-[#8F8676]">…</span>
@@ -217,7 +230,7 @@ export function Pagination({ meta, onPage }: { meta: PaginationMeta | null; onPa
             </button>
           ),
         )}
-        <button type="button" aria-label="Next page" disabled={!meta.hasNextPage} onClick={() => onPage(meta.page + 1)} className="grid h-8 w-8 place-items-center rounded-full text-[#5E5A52] hover:bg-[#F6EEDD] disabled:opacity-30">›</button>
+        <button type="button" aria-label={t("common.next_page", "Next page")} disabled={!meta.hasNextPage} onClick={() => onPage(meta.page + 1)} className="grid h-8 w-8 place-items-center rounded-full text-[#5E5A52] hover:bg-[#F6EEDD] disabled:opacity-30"><span className="rtl:-scale-x-100" aria-hidden="true">›</span></button>
       </div>
     </nav>
   );
@@ -230,15 +243,16 @@ function pageWindow(page: number, total: number): (number | null)[] {
   return sorted.flatMap((n, i) => (i && n - sorted[i - 1] > 1 ? [null, n] : [n]));
 }
 
-export function SearchInput({ value, onChange, placeholder = "Search…" }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+export function SearchInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
+  const t = useAdminT();
   return (
     <label className="relative block w-full max-w-xs">
-      <span className="sr-only">Search</span>
+      <span className="sr-only">{t("common.search", "Search")}</span>
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t("common.search_placeholder", "Search…")}
         className="h-10 w-full rounded-xl border border-[#E2D6BF] bg-white/80 px-3 text-[13px] outline-none transition focus:border-[#B08D57] focus:bg-white"
       />
     </label>
@@ -279,6 +293,7 @@ export function TableCard({ children }: { children: ReactNode }) {
 
 /** Bottom of an infinite list: sentinel watched by an IntersectionObserver rooted on the scroll box. */
 function InfiniteFooter({ scroll, loaded, rootRef, colSpan }: { scroll: InfiniteScroll; loaded: number; rootRef: RefObject<HTMLDivElement | null>; colSpan: number }) {
+  const t = useAdminT();
   const sentinelRef = useRef<HTMLTableRowElement>(null);
   const { hasMore, isLoadingMore, onLoadMore } = scroll;
   const loadRef = useRef(onLoadMore);
@@ -303,18 +318,17 @@ function InfiniteFooter({ scroll, loaded, rootRef, colSpan }: { scroll: Infinite
         {isLoadingMore ? (
           <span className="inline-flex items-center gap-2" role="status">
             <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#ECE4D4] border-t-[#B08D57]" aria-hidden="true" />
-            Loading more…
+            {t("common.loading_more", "Loading more…")}
           </span>
         ) : hasMore ? (
           <span className="inline-flex items-center gap-3">
-            Showing {loaded}
-            {scroll.total ? ` of ${scroll.total}` : ""}
+            {scroll.total ? t("common.showing_of", "Showing {loaded} of {total}", { loaded, total: scroll.total }) : t("common.showing", "Showing {loaded}", { loaded })}
             <button type="button" onClick={onLoadMore} className="min-h-8 rounded-lg border border-[#D9CFBC] bg-white px-3 text-xs font-medium text-[#0B0B0B] hover:border-[#B08D57]">
-              Load more
+              {t("common.load_more", "Load more")}
             </button>
           </span>
         ) : (
-          `All ${scroll.total ?? loaded} loaded`
+          t("common.all_loaded", "All {count} loaded", { count: scroll.total ?? loaded })
         )}
       </td>
     </tr>
@@ -330,7 +344,7 @@ export function DataTable<T extends object>({
   columns,
   rowKey,
   isLoading,
-  empty = "Nothing here yet",
+  empty,
   scroll,
   boxClassName = SCROLL_BOX_HEIGHT,
 }: {
@@ -343,15 +357,16 @@ export function DataTable<T extends object>({
   /** Height classes for the scroll box (infinite mode). */
   boxClassName?: string;
 }) {
+  const t = useAdminT();
   const boxRef = useRef<HTMLDivElement>(null);
   if (isLoading && !rows.length) return <Spinner />;
-  if (!rows.length) return <EmptyState title={empty} />;
+  if (!rows.length) return <EmptyState title={empty ?? t("common.empty", "Nothing here yet")} />;
   const thSticky = scroll ? "sticky top-0 z-10 bg-[#FBF7EF] shadow-[inset_0_-1px_0_#EFE5D2]" : "";
   return (
     <div ref={boxRef} className={scroll ? `relative overflow-auto overscroll-contain ${boxClassName}` : "relative overflow-x-auto"}>
       <table className="w-full min-w-[640px] border-collapse text-sm">
         <thead>
-          <tr className="bg-[#FBF7EF]/80 text-left text-[11px] uppercase tracking-[0.14em] text-[#7A7266]">
+          <tr className="bg-[#FBF7EF]/80 text-start text-[11px] uppercase tracking-[0.14em] text-[#7A7266]">
             {columns.map((c) => (
               <th key={c.key} scope="col" className={`px-5 py-3 font-medium ${thSticky} ${c.className ?? ""}`}>
                 {c.header}

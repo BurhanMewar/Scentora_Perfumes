@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
+import { msg, tm, useAdminT } from "@/components/admin/i18n";
 
-export const UNSAVED_MESSAGE = "You have unsaved changes on this page. Leave without saving?";
+/** Default confirm text (translated at use: `tm(t, UNSAVED_MESSAGE)`). */
+export const UNSAVED_MESSAGE = msg("page_builder.unsaved.leave", "You have unsaved changes on this page. Leave without saving?");
 
 /**
  * Warns before leaving with unsaved edits: the browser prompt on reload / tab close, and a confirm on
  * in-app link clicks (the App Router has no navigation-blocking API, so links are intercepted in the capture phase).
+ * `message` overrides the confirm text (already translated).
  */
-export function useUnsavedChangesWarning(dirty: boolean) {
+export function useUnsavedChangesWarning(dirty: boolean, message?: string) {
+  const t = useAdminT();
+  const text = message ?? tm(t, UNSAVED_MESSAGE);
   useEffect(() => {
     if (!dirty) return;
     function onBeforeUnload(event: BeforeUnloadEvent) {
@@ -23,7 +28,7 @@ export function useUnsavedChangesWarning(dirty: boolean) {
       if (!href || href.startsWith("#")) return;
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin || (url.pathname === window.location.pathname && url.search === window.location.search)) return;
-      if (!window.confirm(UNSAVED_MESSAGE)) {
+      if (!window.confirm(text)) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -34,5 +39,5 @@ export function useUnsavedChangesWarning(dirty: boolean) {
       window.removeEventListener("beforeunload", onBeforeUnload);
       document.removeEventListener("click", onClick, true);
     };
-  }, [dirty]);
+  }, [dirty, text]);
 }
