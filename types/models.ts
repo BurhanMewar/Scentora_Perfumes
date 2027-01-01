@@ -219,6 +219,9 @@ export interface ProductQuery extends ListQuery {
   best_seller?: boolean;
   featured?: boolean;
   sort?: ProductSort;
+  /** Inclusive bounds on the card price (lowest active variant price). */
+  min_price?: number;
+  max_price?: number;
 }
 
 // ================================================================== reviews
@@ -1081,6 +1084,8 @@ export interface PageFieldDefinition {
   required?: boolean;
   max_length?: number;
   max_items?: number;
+  /** list / link_list: fewest items (the editor won't remove the last ones). */
+  min_items?: number;
   min?: number;
   max?: number;
   options?: { value: string; label: string }[];

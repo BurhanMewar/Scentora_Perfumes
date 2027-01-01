@@ -196,6 +196,9 @@ function ProductSourceInput({
 
 // ---- list (repeater) ----------------------------------------------------------------------------------
 
+/** Starting value of a required colour in a newly added repeater item (the brand gold). */
+const NEW_ITEM_COLOR = "#B08D57";
+
 function ListInput({
   def,
   value,
@@ -218,7 +221,16 @@ function ListInput({
   const t = useAdminT();
   const max = def.max_items ?? catalog.limits.LIST_MAX_ITEMS;
   const fields = def.item_fields ?? [];
-  const blank = () => Object.fromEntries(fields.map((f) => [f.key, f.kind === "link_list" ? [] : f.kind === "boolean" ? false : ""])) as PageSettings;
+  const min = def.min_items ?? 0;
+  const blankValue = (f: PageFieldDefinition): PageSettingValue => {
+    if (f.kind === "link_list" || f.kind === "list") return [];
+    if (f.kind === "boolean") return false;
+    if (f.kind === "number") return null;
+    if (f.kind === "select") return f.options?.[0]?.value ?? null;
+    if (f.kind === "color") return f.required ? NEW_ITEM_COLOR : "";
+    return "";
+  };
+  const blank = () => Object.fromEntries(fields.map((f) => [f.key, blankValue(f)])) as PageSettings;
   return (
     <div className="space-y-3">
       {value.map((item, i) => (
@@ -234,7 +246,7 @@ function ListInput({
               <IconButton label={t("page_builder.sections.move_down", "Move down")} disabled={disabled || i === value.length - 1} onClick={() => onChange(move(value, i, i + 1))}>
                 <ArrowDown size={14} />
               </IconButton>
-              <IconButton label={t("page_builder.field.remove_item", "Remove item")} tone="danger" disabled={disabled} onClick={() => onChange(value.filter((_, j) => j !== i))}>
+              <IconButton label={t("page_builder.field.remove_item", "Remove item")} tone="danger" disabled={disabled || value.length <= min} onClick={() => onChange(value.filter((_, j) => j !== i))}>
                 <Trash2 size={14} />
               </IconButton>
             </div>

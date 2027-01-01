@@ -14,6 +14,7 @@ import {
 } from "./sections/CatalogSections";
 import { FaqListSection, ImageWithTextSection, NewsletterSection, PageHeaderSection, RichTextSection } from "./sections/ContentSections";
 import HeroSection from "./sections/HeroSection";
+import { CardGridSection, RichTextImageSection, ShopByPriceSection } from "./sections/MerchSections";
 import { PageSectionsContext, type PageSectionsContextValue } from "./sections/shared";
 
 export type SectionComponent = ComponentType<{ settings: PageSettings; defaults?: PageSettings }>;
@@ -39,6 +40,9 @@ export const SECTION_COMPONENTS: Record<string, SectionComponent | null> = {
   newsletter: NewsletterSection,
   page_header: PageHeaderSection,
   faq_list: FaqListSection,
+  shop_by_price: ShopByPriceSection,
+  card_grid: CardGridSection,
+  rich_text_image: RichTextImageSection,
 };
 
 /** Settings of the same section in the page's catalog default (by id, else the first of its type). */

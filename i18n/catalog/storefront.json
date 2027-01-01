@@ -1019,6 +1019,22 @@
     "en": "fragrances",
     "ar": "العطور"
   },
+  "listing.price_between": {
+    "en": "{min} – {max}",
+    "ar": "{min} – {max}"
+  },
+  "listing.price_eyebrow": {
+    "en": "Shop by price",
+    "ar": "تسوّق حسب السعر"
+  },
+  "listing.price_from": {
+    "en": "From {price}",
+    "ar": "من {price}"
+  },
+  "listing.price_under": {
+    "en": "Under {price}",
+    "ar": "أقل من {price}"
+  },
   "listing.results_count": {
     "en": "{count} fragrances",
     "ar": "{count} عطر"

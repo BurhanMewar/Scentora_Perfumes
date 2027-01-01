@@ -880,6 +880,411 @@
     "title": "Frequently asked questions",
     "intro": ""
    }
+  },
+  {
+   "type": "shop_by_price",
+   "label": "Shop by price",
+   "description": "Coloured price tiles (\"Under 25 KWD\"), each with its own link.",
+   "fields": [
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "subtitle",
+     "label": "Subtitle",
+     "kind": "text",
+     "max_length": 200
+    },
+    {
+     "key": "currency",
+     "label": "Currency label",
+     "kind": "text",
+     "required": true,
+     "max_length": 12,
+     "help": "Shown after each amount, e.g. KWD"
+    },
+    {
+     "key": "boxes",
+     "label": "Price tiles",
+     "kind": "list",
+     "required": true,
+     "min_items": 1,
+     "max_items": 12,
+     "item_fields": [
+      {
+       "key": "amount",
+       "label": "Amount",
+       "kind": "number",
+       "required": true,
+       "min": 1,
+       "max": 100000
+      },
+      {
+       "key": "label",
+       "label": "Label",
+       "kind": "text",
+       "max_length": 30,
+       "help": "Small line above the amount, e.g. Under"
+      },
+      {
+       "key": "background",
+       "label": "Background colour",
+       "kind": "color",
+       "required": true
+      },
+      {
+       "key": "text_color",
+       "label": "Text colour",
+       "kind": "color",
+       "help": "Leave empty to pick black or white automatically"
+      },
+      {
+       "key": "href",
+       "label": "Link",
+       "kind": "url",
+       "help": "e.g. /shop or https://…; empty links to the shop"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "title": "Shop by price",
+    "subtitle": "",
+    "currency": "KWD",
+    "boxes": [
+     {
+      "amount": 10,
+      "label": "Under",
+      "background": "#F3E7D3",
+      "text_color": "#3A2E1C",
+      "href": "/shop?max_price=10"
+     },
+     {
+      "amount": 15,
+      "label": "Under",
+      "background": "#E9D3CC",
+      "text_color": "#4A2A24",
+      "href": "/shop?max_price=15"
+     },
+     {
+      "amount": 25,
+      "label": "Under",
+      "background": "#D8E0D2",
+      "text_color": "#27362A",
+      "href": "/shop?max_price=25"
+     },
+     {
+      "amount": 35,
+      "label": "Under",
+      "background": "#D5DCE6",
+      "text_color": "#22304A",
+      "href": "/shop?max_price=35"
+     },
+     {
+      "amount": 50,
+      "label": "Under",
+      "background": "#B08D57",
+      "text_color": "#FFFFFF",
+      "href": "/shop?max_price=50"
+     },
+     {
+      "amount": 65,
+      "label": "Under",
+      "background": "#1C1A17",
+      "text_color": "#E9D9B6",
+      "href": "/shop?max_price=65"
+     }
+    ]
+   }
+  },
+  {
+   "type": "card_grid",
+   "label": "Card grid",
+   "description": "A grid of image cards, each with a title, short text and an optional link.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Title",
+     "kind": "text",
+     "required": true,
+     "max_length": 120
+    },
+    {
+     "key": "subtitle",
+     "label": "Subtitle",
+     "kind": "textarea",
+     "max_length": 300
+    },
+    {
+     "key": "columns",
+     "label": "Columns on desktop",
+     "kind": "select",
+     "options": [
+      {
+       "value": "3",
+       "label": "3 columns"
+      },
+      {
+       "value": "2",
+       "label": "2 columns"
+      },
+      {
+       "value": "4",
+       "label": "4 columns"
+      }
+     ]
+    },
+    {
+     "key": "card_style",
+     "label": "Card style",
+     "kind": "select",
+     "options": [
+      {
+       "value": "image_top",
+       "label": "Image on top, text below"
+      },
+      {
+       "value": "overlay",
+       "label": "Text over the image"
+      }
+     ]
+    },
+    {
+     "key": "cards",
+     "label": "Cards",
+     "kind": "list",
+     "required": true,
+     "min_items": 1,
+     "max_items": 12,
+     "item_fields": [
+      {
+       "key": "title",
+       "label": "Title",
+       "kind": "text",
+       "required": true,
+       "max_length": 80
+      },
+      {
+       "key": "image",
+       "label": "Image",
+       "kind": "image",
+       "required": true
+      },
+      {
+       "key": "image_alt",
+       "label": "Image description",
+       "kind": "text",
+       "max_length": 160
+      },
+      {
+       "key": "text",
+       "label": "Text",
+       "kind": "textarea",
+       "max_length": 300
+      },
+      {
+       "key": "button_label",
+       "label": "Button label",
+       "kind": "text",
+       "max_length": 40,
+       "help": "Optional; shown only when a link is set"
+      },
+      {
+       "key": "href",
+       "label": "Link",
+       "kind": "url",
+       "help": "Makes the whole card clickable"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "eyebrow": "Discover",
+    "title": "Find your signature",
+    "subtitle": "",
+    "columns": "3",
+    "card_style": "image_top",
+    "cards": [
+     {
+      "title": "For her",
+      "image": "/images/Perfume/12.webp",
+      "image_alt": "",
+      "text": "Luminous florals, soft musks and radiant amber.",
+      "button_label": "Shop now",
+      "href": "/shop"
+     },
+     {
+      "title": "For him",
+      "image": "/images/Perfume/30.webp",
+      "image_alt": "",
+      "text": "Smoky oud, leather and dry woods.",
+      "button_label": "Shop now",
+      "href": "/shop"
+     },
+     {
+      "title": "Gift sets",
+      "image": "/images/Perfume/36.webp",
+      "image_alt": "",
+      "text": "Beautifully boxed, ready to give.",
+      "button_label": "Shop now",
+      "href": "/collections"
+     }
+    ]
+   }
+  },
+  {
+   "type": "rich_text_image",
+   "label": "Rich text with image",
+   "description": "Formatted text beside an image, with a button and simple style options.",
+   "fields": [
+    {
+     "key": "eyebrow",
+     "label": "Eyebrow",
+     "kind": "text",
+     "max_length": 80,
+     "help": "Small uppercase line above the title"
+    },
+    {
+     "key": "title",
+     "label": "Heading",
+     "kind": "text",
+     "max_length": 120
+    },
+    {
+     "key": "body",
+     "label": "Text",
+     "kind": "richtext",
+     "required": true
+    },
+    {
+     "key": "image",
+     "label": "Image",
+     "kind": "image"
+    },
+    {
+     "key": "image_alt",
+     "label": "Image description",
+     "kind": "text",
+     "max_length": 160
+    },
+    {
+     "key": "image_position",
+     "label": "Image position",
+     "kind": "select",
+     "options": [
+      {
+       "value": "start",
+       "label": "Image at the start (left in English)"
+      },
+      {
+       "value": "end",
+       "label": "Image at the end (right in English)"
+      },
+      {
+       "value": "none",
+       "label": "No image"
+      }
+     ]
+    },
+    {
+     "key": "link",
+     "label": "Button",
+     "kind": "link"
+    },
+    {
+     "key": "background",
+     "label": "Background colour",
+     "kind": "color",
+     "help": "Leave empty for the standard frosted panel"
+    },
+    {
+     "key": "text_color",
+     "label": "Text colour",
+     "kind": "color",
+     "help": "Leave empty for the standard text colour"
+    },
+    {
+     "key": "align",
+     "label": "Text alignment",
+     "kind": "select",
+     "options": [
+      {
+       "value": "start",
+       "label": "Start"
+      },
+      {
+       "value": "center",
+       "label": "Centre"
+      },
+      {
+       "value": "end",
+       "label": "End"
+      }
+     ]
+    },
+    {
+     "key": "padding",
+     "label": "Vertical spacing",
+     "kind": "select",
+     "options": [
+      {
+       "value": "normal",
+       "label": "Normal"
+      },
+      {
+       "value": "compact",
+       "label": "Compact"
+      },
+      {
+       "value": "spacious",
+       "label": "Spacious"
+      }
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Width",
+     "kind": "select",
+     "options": [
+      {
+       "value": "contained",
+       "label": "Contained"
+      },
+      {
+       "value": "full",
+       "label": "Full width"
+      }
+     ]
+    }
+   ],
+   "defaults": {
+    "eyebrow": "The house",
+    "title": "Crafted with rare ingredients",
+    "body": "Every composition is **blended by hand** and aged before bottling.\n\n- Rare oud and saffron\n- Long-lasting, skin-close sillage",
+    "image": "/images/Perfume/12.webp",
+    "image_alt": "",
+    "image_position": "start",
+    "link": {
+     "label": "Discover",
+     "href": "/shop"
+    },
+    "background": null,
+    "text_color": null,
+    "align": "start",
+    "padding": "normal",
+    "width": "contained"
+   }
   }
  ],
  "pages": [
@@ -1149,6 +1554,18 @@
      "max_instances": 6
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 2
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 4
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 6
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -1317,6 +1734,18 @@
      "max_instances": 2
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 2
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 2
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -1433,6 +1862,18 @@
     },
     {
      "type": "product_carousel",
+     "max_instances": 2
+    },
+    {
+     "type": "shop_by_price",
+     "max_instances": 2
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "rich_text_image",
      "max_instances": 2
     },
     {
@@ -1555,6 +1996,18 @@
      "max_instances": 2
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 2
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 2
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -1674,6 +2127,18 @@
      "max_instances": 2
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 2
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 2
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -1785,6 +2250,18 @@
     },
     {
      "type": "rich_text",
+     "max_instances": 3
+    },
+    {
+     "type": "shop_by_price",
+     "max_instances": 1
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 2
+    },
+    {
+     "type": "rich_text_image",
      "max_instances": 3
     },
     {
@@ -2419,6 +2896,18 @@
      "max_instances": 1
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -2492,6 +2981,18 @@
      "max_instances": 1
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -2558,6 +3059,18 @@
      "max_instances": 1
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -2612,6 +3125,18 @@
     {
      "type": "faq_list",
      "max_instances": 1
+    },
+    {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
     },
     {
      "type": "newsletter",
@@ -2670,6 +3195,18 @@
      "max_instances": 1
     },
     {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
+    },
+    {
      "type": "newsletter",
      "max_instances": 1
     }
@@ -2723,6 +3260,18 @@
     {
      "type": "faq_list",
      "max_instances": 1
+    },
+    {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
     },
     {
      "type": "newsletter",
@@ -2821,6 +3370,18 @@
     {
      "type": "faq_list",
      "max_instances": 1
+    },
+    {
+     "type": "shop_by_price",
+     "max_instances": 3
+    },
+    {
+     "type": "card_grid",
+     "max_instances": 3
+    },
+    {
+     "type": "rich_text_image",
+     "max_instances": 10
     },
     {
      "type": "newsletter",
