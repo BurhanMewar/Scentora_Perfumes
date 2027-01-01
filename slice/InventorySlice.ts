@@ -1,12 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { inventoryAPI } from "@/utils/apiService";
 import type { Id, ListQuery, PaginationMeta } from "@/types/api";
+import type * as M from "@/types/models";
 import type { AdjustStockInput, InventoryRow, StockMovement } from "@/types/models";
 import { andThen, createApiThunk } from "./utils/createApiThunk";
 import { addPagedListCases, appendRows } from "./utils/createCrudSlice";
 import { trackAsync } from "./utils/trackAsync";
 
-type InventoryQuery = ListQuery & { search?: string; low_stock?: boolean };
+type InventoryQuery = M.InventoryQuery;
 
 /** CMS › Catalog › Inventory: stock per size, manual adjustments and the movement history. */
 export interface InventoryState {

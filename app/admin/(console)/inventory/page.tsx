@@ -8,6 +8,9 @@ import { adminLocale, useAdminT } from "@/components/admin/i18n";
 import { useCan } from "@/components/admin/useCan";
 import { useListPage } from "@/components/admin/useListPage";
 import { Badge, Button, Spinner, formatDate, humanize, type Column } from "@/components/admin/ui";
+import { saveBlob } from "@/components/admin/bulk-upload/constants";
+import StockSheetDrawer from "@/components/admin/inventory/StockSheetDrawer";
+import Select from "@/components/ui/Select";
 import {
   adjustStock,
   clearStockHistory,
@@ -20,6 +23,7 @@ import {
   selectInventoryIsAdjusting,
   selectInventoryIsLoading,
   selectInventoryMeta,
+  selectInventoryQuery,
   selectInventoryUpdateError,
   selectStockHistory,
   selectStockHistoryIsLoading,
@@ -27,10 +31,11 @@ import {
   setLowStockThreshold,
 } from "@/slice/InventorySlice";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import type { ListQuery } from "@/types/api";
-import type { InventoryRow } from "@/types/models";
+import type { InventoryFilters, InventoryQuery, InventoryRow, StockStatus } from "@/types/models";
+import { inventoryAPI } from "@/utils/apiService";
 
 const HISTORY_LIMIT = 25;
+const STOCK_STATUSES: StockStatus[] = ["out_of_stock", "low_stock", "in_stock"];
 
 function AdjustCell({ row }: { row: InventoryRow }) {
   const t = useAdminT();
@@ -186,15 +191,41 @@ function InventoryScreen() {
   const error = useAppSelector(selectInventoryError);
   const updateError = useAppSelector(selectInventoryUpdateError);
   const can = useCan("INVENTORY");
+  const dispatch = useAppDispatch();
+  const query = useAppSelector(selectInventoryQuery);
   const params = useSearchParams();
-  const [lowOnly, setLowOnly] = useState(params.get("low_stock") === "1");
+  // ?stock_status=out_of_stock, or the older ?low_stock=1 (dashboard links).
+  const [status, setStatus] = useState<StockStatus | "">(
+    (STOCK_STATUSES as string[]).includes(params.get("stock_status") ?? "") ? (params.get("stock_status") as StockStatus) : params.get("low_stock") === "1" ? "low_stock" : "",
+  );
   const [historyFor, setHistoryFor] = useState<InventoryRow | null>(null);
-  const { search, setSearch, scroll } = useListPage<ListQuery & { search?: string; low_stock?: boolean }>((q) => fetchInventory(q), {
-    filters: lowOnly ? { low_stock: true } : {},
+  const [importOpen, setImportOpen] = useState(false);
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const { search, setSearch, scroll } = useListPage<InventoryQuery>((q) => fetchInventory(q), {
+    filters: status ? { stock_status: status } : {},
     limit: 25,
     more: fetchMoreInventory,
     meta,
   });
+
+  const statusLabel: Record<StockStatus, string> = {
+    in_stock: t("inventory.status.in_stock", "In stock"),
+    low_stock: t("inventory.status.low_stock", "Low stock"),
+    out_of_stock: t("inventory.status.out_of_stock", "Out of stock"),
+  };
+
+  /** Downloads the list as it is filtered now (status + search) as the stock sheet. */
+  async function exportSheet() {
+    setExporting(true);
+    setExportError(null);
+    const filters: InventoryFilters = { ...(status ? { stock_status: status } : {}), ...(search.trim() ? { search: search.trim() } : {}) };
+    const res = await inventoryAPI.exportSheet(filters).catch(() => null);
+    setExporting(false);
+    if (!res) return setExportError(t("inventory.sheet.network_error", "Network error. Please try again."));
+    if ("blob" in res) saveBlob(res.blob, res.filename ?? "inventory.xlsx");
+    else setExportError(res.message);
+  }
   // Keep the drawer's numbers in step with the list after an adjustment.
   const historyRow = historyFor ? (rows.find((r) => r.variant_id === historyFor.variant_id) ?? historyFor) : null;
 
@@ -219,18 +250,32 @@ function InventoryScreen() {
       rowKey={(r) => r.variant_id}
       meta={meta}
       isLoading={isLoading}
-      error={historyRow ? null : (error ?? updateError)}
+      error={historyRow || importOpen ? null : (error ?? updateError ?? exportError)}
       search={search}
       onSearch={setSearch}
       scroll={scroll}
       toolbar={
-        <label className="flex items-center gap-2 text-sm text-[#4A443B]">
-          <input type="checkbox" checked={lowOnly} onChange={(e) => setLowOnly(e.target.checked)} className="accent-[#0B0B0B]" />
-          {t("inventory.low_stock_only", "Low stock only")}
-        </label>
+        <Select
+          aria-label={t("inventory.stock_status", "Stock status")}
+          className="w-48"
+          value={status}
+          onChange={(v) => setStatus(v as StockStatus | "")}
+          placeholder={t("inventory.status.all", "All stock")}
+          clearable
+          options={STOCK_STATUSES.map((s) => ({ value: s, label: statusLabel[s] }))}
+        />
+      }
+      actions={
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={exportSheet} disabled={exporting}>
+            {exporting ? t("inventory.sheet.exporting", "Exporting…") : status ? t("inventory.sheet.export_status", "Export {status}", { status: statusLabel[status].toLowerCase() }) : t("inventory.sheet.export", "Export stock sheet")}
+          </Button>
+          {can.update ? <Button onClick={() => setImportOpen(true)}>{t("inventory.sheet.import", "Import stock sheet")}</Button> : null}
+        </div>
       }
     >
       {historyRow ? <HistoryDrawer key={historyRow.variant_id} row={historyRow} onClose={() => setHistoryFor(null)} /> : null}
+      {importOpen ? <StockSheetDrawer onClose={() => setImportOpen(false)} onImported={() => void dispatch(fetchInventory(query))} /> : null}
     </ListPage>
   );
 }

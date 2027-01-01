@@ -221,7 +221,13 @@ export const cmsBestSellerAPI = {
 };
 
 export const inventoryAPI = {
-  list: (query?: ListQuery & { search?: string; low_stock?: boolean }) => p.get<M.InventoryRow[]>(CMS_INVENTORY_ENDPOINTS.LIST, query),
+  list: (query?: M.InventoryQuery) => p.get<M.InventoryRow[]>(CMS_INVENTORY_ENDPOINTS.LIST, query),
+  /** The filtered list as an .xlsx stock sheet (blank new_available column to fill in). */
+  exportSheet: (filters: M.InventoryFilters) => p.download(CMS_INVENTORY_ENDPOINTS.EXPORT, { ...filters }),
+  /** Dry run of an edited stock sheet: what would change, and the row errors. */
+  checkSheet: (file: File) => p.upload<M.StockSheetReport>(CMS_INVENTORY_ENDPOINTS.IMPORT_VALIDATE, fileForm(file)),
+  /** Applies the sheet: every filled new_available becomes that size's available stock. */
+  importSheet: (file: File) => p.upload<M.StockSheetResult>(CMS_INVENTORY_ENDPOINTS.IMPORT, fileForm(file)),
   history: (variantId: Id, query?: ListQuery) => p.get<M.StockMovement[]>(CMS_INVENTORY_ENDPOINTS.HISTORY(variantId), query),
   adjust: (variantId: Id, input: M.AdjustStockInput) => p.post<unknown>(CMS_INVENTORY_ENDPOINTS.ADJUST(variantId), input),
   setThreshold: (variantId: Id, threshold: number) =>
@@ -300,6 +306,12 @@ export const uploadAPI = {
   /** Cloudinary signed-upload params; the browser then posts the file to `upload_url` itself. */
   sign: () => p.post<M.UploadSignature>(CMS_UPLOAD_ENDPOINTS.SIGN),
 };
+
+function fileForm(file: File) {
+  const form = new FormData();
+  form.append("file", file);
+  return form;
+}
 
 /** The API reads `mode` from the form; it goes before the file so the server sees it first. */
 function bulkForm(file: File, mode: M.BulkImportMode) {

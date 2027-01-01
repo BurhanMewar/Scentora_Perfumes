@@ -1975,6 +1975,122 @@
     "en": "Saved.",
     "ar": "تم الحفظ."
   },
+  "inventory.sheet.apply": {
+    "en": "Update {count} sizes",
+    "ar": "تحديث {count} من الأحجام"
+  },
+  "inventory.sheet.check": {
+    "en": "Check file",
+    "ar": "افحص الملف"
+  },
+  "inventory.sheet.check_again": {
+    "en": "Check again",
+    "ar": "افحص مرة أخرى"
+  },
+  "inventory.sheet.checking": {
+    "en": "Checking…",
+    "ar": "جارٍ الفحص…"
+  },
+  "inventory.sheet.col.problem": {
+    "en": "Problem",
+    "ar": "المشكلة"
+  },
+  "inventory.sheet.col.row": {
+    "en": "Row",
+    "ar": "الصف"
+  },
+  "inventory.sheet.count_blank": {
+    "en": "{count} left blank",
+    "ar": "{count} تُركت فارغة"
+  },
+  "inventory.sheet.count_changes": {
+    "en": "{count} to update",
+    "ar": "{count} للتحديث"
+  },
+  "inventory.sheet.count_errors": {
+    "en": "{count} errors",
+    "ar": "{count} أخطاء"
+  },
+  "inventory.sheet.count_unchanged": {
+    "en": "{count} already match",
+    "ar": "{count} مطابقة مسبقًا"
+  },
+  "inventory.sheet.done": {
+    "en": "Stock updated for {updated} sizes ({unchanged} already matched, {blank} left blank).",
+    "ar": "تم تحديث المخزون لـ {updated} من الأحجام ({unchanged} مطابقة مسبقًا، {blank} تُركت فارغة)."
+  },
+  "inventory.sheet.errors_title": {
+    "en": "Fix these rows, then upload the file again",
+    "ar": "صحّح هذه الصفوف، ثم ارفع الملف مرة أخرى"
+  },
+  "inventory.sheet.export": {
+    "en": "Export stock sheet",
+    "ar": "تصدير ملف المخزون"
+  },
+  "inventory.sheet.export_status": {
+    "en": "Export {status}",
+    "ar": "تصدير {status}"
+  },
+  "inventory.sheet.exporting": {
+    "en": "Exporting…",
+    "ar": "جارٍ التصدير…"
+  },
+  "inventory.sheet.import": {
+    "en": "Import stock sheet",
+    "ar": "استيراد ملف المخزون"
+  },
+  "inventory.sheet.network_error": {
+    "en": "Network error. Please try again.",
+    "ar": "خطأ في الشبكة. يُرجى المحاولة مرة أخرى."
+  },
+  "inventory.sheet.nothing": {
+    "en": "Nothing to update: fill the new_available column for the sizes you want to change.",
+    "ar": "لا يوجد ما يُحدَّث: املأ عمود new_available للأحجام التي تريد تغييرها."
+  },
+  "inventory.sheet.preview": {
+    "en": "Changes",
+    "ar": "التغييرات"
+  },
+  "inventory.sheet.preview_partial": {
+    "en": "First {shown} of {count} changes",
+    "ar": "أول {shown} من {count} تغييرًا"
+  },
+  "inventory.sheet.step_fill": {
+    "en": "In Excel, type the units available for sale in the new_available column. Leave a row blank to keep its stock.",
+    "ar": "في Excel، اكتب الكمية المتاحة للبيع في عمود new_available. اترك الصف فارغًا للإبقاء على مخزونه."
+  },
+  "inventory.sheet.step_filter": {
+    "en": "Filter the list (for example Out of stock), then click Export.",
+    "ar": "صفِّ القائمة (مثلًا: نفد من المخزون)، ثم اضغط تصدير."
+  },
+  "inventory.sheet.step_upload": {
+    "en": "Upload the file here and check it. Nothing is saved until you click Update.",
+    "ar": "ارفع الملف هنا وافحصه. لن يُحفظ أي شيء حتى تضغط تحديث."
+  },
+  "inventory.sheet.title": {
+    "en": "Import stock sheet",
+    "ar": "استيراد ملف المخزون"
+  },
+  "inventory.status.all": {
+    "en": "All stock",
+    "ar": "كل المخزون"
+  },
+  "inventory.status.in_stock": {
+    "en": "In stock",
+    "ar": "متوفر"
+  },
+  "inventory.status.low_stock": {
+    "en": "Low stock",
+    "ar": "مخزون منخفض"
+  },
+  "inventory.status.out_of_stock": {
+    "en": "Out of stock",
+    "ar": "نفد من المخزون"
+  },
+  "inventory.stock_status": {
+    "en": "Stock status",
+    "ar": "حالة المخزون"
+  },
   "inventory.system": {
     "en": "System",
     "ar": "النظام"
@@ -2211,6 +2327,14 @@
     "en": "All statuses",
     "ar": "جميع الحالات"
   },
+  "orders.change_status_for": {
+    "en": "Change status of {order}",
+    "ar": "تغيير حالة {order}"
+  },
+  "orders.col.change_status": {
+    "en": "Change status",
+    "ar": "تغيير الحالة"
+  },
   "orders.col.customer": {
     "en": "Customer",
     "ar": "العميل"
@@ -2303,9 +2427,21 @@
     "en": "No orders yet",
     "ar": "لا توجد طلبات بعد"
   },
+  "orders.final": {
+    "en": "Final",
+    "ar": "نهائية"
+  },
   "orders.guest": {
     "en": "Guest",
     "ar": "زائر"
+  },
+  "orders.move_to": {
+    "en": "Move to…",
+    "ar": "نقل إلى…"
+  },
+  "orders.open": {
+    "en": "Open",
+    "ar": "فتح"
   },
   "orders.search_placeholder": {
     "en": "Order no., name, email, phone…",
@@ -3995,9 +4131,25 @@
     "en": "Appearance",
     "ar": "المظهر"
   },
+  "topbar.user.cache_clear_failed": {
+    "en": "Couldn't clear the cache. Try again",
+    "ar": "تعذّر مسح ذاكرة التخزين المؤقت. حاول مرة أخرى"
+  },
+  "topbar.user.cache_cleared": {
+    "en": "Cache cleared",
+    "ar": "تم مسح ذاكرة التخزين المؤقت"
+  },
   "topbar.user.change_password": {
     "en": "Change password",
     "ar": "تغيير كلمة المرور"
+  },
+  "topbar.user.clear_cache": {
+    "en": "Clear cache",
+    "ar": "مسح ذاكرة التخزين المؤقت"
+  },
+  "topbar.user.clearing_cache": {
+    "en": "Clearing cache…",
+    "ar": "جارٍ مسح ذاكرة التخزين المؤقت…"
   },
   "topbar.user.no_role": {
     "en": "No role",

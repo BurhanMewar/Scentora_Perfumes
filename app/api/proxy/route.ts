@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import {
+  CMS_CACHE_ENDPOINTS,
   API_SECTIONS,
   LOGOUT_ENDPOINTS,
   PROXY_DOWNLOAD_ENDPOINTS,
@@ -9,7 +10,8 @@ import {
   REFRESH_ENDPOINTS,
   TOKEN_ISSUING_ENDPOINTS,
 } from "@/constants/apiConstants";
-import { LANG_COOKIE, LANG_HEADER, isLangCode } from "@/i18n/config";
+import { revalidateTag } from "next/cache";
+import { I18N_CACHE_TAG, LANG_COOKIE, LANG_HEADER, isLangCode } from "@/i18n/config";
 import type { ApiResponse, Portal } from "@/types/api";
 import { COOKIE_NAMES, REFRESH_COOKIE_MAX_AGE_SECONDS, sessionCookieOptions } from "@/utils/cookieConstants";
 
@@ -246,9 +248,13 @@ export async function GET(request: NextRequest) {
   const path = rawPath(request, PROXY_DOWNLOAD_ENDPOINTS);
   if (!path) return envelope(400, "Invalid proxy request");
   const portal = portalOf(path);
+  // Export filters (e.g. ?stock_status=) go to the API as its own query string; "path" stays here.
+  const query = new URLSearchParams(request.nextUrl.searchParams);
+  query.delete("path");
+  const target = `${base}${path}${query.size ? `?${query}` : ""}`;
   try {
     const response = await withSession(base, portal, async (token) =>
-      fetch(`${base}${path}`, { headers: { ...(await langHeader()), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, cache: "no-store" }),
+      fetch(target, { headers: { ...(await langHeader()), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, cache: "no-store" }),
     );
     if (!response) return envelope(401, SESSION_EXPIRED, { sessionExpired: true, portal });
     return passThrough(response);
@@ -299,6 +305,10 @@ export async function POST(request: NextRequest) {
     if (!json) return envelope(502, "The API returned an unreadable response");
 
     if (LOGOUT_ENDPOINTS.includes(req.path)) clearTokens(store, portal);
+
+    // "Clear cache" in the admin: once the API (which checks the staff permission) has emptied its cache,
+    // expire this web server's cached API data too (translation bundles) so the next page load is fresh.
+    if (req.path === CMS_CACHE_ENDPOINTS.CLEAR && json.success) revalidateTag(I18N_CACHE_TAG, { expire: 0 });
 
     if (TOKEN_ISSUING_ENDPOINTS.includes(req.path) && json.success) {
       clearTokens(store, portal);

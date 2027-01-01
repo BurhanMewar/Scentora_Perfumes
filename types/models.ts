@@ -406,6 +406,8 @@ export interface OrderHistoryEntry {
 
 export interface OrderSummary {
   id: Id;
+  /** CMS list only: statuses this order may move to next. */
+  allowed_statuses?: OrderStatus[];
   order_number: string;
   customer_email: string;
   customer_name: string | null;
@@ -774,7 +776,45 @@ export interface InventoryRow {
   available: number;
   low_stock_threshold: number;
   is_low_stock: boolean;
+  /** Available ≤ 0. */
+  is_out_of_stock?: boolean;
   updated_at: IsoDate | null;
+}
+
+/** Stock bands: out = available ≤ 0, low = up to the alert level, in = above it. */
+export type StockStatus = "in_stock" | "low_stock" | "out_of_stock";
+export interface InventoryFilters {
+  search?: string;
+  low_stock?: boolean;
+  stock_status?: StockStatus;
+}
+export type InventoryQuery = ListQuery & InventoryFilters;
+
+/** One change found in an uploaded stock sheet. */
+export interface StockSheetChange {
+  row: number;
+  sku: string;
+  product: string;
+  size: string;
+  available: number;
+  new_available: number;
+  change: number;
+}
+export interface StockSheetReport {
+  rows: number;
+  changes: number;
+  unchanged: number;
+  blank: number;
+  preview: StockSheetChange[];
+  errors: { row: number; sku: string | null; message: string }[];
+  total_errors: number;
+  valid: boolean;
+}
+export interface StockSheetResult {
+  rows: number;
+  updated: number;
+  unchanged: number;
+  blank: number;
 }
 
 export interface StockMovement {

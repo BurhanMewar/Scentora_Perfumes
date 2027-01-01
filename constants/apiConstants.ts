@@ -164,6 +164,10 @@ export const CMS_INVENTORY_ENDPOINTS = {
   HISTORY: (variantId: string) => `${CMS}/inventory/${variantId}/history`,
   ADJUST: (variantId: string) => `${CMS}/inventory/${variantId}/adjust`,
   THRESHOLD: (variantId: string) => `${CMS}/inventory/${variantId}/threshold`,
+  /** Stock sheet: export the filtered list (.xlsx), then validate / import the edited file (multipart). */
+  EXPORT: `${CMS}/inventory/export`,
+  IMPORT_VALIDATE: `${CMS}/inventory/import/validate`,
+  IMPORT: `${CMS}/inventory/import`,
 } as const;
 
 export const CMS_ORDER_ENDPOINTS = {
@@ -184,6 +188,8 @@ export const CMS_BANNER_ENDPOINTS = resource(`${CMS}/banners`);
 export const CMS_PAGE_ENDPOINTS = resource(`${CMS}/pages`);
 export const CMS_FAQ_ENDPOINTS = resource(`${CMS}/faqs`);
 export const CMS_SITE_SETTING_ENDPOINTS = { LIST: `${CMS}/site-settings` } as const;
+/** In-memory API cache (SITE_SETTINGS view / update). The proxy also expires the web server's own cached data on CLEAR. */
+export const CMS_CACHE_ENDPOINTS = { STATS: `${CMS}/cache/stats`, CLEAR: `${CMS}/cache/clear` } as const;
 export const CMS_PAGE_LAYOUT_ENDPOINTS = {
   LIST: `${CMS}/page-layouts`,
   CATALOG: `${CMS}/page-layouts/catalog`,
@@ -230,8 +236,13 @@ export const REFRESH_ENDPOINTS = { storefront: SF_AUTH_ENDPOINTS.REFRESH, cms: C
 /** Workbook size accepted by the API (BULK_UPLOAD_MAX_FILE_MB on the server); shown in the UI and enforced by the proxy. */
 export const BULK_UPLOAD_MAX_FILE_MB = 10;
 /** multipart/form-data bodies the proxy streams through (only these paths). */
-export const PROXY_UPLOAD_ENDPOINTS: readonly string[] = [CMS_BULK_UPLOAD_ENDPOINTS.VALIDATE, CMS_BULK_UPLOAD_ENDPOINTS.IMPORT];
+export const PROXY_UPLOAD_ENDPOINTS: readonly string[] = [
+  CMS_BULK_UPLOAD_ENDPOINTS.VALIDATE,
+  CMS_BULK_UPLOAD_ENDPOINTS.IMPORT,
+  CMS_INVENTORY_ENDPOINTS.IMPORT_VALIDATE,
+  CMS_INVENTORY_ENDPOINTS.IMPORT,
+];
 /** Largest multipart body the proxy forwards: the file limit plus room for the form fields and boundaries. */
 export const PROXY_UPLOAD_MAX_BYTES = (BULK_UPLOAD_MAX_FILE_MB + 1) * 1024 * 1024;
 /** File downloads (GET /api/proxy?path=…) the proxy passes through with content-type / content-disposition. */
-export const PROXY_DOWNLOAD_ENDPOINTS: readonly string[] = [CMS_BULK_UPLOAD_ENDPOINTS.TEMPLATE, CMS_BULK_UPLOAD_ENDPOINTS.EXPORT];
+export const PROXY_DOWNLOAD_ENDPOINTS: readonly string[] = [CMS_BULK_UPLOAD_ENDPOINTS.TEMPLATE, CMS_BULK_UPLOAD_ENDPOINTS.EXPORT, CMS_INVENTORY_ENDPOINTS.EXPORT];

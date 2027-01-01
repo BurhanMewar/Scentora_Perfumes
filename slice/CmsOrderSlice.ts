@@ -53,7 +53,9 @@ export const updateOrderTracking = createApiThunk(
 const applyDetail = (state: CmsOrderState, detail: CmsOrderDetail, message: string) => {
   state.current = detail;
   state.orders = state.orders.map((o) =>
-    o.id === detail.id ? { ...o, status: detail.status, payment_status: detail.payment_status, updated_at: detail.updated_at } : o,
+    o.id === detail.id
+      ? { ...o, status: detail.status, payment_status: detail.payment_status, updated_at: detail.updated_at, allowed_statuses: detail.allowed_statuses }
+      : o,
   );
   state.lastMessage = message;
 };

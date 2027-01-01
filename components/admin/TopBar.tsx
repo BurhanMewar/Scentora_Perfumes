@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Bell, ChevronDown, KeyRound, Palette, LogOut, Menu, MessageSquare, Package, Search, ShoppingBag, Star, Store, UserRound } from "lucide-react";
+import { AlertTriangle, Bell, Check, ChevronDown, KeyRound, Palette, LogOut, Menu, MessageSquare, Package, RefreshCw, Search, ShoppingBag, Star, Store, UserRound } from "lucide-react";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Select from "@/components/ui/Select";
+import { CMS_CACHE_ENDPOINTS } from "@/constants/apiConstants";
 import { logoutStaff, selectCmsAuth } from "@/slice/CmsAuthSlice";
+import { proxyService } from "@/utils/proxyService";
 import {
   DASHBOARD_PERIODS,
   type DashboardDays,
@@ -245,6 +247,16 @@ function UserMenu({ onChangePassword, onAppearance }: { onChangePassword: () => 
     router.replace("/admin/login");
   }
 
+  // Clear cache: empties the API's in-memory cache (and, via the proxy, the web server's cached data).
+  const canClearCache = useCan("SITE_SETTINGS").update;
+  const [cacheState, setCacheState] = useState<"idle" | "busy" | "done" | "error">("idle");
+  async function clearCache() {
+    setCacheState("busy");
+    const result = await proxyService.post(CMS_CACHE_ENDPOINTS.CLEAR, {}).catch(() => null);
+    setCacheState(result?.success ? "done" : "error");
+    setTimeout(() => setCacheState("idle"), 3000);
+  }
+
   const item = "flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start hover:bg-[#FBF5EA]";
   return (
     <div ref={ref} className="relative">
@@ -281,6 +293,24 @@ function UserMenu({ onChangePassword, onAppearance }: { onChangePassword: () => 
               <span className="flex-1">{t("topbar.user.storefront", "Storefront")}</span>
               <span aria-hidden="true" className="text-[#B5AC9C]">↗</span>
             </a>
+            {canClearCache ? (
+              <button role="menuitem" type="button" onClick={clearCache} disabled={cacheState === "busy"} aria-live="polite" className={`${item} disabled:opacity-60`}>
+                {cacheState === "done" ? (
+                  <Check className="h-4 w-4 text-[#1F6B3A]" aria-hidden="true" />
+                ) : (
+                  <RefreshCw className={`h-4 w-4 text-[#8A6A35] ${cacheState === "busy" ? "animate-spin" : ""}`} aria-hidden="true" />
+                )}
+                <span className={`flex-1 ${cacheState === "done" ? "text-[#1F6B3A]" : cacheState === "error" ? "text-[#A3271B]" : ""}`}>
+                  {cacheState === "busy"
+                    ? t("topbar.user.clearing_cache", "Clearing cache…")
+                    : cacheState === "done"
+                      ? t("topbar.user.cache_cleared", "Cache cleared")
+                      : cacheState === "error"
+                        ? t("topbar.user.cache_clear_failed", "Couldn't clear the cache. Try again")
+                        : t("topbar.user.clear_cache", "Clear cache")}
+                </span>
+              </button>
+            ) : null}
             <button role="menuitem" type="button" onClick={signOut} className={`${item} text-[#A3271B]`}>
               <LogOut className="h-4 w-4" aria-hidden="true" />
               {t("topbar.user.sign_out", "Sign out")}

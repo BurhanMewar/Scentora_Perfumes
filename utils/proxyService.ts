@@ -66,8 +66,9 @@ class ProxyService {
    * GET a file (path in PROXY_DOWNLOAD_ENDPOINTS). Resolves with the blob and its filename,
    * or with the API's error envelope.
    */
-  async download(path: string): Promise<{ blob: Blob; filename: string | null } | ApiResponse<null>> {
-    const response = await fetch(`${PROXY_ROUTE}?path=${encodeURIComponent(path)}`, { cache: "no-store" });
+  async download(path: string, params?: QueryParams): Promise<{ blob: Blob; filename: string | null } | ApiResponse<null>> {
+    const query = new URLSearchParams({ path, ...toParams(params) });
+    const response = await fetch(`${PROXY_ROUTE}?${query}`, { cache: "no-store" });
     if ((response.headers.get("content-type") ?? "").includes("application/json")) return this.readEnvelope<null>(response);
     const disposition = response.headers.get("content-disposition") ?? "";
     const filename = /filename="?([^";]+)"?/i.exec(disposition)?.[1] ?? null;
