@@ -1298,4 +1298,6 @@ export interface BulkImportResult {
   imported_by: Id;
   sheets: Record<BulkSheetKey, BulkSheetImportResult>;
   stock_movements: number;
+  /** External image URLs copied into Cloudinary; failed ones were left out of their rows. */
+  images?: { copied: number; failed: { sheet: BulkSheetKey; row: number; url: string; error: string }[] };
 }

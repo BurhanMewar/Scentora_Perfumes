@@ -563,6 +563,18 @@
     "en": "Import complete. 1 stock movement recorded in inventory history; the storefront shows the changes now.",
     "ar": "اكتمل الاستيراد. سُجّلت حركة مخزون واحدة في سجل المخزون، والتغييرات ظاهرة الآن في المتجر."
   },
+  "bulk_upload.result.image_failed_row": {
+    "en": "{sheet} row {row}",
+    "ar": "{sheet} الصف {row}"
+  },
+  "bulk_upload.result.images_copied": {
+    "en": "{count} image(s) copied to Cloudinary.",
+    "ar": "تم نسخ {count} صورة إلى Cloudinary."
+  },
+  "bulk_upload.result.images_failed": {
+    "en": "{count} image(s) couldn't be copied to Cloudinary and were left out",
+    "ar": "تعذّر نسخ {count} صورة إلى Cloudinary فتم استبعادها"
+  },
   "bulk_upload.result.upload_another": {
     "en": "Upload another file",
     "ar": "رفع ملف آخر"

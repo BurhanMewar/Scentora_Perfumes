@@ -15,6 +15,29 @@ export default function ImportResultCard({ result, onReset }: { result: BulkImpo
           ? t("bulk_upload.result.complete_one", "Import complete. 1 stock movement recorded in inventory history; the storefront shows the changes now.")
           : t("bulk_upload.result.complete_many", "Import complete. {count} stock movements recorded in inventory history; the storefront shows the changes now.", { count: result.stock_movements })}
       </div>
+      {result.images && result.images.copied > 0 && (
+        <p className="text-[13px] text-[#5E5A52]">
+          {t("bulk_upload.result.images_copied", "{count} image(s) copied to Cloudinary.", { count: result.images.copied })}
+        </p>
+      )}
+      {result.images && result.images.failed.length > 0 && (
+        <details className="rounded-xl border border-[#F1D9B5] bg-[#FFF8EC] px-4 py-3 text-[13px] text-[#8A5A14]">
+          <summary className="cursor-pointer font-medium">
+            {t("bulk_upload.result.images_failed", "{count} image(s) couldn't be copied to Cloudinary and were left out", { count: result.images.failed.length })}
+          </summary>
+          <ul className="mt-2 max-h-56 space-y-1 overflow-y-auto">
+            {result.images.failed.map((f, i) => (
+              <li key={`${f.sheet}-${f.row}-${i}`} className="break-all">
+                <span className="font-medium">
+                  {t("bulk_upload.result.image_failed_row", "{sheet} row {row}", { sheet: tm(t, SHEET_TITLES[f.sheet]), row: f.row })}
+                </span>
+                {": "}
+                <span dir="ltr">{f.url}</span> <span className="text-[#5E5A52]">({f.error})</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       <div className="overflow-x-auto rounded-xl border border-[#EFE5D2] bg-white/70">
         <table className="w-full min-w-[420px] text-start text-[13px]">
           <thead className="bg-[#FBF8F2] text-[11px] uppercase tracking-[0.12em] text-[#5E5A52]">
